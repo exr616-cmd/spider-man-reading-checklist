@@ -70,3 +70,9 @@ The library cards now use an embedded fallback configuration with the exact file
 - images/daredevil.webp
 
 This means the cards render even if `library.json` is stale or temporarily unavailable. The service worker cache is also bumped and updated on page load.
+
+## Character pages
+
+`tools/build_pages.py` builds each `<id>-reading-order.html` page (full issue list, intro, tagged Amazon links) and `sitemap.xml` from the JSON data. The weekly workflow runs it after each import; run it by hand after editing any data file:
+
+    python3 tools/build_pages.py

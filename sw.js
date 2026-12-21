@@ -1,4 +1,4 @@
-const VERSION = 'marvel-tracker-v14-bug-report-2';
+const VERSION = 'comic-orders-v15';
 
 const CORE_ASSETS = [
   './',

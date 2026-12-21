@@ -27,10 +27,13 @@ jobs:
       - name: Import reading orders
         run: python tools/import_reading_orders.py
 
+      - name: Rebuild reading-order pages
+        run: python tools/build_pages.py
+
       - name: Commit updated reading orders
         run: |
           git config user.name "Marvel Reading Tracker Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add x-men.json avengers.json fantastic-four.json daredevil.json library.json
+          git add x-men.json avengers.json fantastic-four.json daredevil.json library.json *-reading-order.html sitemap.xml
           git diff --cached --quiet || git commit -m "Update Marvel reading orders"
           git push

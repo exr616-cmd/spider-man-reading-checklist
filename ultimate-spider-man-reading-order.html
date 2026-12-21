@@ -1,190 +1,80 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e83d32">
-<title>Ultimate Spider-Man Reading Order | Comic Orders</title>
-<meta name="description" content="Follow the original 2000s Ultimate Spider-Man run, track your progress issue by issue, and jump back in exactly where you left off.">
+<meta name="theme-color" content="#e21b2d">
+<title>Ultimate Spider-Man Reading Order (154 Issues) | Comic Orders</title>
+<meta name="description" content="The original 2000s Ultimate Spider-Man reading order by Bendis and Bagley, with a free tracker to check off every issue.">
 <link rel="canonical" href="https://comicorders.com/ultimate-spider-man-reading-order.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ultimate Spider-Man Reading Order | Comic Orders">
+<meta property="og:description" content="The original 2000s Ultimate Spider-Man reading order by Bendis and Bagley, with a free tracker to check off every issue.">
+<meta property="og:url" content="https://comicorders.com/ultimate-spider-man-reading-order.html">
+<meta property="og:image" content="https://comicorders.com/ultimate-spider-man.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reading Orders", "item": "https://comicorders.com/reading-orders.html"}, {"@type": "ListItem", "position": 2, "name": "Ultimate Spider-Man Reading Order", "item": "https://comicorders.com/ultimate-spider-man-reading-order.html"}]}</script>
 <style>
-:root{--bg:#080d19;--p:#111a2d;--p2:#17223a;--line:#293754;--text:#f7f8fc;--muted:#9aa8c2;--red:#e21b2d}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;position:relative}
-body::before{content:"";position:fixed;inset:-20px;z-index:-2;background-image:url("background.jpg");background-size:cover;background-position:center top;background-repeat:no-repeat;filter:blur(1px);transform:scale(1.03)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(8,13,25,.58);pointer-events:none}
-.wrap{max-width:1100px;margin:auto;padding:22px 15px 55px;position:relative;z-index:1}
-.eyebrow{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ff6875;text-transform:uppercase}
-.title{font-size:clamp(34px,7vw,60px);font-weight:950;line-height:.94;margin:8px 0}
-.muted,.small{color:var(--muted)}.small{font-size:12px}
-.card{background:#111a2df2;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:var(--p2);padding:12px;border-radius:13px}.big{font-size:25px;font-weight:900}
-.bar{height:13px;background:#090f1c;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:13px 0 7px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff6571);transition:.2s}
-.controls{display:grid;grid-template-columns:1fr 150px 150px;gap:8px}.input,.select,.btn{border:1px solid var(--line);background:#0c1425;color:var(--text);border-radius:11px;padding:10px;font:inherit}.input{width:100%}.btn{cursor:pointer;font-weight:800}.primary{background:var(--red);border-color:var(--red)}
-.filter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.filter label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
-.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{border:1px solid var(--line);background:#0c1425;color:#dfe5f1;border-radius:99px;padding:6px 9px;font-size:12px}
-.list{display:flex;flex-direction:column;gap:6px;margin-top:10px}.issue{display:flex;align-items:center;gap:10px;padding:10px 11px;background:#0d1527;border:1px solid transparent;border-radius:11px}.issue:hover{border-color:var(--line)}.issue.done{opacity:.52}.issue.done .name{text-decoration:line-through}.issue input{width:19px;height:19px;accent-color:var(--red);margin-top:2px}.issue-info{flex:1;min-width:0;cursor:pointer}.name{font-weight:700}.meta{font-size:11px;color:var(--muted);margin-top:3px}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);padding:20px;overflow-y:auto}.modal.open{display:flex;align-items:center;justify-content:center}
-.modal-box{position:relative;width:min(620px,100%);max-height:90vh;overflow-y:auto;background:#111a2d;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.6)}
-.modal-box h2{font-size:30px;margin:8px 40px 8px 0}.modal-box h3{margin-top:24px}.modal-meta{color:var(--muted);font-size:13px}
-.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:#17223a;color:white;font-size:25px;cursor:pointer}
-.source-buttons{display:flex;flex-wrap:wrap;gap:8px}.source-button{display:inline-block;padding:10px 13px;border-radius:10px;background:var(--red);color:white;text-decoration:none;font-weight:800}.source-button.alt{background:#17223a;border:1px solid var(--line)}
-
-.issue-checkbox{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.spider-check{flex:0 0 32px;width:32px;height:32px;border:2px solid #71809c;border-radius:50%;background:transparent;cursor:pointer;transition:transform .15s ease,border-color .15s ease,background-color .15s ease;position:relative}
-.issue:hover .spider-check{border-color:#e21b2d}
-.issue-checkbox:checked + .spider-check{border:none;background-image:url("spider-check.png");background-size:contain;background-position:center;background-repeat:no-repeat;transform:scale(1.05);animation:spiderCheck .18s ease-out}
-@keyframes spiderCheck{0%{transform:scale(.7)}70%{transform:scale(1.12)}100%{transform:scale(1.05)}}
-.issue-checkbox:focus-visible + .spider-check{outline:3px solid rgba(226,27,45,.45);outline-offset:3px}
-
-
-.continue-card{background:#0d1527eF;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}.continue-title{font-size:22px;font-weight:950;margin-bottom:5px}.continue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.continue-item{background:#111a2d;border:1px solid rgba(41,55,84,.7);border-radius:16px;padding:15px}.continue-item.current{border-color:rgba(226,27,45,.7);box-shadow:0 0 0 1px rgba(226,27,45,.15)}.continue-kind{font-size:11px;color:#ff6875;text-transform:uppercase;font-weight:900;letter-spacing:.08em}.continue-name{font-size:20px;font-weight:900;margin:4px 0}.continue-issue{font-weight:800;margin-bottom:4px}.continue-meta{font-size:12px;color:var(--muted);line-height:1.45}.continue-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.continue-button{border:1px solid var(--line);background:#17223a;color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;font-weight:800;cursor:pointer}.continue-button.primary{background:var(--red);border-color:var(--red)}
-.library-card{background:#0d1527eF;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
-.library-title{font-size:clamp(28px,6vw,44px);line-height:1;margin:6px 0 8px}
-.hero-card .hero-status.ready{color:#55e69a}.hero-card .hero-status.soon{color:#9aa8c2}.hero-card{font:inherit}
-
-
-.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.hero-card{display:block;overflow:hidden;text-align:left;text-decoration:none;color:var(--text);background:#0d1527;border:1px solid rgba(41,55,84,.45);border-radius:16px;padding:0;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;opacity:.92;font:inherit}
-.hero-card:hover{transform:translateY(-2px);border-color:rgba(113,128,156,.7);opacity:1}
-.hero-card.active{border-color:#e21b2d;box-shadow:0 0 0 2px rgba(226,27,45,.18),0 10px 30px rgba(0,0,0,.25);opacity:1}
-.hero-image{height:150px;position:relative;overflow:hidden;background:#17223a}
-.hero-image img{width:100%;height:100%;display:block;object-fit:cover}
-.hero-image-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:950;text-align:center;padding:15px;background:linear-gradient(135deg,#17223a,#0d1527)}
-.hero-image img~.hero-image-fallback{display:none}
-.hero-image-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,13,25,.78),rgba(8,13,25,.05) 70%)}
-.hero-card-content{padding:13px 14px 15px}
-.hero-card.active .hero-status{color:#55e69a}
-.hero-progress{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.hero-progress span{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#17223b;border:1px solid rgba(113,128,156,.22);color:#b9c5dc;font-size:.72rem;font-weight:700;letter-spacing:.02em}
-.hero-card.active .hero-progress span{border-color:rgba(226,27,45,.35);color:#eef2fb}
-
-
-body::before{content:"";position:fixed;inset:-24px;z-index:-3;background-image:var(--library-bg);background-size:cover;background-position:center top;background-repeat:no-repeat;filter:blur(2px);transform:scale(1.035);opacity:.88;transition:opacity .25s ease}body::after{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(5,9,18,.68),rgba(5,9,18,.82));pointer-events:none}.hero-card:not(.active){filter:saturate(.75);opacity:.86}.hero-card:not(.active):hover{filter:saturate(1);opacity:1}.hero-card.active .hero-image{box-shadow:inset 0 -4px 0 #e21b2d}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr}.controls .input{grid-column:1/-1}.filter-grid{grid-template-columns:1fr}}
-@media(max-width:500px){.library-grid{grid-template-columns:1fr}.continue-grid{grid-template-columns:1fr}.hero-image{height:135px}}
-@media(max-width:500px){.controls{grid-template-columns:1fr}.controls .input{grid-column:auto}.issue{align-items:flex-start}}
-
-.amazon-affiliate{margin-top:18px;padding:14px;border:1px solid rgba(41,55,84,.8);border-radius:14px;background:#0d1527}
-.amazon-affiliate-title{font-weight:900;margin-bottom:7px}
-.amazon-affiliate-note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
-.amazon-button{background:#ffb000;color:#111}
-
-
-.masterworks-box{margin-top:18px;padding:14px;border:1px solid rgba(113,128,156,.25);border-radius:14px;background:#111a2d}
-.masterworks-title{font-weight:900;margin-bottom:6px}
-.masterworks-note{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.45}
-
-/* Comic Orders milestones */
-
-.milestones-card{background:#0d1527eF;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
-.milestones-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.milestones-title{font-size:22px;font-weight:950;margin-bottom:4px}
-.milestones-summary{font-size:12px;color:var(--muted)}
-.milestones-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.milestone{position:relative;background:#111a2d;border:1px solid rgba(41,55,84,.7);border-radius:16px;padding:14px;overflow:hidden}
-.milestone.unlocked{border-color:rgba(226,27,45,.65);box-shadow:0 0 0 1px rgba(226,27,45,.12)}
-.milestone-icon{font-size:26px;line-height:1}
-.milestone-name{font-size:16px;font-weight:900;margin-top:7px}
-.milestone-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
-.milestone-progress{height:7px;background:#090f1c;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.milestone-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff6571)}
-.milestone-status{font-size:11px;font-weight:900;margin-top:7px;color:#9aa8c2}
-.milestone.unlocked .milestone-status{color:#55e69a}
-.milestone-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:2000;opacity:0;pointer-events:none;background:#111a2d;border:1px solid #e21b2d;border-radius:18px;padding:16px 18px;box-shadow:0 18px 60px rgba(0,0,0,.55);width:min(420px,calc(100vw - 30px));transition:.28s ease}
-.milestone-toast.show{opacity:1;transform:translate(-50%,0)}
-.milestone-toast-eyebrow{font-size:11px;color:#ff6875;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-.milestone-toast-name{font-size:20px;font-weight:950;margin-top:4px}
-.milestone-toast-text{font-size:12px;color:var(--muted);margin-top:3px}
-@media(max-width:500px){.milestones-grid{grid-template-columns:1fr}}
-
-
-.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.nav a{display:inline-block;text-decoration:none;color:var(--text);background:#111a2d;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-weight:800}
-.nav a.active{background:var(--red);border-color:var(--red)}
-.page-head{margin:8px 0 18px}
-.page-title{font-size:clamp(34px,7vw,56px);font-weight:950;line-height:.95;margin:5px 0}
-.page-subtitle{max-width:780px;color:var(--muted);line-height:1.55}
-.home-grid,.progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.order-card{display:block;text-decoration:none;color:var(--text);background:#0d1527;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.order-image{height:150px;overflow:hidden;background:#17223a}
-.order-image img{width:100%;height:100%;object-fit:cover}
-.order-body{padding:14px}
-.order-name{font-size:20px;font-weight:950}
-.order-kind{font-size:11px;color:#ff6875;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
-.order-desc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.pill{background:#17223b;border:1px solid rgba(113,128,156,.22);border-radius:999px;padding:5px 8px;color:#b9c5dc;font-size:11px;font-weight:800}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.quick a,.quick button{display:inline-block;text-decoration:none;border:1px solid var(--line);background:#17223a;color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;font-weight:800;cursor:pointer}
-.quick .primary{background:var(--red);border-color:var(--red)}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.kpi .stat{background:var(--p2);padding:13px;border-radius:13px}
-.milestones-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:2000;background:#111a2d;border:1px solid var(--red);border-radius:16px;padding:14px 17px;width:min(420px,calc(100vw - 30px));box-shadow:0 18px 60px rgba(0,0,0,.55);transition:.25s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast b{display:block;font-size:18px}.toast span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-@media(max-width:650px){.home-grid,.progress-grid,.milestones-page-grid{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}}
-
-.seo-page{max-width:900px;margin:0 auto}
-.seo-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
-.seo-copy{padding:24px;background:#0d1527;border:1px solid var(--line);border-radius:20px}
-.seo-copy h1{font-size:clamp(38px,7vw,64px);line-height:.95;margin:6px 0 12px}
-.seo-copy p{color:var(--muted);line-height:1.65}
-.seo-art{min-height:280px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#17223a}
-.seo-art img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.seo-section{margin-top:16px;padding:20px;background:#0d1527;border:1px solid var(--line);border-radius:20px}
-.seo-section h2{margin:0 0 8px;font-size:25px}
-.seo-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.seo-links a{display:inline-block;text-decoration:none;color:#fff;background:var(--red);border:1px solid var(--red);border-radius:11px;padding:10px 14px;font-weight:900}
-.seo-links a.secondary{background:#17223a;border-color:var(--line)}
-@media(max-width:700px){.seo-hero{grid-template-columns:1fr}.seo-art{height:220px;min-height:0}}
-</style>
-<!-- Comic Orders palette -->
-<style>
-:root{--comic-accent:#e83d32;--comic-accent2:#e6d34f;--comic-line:#4d4d4d;--comic-panel:#151515;}
-body::after{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.055) 0 1.5px,transparent 1.7px) 0 0/12px 12px,linear-gradient(rgba(5,9,18,.64),rgba(5,9,18,.86));}
-h1,h2{font-family:Impact,"Arial Black",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.015em;text-shadow:3px 3px 0 rgba(0,0,0,.32),-1px 0 0 var(--comic-accent);}
-.eyebrow{color:var(--comic-accent);}
-.seo-copy,.seo-section{background:linear-gradient(145deg,rgba(17,26,45,.97),rgba(9,15,29,.94));border-color:var(--comic-line);box-shadow:0 14px 35px rgba(0,0,0,.28);position:relative;overflow:hidden;}
-.seo-copy::before,.seo-section::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--comic-accent),var(--comic-accent2));}
-.seo-art{border-color:var(--comic-line);box-shadow:0 12px 30px rgba(0,0,0,.28);}
-.seo-links a{background:var(--comic-accent);border-color:var(--comic-accent);box-shadow:4px 4px 0 rgba(0,0,0,.25);transition:.12s ease;}
-.seo-links a:hover{transform:translateY(-2px) rotate(-.3deg);filter:brightness(1.08);}
-.seo-links a.secondary{background:var(--comic-panel);border-color:var(--comic-line);}
-.nav a{box-shadow:3px 3px 0 rgba(0,0,0,.2);}
+:root{--bg:#080d19;--p:#111a2d;--p2:#17223a;--line:#293754;--text:#f7f8fc;--muted:#9aa8c2;--red:#e21b2d;--gold:#ffb000}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+body{position:relative;overflow-x:hidden}body::before{content:"";position:fixed;inset:-20px;z-index:-2;background:url("background.jpg") center top/cover no-repeat;filter:brightness(.3)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,9,18,.7),rgba(5,9,18,.9))}
+a{color:#ff8a94}
+.wrap{width:min(1000px,calc(100% - 32px));margin:auto;padding:20px 0 70px}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.top-nav a{text-decoration:none;color:var(--text);background:var(--p);border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-weight:800}
+.eyebrow{color:#ff6875;font-weight:900;letter-spacing:.11em;text-transform:uppercase;font-size:12px}
+h1,h2{font-family:Impact,"Arial Black",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.015em;line-height:.95}
+h1{font-size:clamp(38px,8vw,64px);margin:6px 0 14px}h2{font-size:clamp(24px,5vw,34px);margin:0 0 12px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center}
+.hero img{width:100%;border-radius:18px;border:1px solid var(--line);display:block;aspect-ratio:4/3;object-fit:cover}
+.lead{color:#d6dceb;font-size:17px}.muted{color:var(--muted)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.stat{background:var(--p2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:900;padding:13px 18px;border-radius:12px;margin:6px 8px 0 0}
+.cta.alt{background:var(--p2);border:1px solid var(--line)}
+.card{background:#111a2df2;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.run{border-top:1px solid var(--line);padding:4px 0}.run:first-of-type{border-top:0}
+.run summary{cursor:pointer;padding:11px 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}.run summary::-webkit-details-marker{display:none}
+.run summary::before{content:"▸";color:var(--red);font-weight:900}.run[open] summary::before{content:"▾"}
+.run-name{font-weight:900}.run-range{color:var(--muted);font-size:13px}.run-count{margin-left:auto;font-size:12px;color:var(--muted)}
+.run ol{margin:0 0 12px;padding-left:46px}.run li{padding:3px 0}.run li .note{display:block;color:var(--muted);font-size:13px}
+.opt{font-size:11px;font-weight:800;color:#c9d2e6;background:var(--p2);border-radius:6px;padding:1px 6px;margin-left:6px}
+.amz{display:inline-block;background:var(--gold);color:#111;text-decoration:none;font-weight:800;font-size:13px;padding:7px 11px;border-radius:9px;margin:0 0 12px 46px}
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.others a{display:block;text-decoration:none;color:var(--text);background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:800}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-height:240px}.run ol{padding-left:34px}.amz{margin-left:34px}}
 </style>
 </head>
 <body>
-<main class="wrap seo-page">
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="reading-orders.html">📚 Reading Orders</a>
-<a href="progress.html">📊 My Progress</a>
-<a href="milestones.html">🏆 Milestones</a>
-</nav>
-<section class="seo-hero">
-<div class="seo-copy">
-<div class="eyebrow">Comic Orders</div>
+<main class="wrap">
+<nav class="top-nav"><a href="index.html">Home</a><a href="reading-orders.html">📚 Reading Orders</a><a href="profile.html">👤 Profile</a></nav>
+<section class="hero">
+<div>
+<div class="eyebrow">Alternate Universe · Marvel reading order</div>
 <h1>Ultimate Spider-Man Reading Order</h1>
-<p>Follow the original 2000s Ultimate Spider-Man run, track your progress issue by issue, and jump back in exactly where you left off.</p>
-<div class="seo-links">
-<a href="reading-orders.html?library=ultimate-spider-man">Open the full reading order →</a>
-<a class="secondary" href="progress.html">View my progress</a>
+<p class="lead">The original 2000s Ultimate Spider-Man reading order by Bendis and Bagley, with a free tracker to check off every issue.</p>
+<div class="stats"><span class="stat">154 entries</span><span class="stat">9 series runs</span><span class="stat">Starts with Ultimate Spider-Man #1</span></div>
+<a class="cta" href="tracker.html?library=ultimate-spider-man">Track this reading order →</a>
 </div>
-</div>
-<div class="seo-art"><img src="ultimate-spider-man.jpg" alt="Ultimate Spider-Man" onerror="this.style.display='none'"></div>
+<img src="ultimate-spider-man.jpg" alt="Ultimate Spider-Man" width="800" height="600">
 </section>
-<section class="seo-section">
-<h2>How to start</h2>
-<p>Ultimate Spider-Man #1, published in the 2000s Ultimate Universe.</p>
-<p>Comic Orders lets you check off entries as you go, set a reading goal, filter the order, view issue information and return to your next unread entry later.</p>
+<section class="card">
+<h2>About this reading order</h2>
+<p>Ultimate Spider-Man launched in 2000 as a fresh retelling of Peter Parker&#x27;s story for a new generation, written by Brian Michael Bendis and drawn for its first hundred-plus issues by Mark Bagley.</p><p>Because it sits outside Marvel&#x27;s main continuity, it is one of the easiest places for a new reader to begin: no decades of backstory, just one long, self-contained run.</p>
+<h2 style="margin-top:20px">Where to start</h2>
+<p>Begin with Ultimate Spider-Man #1 and read straight through. The order below adds the crossovers and tie-ins in the places they belong.</p>
+<p class="muted">Comic Orders is a free tracker: tick off issues as you read, rate them, set a goal and jump straight back to your next unread issue. Your progress is saved in your browser.</p>
+<a class="cta" href="tracker.html?library=ultimate-spider-man">Start tracking Ultimate Spider-Man →</a>
 </section>
-<section class="seo-section">
-<h2>Track your journey</h2>
-<p>Your reading progress is stored locally in your browser, so you can move between the reading order, your progress dashboard and milestones without losing your place.</p>
-<div class="seo-links"><a href="reading-orders.html?library=ultimate-spider-man">Start tracking Ultimate Spider-Man →</a></div>
+<section class="card">
+<h2>The full Ultimate Spider-Man reading order</h2>
+<p class="muted">Every entry in order, grouped into runs of the same series. Tap a run to expand it.</p>
+<details class="run" open><summary><span class="run-name">Ultimate Spider-Man</span><span class="run-range">#1 – #85</span><span class="run-count">86 entries</span></summary><ol><li value="1">Ultimate Spider-Man #1 (2000)</li><li value="2">Ultimate Spider-Man #2 (2000)</li><li value="3">Ultimate Spider-Man #3 (2000)</li><li value="4">Ultimate Spider-Man #4 (2000)</li><li value="5">Ultimate Spider-Man #5 (2000)</li><li value="6">Ultimate Spider-Man #6 (2000)</li><li value="7">Ultimate Spider-Man #7 (2000)</li><li value="8">Ultimate Spider-Man #8 (2000)</li><li value="9">Ultimate Spider-Man #9 (2000)</li><li value="10">Ultimate Spider-Man #10 (2000)</li><li value="11">Ultimate Spider-Man #11 (2000)</li><li value="12">Ultimate Spider-Man #12 (2000)</li><li value="13">Ultimate Spider-Man #13 (2000)</li><li value="14">Ultimate Spider-Man #14 (2000)</li><li value="15">Ultimate Spider-Man #15 (2000)</li><li value="16">Ultimate Spider-Man #16 (2000)</li><li value="17">Ultimate Spider-Man #17 (2000)</li><li value="18">Ultimate Spider-Man #18 (2000)</li><li value="19">Ultimate Spider-Man #19 (2000)</li><li value="20">Ultimate Spider-Man #20 (2000)</li><li value="21">Ultimate Spider-Man #21 (2000)</li><li value="22">Ultimate Spider-Man #22 (2000)</li><li value="23">Ultimate Spider-Man #23 (2000)</li><li value="24">Ultimate Spider-Man #24 (2000)</li><li value="25">Ultimate Spider-Man #25 (2000)</li><li value="26">Ultimate Spider-Man #26 (2000)</li><li value="27">Ultimate Spider-Man #27 (2000)</li><li value="28">Ultimate Spider-Man #28 (2000)</li><li value="29">Ultimate Spider-Man #29 (2000)</li><li value="30">Ultimate Spider-Man #30 (2000)</li><li value="31">Ultimate Spider-Man #31 (2000)</li><li value="32">Ultimate Spider-Man #32 (2000)</li><li value="33">Ultimate Spider-Man #1/2 (2002)</li><li value="34">Ultimate Spider-Man #33 (2000)</li><li value="35">Ultimate Spider-Man #34 (2000)</li><li value="36">Ultimate Spider-Man #35 (2000)</li><li value="37">Ultimate Spider-Man #36 (2000)</li><li value="38">Ultimate Spider-Man #37 (2000)</li><li value="39">Ultimate Spider-Man #38 (2000)</li><li value="40">Ultimate Spider-Man #39 (2000)</li><li value="41">Ultimate Spider-Man #40 (2000)</li><li value="42">Ultimate Spider-Man #41 (2000)</li><li value="43">Ultimate Spider-Man #42 (2000)</li><li value="44">Ultimate Spider-Man #43 (2000)</li><li value="45">Ultimate Spider-Man #44 (2000)</li><li value="46">Ultimate Spider-Man #45 (2000)</li><li value="47">Ultimate Spider-Man #46 (2000)</li><li value="48">Ultimate Spider-Man #47 (2000)</li><li value="49">Ultimate Spider-Man #48 (2000)</li><li value="50">Ultimate Spider-Man #49 (2000)</li><li value="51">Ultimate Spider-Man #50 (2000)</li><li value="52">Ultimate Spider-Man #51 (2000)</li><li value="53">Ultimate Spider-Man #52 (2000)</li><li value="54">Ultimate Spider-Man #53 (2000)</li><li value="55">Ultimate Spider-Man #54 (2000)</li><li value="56">Ultimate Spider-Man #55 (2000)</li><li value="57">Ultimate Spider-Man #56 (2000)</li><li value="58">Ultimate Spider-Man #57 (2000)</li><li value="59">Ultimate Spider-Man #58 (2000)</li><li value="60">Ultimate Spider-Man #59 (2000)</li><li value="61">Ultimate Spider-Man #60 (2000)</li><li value="62">Ultimate Spider-Man #61 (2000)</li><li value="63">Ultimate Spider-Man #62 (2000)</li><li value="64">Ultimate Spider-Man #63 (2000)</li><li value="65">Ultimate Spider-Man #64 (2000)</li><li value="66">Ultimate Spider-Man #65 (2000)</li><li value="67">Ultimate Spider-Man #66 (2000)</li><li value="68">Ultimate Spider-Man #67 (2000)</li><li value="69">Ultimate Spider-Man #68 (2000)</li><li value="70">Ultimate Spider-Man #69 (2000)</li><li value="71">Ultimate Spider-Man #70 (2000)</li><li value="72">Ultimate Spider-Man #71 (2000)</li><li value="73">Ultimate Spider-Man #72 (2000)</li><li value="74">Ultimate Spider-Man #73 (2000)</li><li value="75">Ultimate Spider-Man #74 (2000)</li><li value="76">Ultimate Spider-Man #75 (2000)</li><li value="77">Ultimate Spider-Man #76 (2000)</li><li value="78">Ultimate Spider-Man #77 (2000)</li><li value="79">Ultimate Spider-Man #78 (2000)</li><li value="80">Ultimate Spider-Man #79 (2000)</li><li value="81">Ultimate Spider-Man #80 (2000)</li><li value="82">Ultimate Spider-Man #81 (2000)</li><li value="83">Ultimate Spider-Man #82 (2000)</li><li value="84">Ultimate Spider-Man #83 (2000)</li><li value="85">Ultimate Spider-Man #84 (2000)</li><li value="86">Ultimate Spider-Man #85 (2000)</li></ol><a class="amz" href="https://www.amazon.co.uk/s?k=Ultimate+Spider-Man+Marvel+collection&amp;tag=exr616-21" target="_blank" rel="noopener sponsored">Find Ultimate Spider-Man collections on Amazon UK (paid link)</a></details><details class="run"><summary><span class="run-name">Ultimate Spider-Man Annual</span><span class="run-range">#1</span><span class="run-count">1 entry</span></summary><ol><li value="87">Ultimate Spider-Man Annual #1 (2006)</li></ol></details><details class="run"><summary><span class="run-name">Ultimate Spider-Man</span><span class="run-range">#86 – #90</span><span class="run-count">5 entries</span></summary><ol><li value="88">Ultimate Spider-Man #86 (2000)</li><li value="89">Ultimate Spider-Man #87 (2000)</li><li value="90">Ultimate Spider-Man #88 (2000)</li><li value="91">Ultimate Spider-Man #89 (2000)</li><li value="92">Ultimate Spider-Man #90 (2000)</li></ol><a class="amz" href="https://www.amazon.co.uk/s?k=Ultimate+Spider-Man+Marvel+collection&amp;tag=exr616-21" target="_blank" rel="noopener sponsored">Find Ultimate Spider-Man collections on Amazon UK (paid link)</a></details><details class="run"><summary><span class="run-name">Ultimate Spider-Man Annual</span><span class="run-range">#2</span><span class="run-count">1 entry</span></summary><ol><li value="93">Ultimate Spider-Man Annual #2 (2006)</li></ol></details><details class="run"><summary><span class="run-name">Ultimate Spider-Man</span><span class="run-range">#91 – #127</span><span class="run-count">37 entries</span></summary><ol><li value="94">Ultimate Spider-Man #91 (2000)</li><li value="95">Ultimate Spider-Man #92 (2000)</li><li value="96">Ultimate Spider-Man #93 (2000)</li><li value="97">Ultimate Spider-Man #94 (2000)</li><li value="98">Ultimate Spider-Man #95 (2000)</li><li value="99">Ultimate Spider-Man #96 (2000)</li><li value="100">Ultimate Spider-Man #97 (2000)</li><li value="101">Ultimate Spider-Man #98 (2000)</li><li value="102">Ultimate Spider-Man #99 (2000)</li><li value="103">Ultimate Spider-Man #100 (2000)</li><li value="104">Ultimate Spider-Man #101 (2000)</li><li value="105">Ultimate Spider-Man #102 (2000)</li><li value="106">Ultimate Spider-Man #103 (2000)</li><li value="107">Ultimate Spider-Man #104 (2000)</li><li value="108">Ultimate Spider-Man #105 (2000)</li><li value="109">Ultimate Spider-Man #106 (2000)</li><li value="110">Ultimate Spider-Man #107 (2000)</li><li value="111">Ultimate Spider-Man #108 (2000)</li><li value="112">Ultimate Spider-Man #109 (2000)</li><li value="113">Ultimate Spider-Man #110 (2000)</li><li value="114">Ultimate Spider-Man #111 (2000)</li><li value="115">Ultimate Spider-Man #112 (2000)</li><li value="116">Ultimate Spider-Man #113 (2000)</li><li value="117">Ultimate Spider-Man #114 (2000)</li><li value="118">Ultimate Spider-Man #115 (2000)</li><li value="119">Ultimate Spider-Man #116 (2000)</li><li value="120">Ultimate Spider-Man #117 (2000)</li><li value="121">Ultimate Spider-Man #118 (2000)</li><li value="122">Ultimate Spider-Man #119 (2000)</li><li value="123">Ultimate Spider-Man #120 (2000)</li><li value="124">Ultimate Spider-Man #121 (2000)</li><li value="125">Ultimate Spider-Man #122 (2000)</li><li value="126">Ultimate Spider-Man #123 (2000)</li><li value="127">Ultimate Spider-Man #124 (2000)</li><li value="128">Ultimate Spider-Man #125 (2000)</li><li value="129">Ultimate Spider-Man #126 (2000)</li><li value="130">Ultimate Spider-Man #127 (2000)</li></ol><a class="amz" href="https://www.amazon.co.uk/s?k=Ultimate+Spider-Man+Marvel+collection&amp;tag=exr616-21" target="_blank" rel="noopener sponsored">Find Ultimate Spider-Man collections on Amazon UK (paid link)</a></details><details class="run"><summary><span class="run-name">Ultimate Spider-Man Annual</span><span class="run-range">#3</span><span class="run-count">1 entry</span></summary><ol><li value="131">Ultimate Spider-Man Annual #3 (2008)</li></ol></details><details class="run"><summary><span class="run-name">Ultimate Spider-Man</span><span class="run-range">#128 – #133</span><span class="run-count">6 entries</span></summary><ol><li value="132">Ultimate Spider-Man #128 (2000)</li><li value="133">Ultimate Spider-Man #129 (2000)</li><li value="134">Ultimate Spider-Man #130 (2000)</li><li value="135">Ultimate Spider-Man #131 (2000)</li><li value="136">Ultimate Spider-Man #132 (2000)</li><li value="137">Ultimate Spider-Man #133 (2000)</li></ol><a class="amz" href="https://www.amazon.co.uk/s?k=Ultimate+Spider-Man+Marvel+collection&amp;tag=exr616-21" target="_blank" rel="noopener sponsored">Find Ultimate Spider-Man collections on Amazon UK (paid link)</a></details><details class="run"><summary><span class="run-name">Ultimate Marvel Team-Up</span><span class="run-range">#1 – #16</span><span class="run-count">16 entries</span></summary><ol><li value="138">Ultimate Marvel Team-Up #1 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="139">Ultimate Marvel Team-Up #2 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="140">Ultimate Marvel Team-Up #3 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="141">Ultimate Marvel Team-Up #4 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="142">Ultimate Marvel Team-Up #5 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="143">Ultimate Marvel Team-Up #6 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="144">Ultimate Marvel Team-Up #7 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="145">Ultimate Marvel Team-Up #8 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="146">Ultimate Marvel Team-Up #9 (2001)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="147">Ultimate Marvel Team-Up #10 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="148">Ultimate Marvel Team-Up #11 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="149">Ultimate Marvel Team-Up #12 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="150">Ultimate Marvel Team-Up #13 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="151">Ultimate Marvel Team-Up #14 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="152">Ultimate Marvel Team-Up #15 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li><li value="153">Ultimate Marvel Team-Up #16 (2002)<span class="note">Optional connected Ultimate Spider-Man material.</span></li></ol><a class="amz" href="https://www.amazon.co.uk/s?k=Ultimate+Marvel+Team-Up+Marvel+collection&amp;tag=exr616-21" target="_blank" rel="noopener sponsored">Find Ultimate Marvel Team-Up collections on Amazon UK (paid link)</a></details><details class="run"><summary><span class="run-name">Ultimate Six</span><span class="run-range">#1–7</span><span class="run-count">1 entry</span></summary><ol><li value="154">Ultimate Six #1–7<span class="note">Optional connected miniseries; commonly integrated into Ultimate Spider-Man reading orders.</span></li></ol></details>
+<p class="small">As an Amazon Associate I earn from qualifying purchases. Comic Orders doesn't host any comics.</p>
+</section>
+<section class="card">
+<h2>More reading orders</h2>
+<div class="others"><a href="spider-man-reading-order.html">Spider-Man reading order →</a><a href="x-men-reading-order.html">X-Men reading order →</a><a href="avengers-reading-order.html">Avengers reading order →</a><a href="fantastic-four-reading-order.html">Fantastic Four reading order →</a><a href="daredevil-reading-order.html">Daredevil reading order →</a></div>
 </section>
 </main>
 </body>

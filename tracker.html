@@ -201,7 +201,7 @@ body[data-library-theme="daredevil"]{--accent:#c92338;--accent2:#c2a15c;--comic-
 <section class="library-card" style="display:none">
   <div class="eyebrow">Marvel Reading Tracker</div>
   <h1 class="library-title">Choose your hero, team or universe</h1>
-  <p class="muted">Spider-Man is ready now. The next reading orders are being added as full checklists so every character can keep its own progress.</p>
+  <p class="muted">Six full reading orders are ready, each with its own progress, ratings and milestones.</p>
   <div id="libraryGrid" class="library-grid"></div>
 </section>
 
@@ -338,6 +338,17 @@ function slug(s){return String(s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g
 function issueSearchUrl(issue){return 'https://www.google.com/search?q='+encodeURIComponent(issue.name+' comic')}
 function marvelSearchUrl(issue){return 'https://www.marvel.com/search?q='+encodeURIComponent(issue.name)}
 function marvelUnlimitedUrl(issue){return 'https://www.marvel.com/unlimited/search?query='+encodeURIComponent(issue.name)}
+const AMAZON_TAG='exr616-21';
+function amazonSearchUrl(query){return 'https://www.amazon.co.uk/s?k='+encodeURIComponent(query)+'&tag='+AMAZON_TAG}
+// Full amazon.co.uk links get the tag added; short amzn.eu share links can't carry a tag, so they fall back to a tagged search.
+function amazonLink(url,fallbackQuery){
+ try{
+  const u=new URL(url);
+  if(/(^|\.)amazon\.co\.uk$/.test(u.hostname)){u.searchParams.set('tag',AMAZON_TAG);return u.toString()}
+ }catch(e){}
+ return amazonSearchUrl(fallbackQuery);
+}
+function seriesName(issue){return issue.title||String(issue.name||'').split(/\s+#/)[0]}
 function wikiSearchUrl(issue){return 'https://marvel.fandom.com/wiki/Special:Search?query='+encodeURIComponent(issue.name)}
 function verifiedLinkHTML(issue){
  const links=Array.isArray(issue.readLinks)?issue.readLinks:[];
@@ -365,20 +376,20 @@ function showIssueDetails(issue){
  <div class="source-buttons"><a class="source-button alt" href="${esc(wiki)}" target="_blank" rel="noopener">Marvel Database Wiki</a></div>
  ${ratingHTML(issue)}
  ${favouriteHTML(issue)}
- ${issue.amazonUrl ? `
  <div class="amazon-affiliate">
    <div class="amazon-affiliate-title">Buy / collect this issue</div>
    <div class="source-buttons">
-     <a class="source-button amazon-button" href="${esc(issue.amazonUrl)}" target="_blank" rel="noopener sponsored">Amazon UK <span>(paid link)</span></a>
+     <a class="source-button amazon-button" href="${esc(issue.amazonUrl?amazonLink(issue.amazonUrl,issue.name+' Marvel'):amazonSearchUrl(issue.name+' Marvel'))}" target="_blank" rel="noopener sponsored">This issue on Amazon UK <span>(paid link)</span></a>
+     <a class="source-button amazon-button" href="${esc(amazonSearchUrl(seriesName(issue)+' Marvel collection'))}" target="_blank" rel="noopener sponsored">${esc(seriesName(issue))} collections <span>(paid link)</span></a>
    </div>
    <div class="amazon-affiliate-note">As an Amazon Associate I earn from qualifying purchases.</div>
- </div>` : ''}
+ </div>
  ${issue.masterworks ? `
  <div class="masterworks-box">
    <div class="masterworks-title">Collected in</div>
    <div>${esc(issue.masterworks.name)}</div>
    <div class="source-buttons" style="margin-top:9px">
-     <a class="source-button amazon-button" href="${esc(issue.masterworks.amazonUrl)}" target="_blank" rel="noopener sponsored">Amazon UK <span>(paid link)</span></a>
+     <a class="source-button amazon-button" href="${esc(amazonLink(issue.masterworks.amazonUrl,issue.masterworks.name))}" target="_blank" rel="noopener sponsored">Amazon UK <span>(paid link)</span></a>
    </div>
    <div class="masterworks-note">This collection includes this issue as part of the early Amazing Spider-Man run.</div>
  </div>` : ''}
@@ -813,7 +824,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(
       const cells = groups[decade].map(issue=>{
         const r = issueRating(issue);
         const name = issueName(issue);
-        const href = 'issue.html?library=' + encodeURIComponent(window.activeLibrary || new URLSearchParams(location.search).get('library') || 'spider-man') + '&issue=' + encodeURIComponent(issueId(issue));
+        const href = 'tracker.html?library=' + encodeURIComponent(window.activeLibrary || new URLSearchParams(location.search).get('library') || 'spider-man') + '&issue=' + encodeURIComponent(issueId(issue));
         return '<a class="rating-issue '+ratingClass(r)+'" href="'+href+'">' +
           '<span class="rating-number">'+escapeHtml(name)+'</span>' +
           '<span class="rating-value">'+(Number.isFinite(r)?r.toFixed(1):'—')+'</span>' +
