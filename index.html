@@ -54,12 +54,12 @@
 <script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Your reading orders'}}catch(e){}</script>
 <script>
 const LIBS=[
-{id:'spider-man',name:'Spider-Man',kind:'Hero',data:'data.json',image:'spider-man.jpg'},
-{id:'ultimate-spider-man',name:'Ultimate Spider-Man',kind:'Alternate Universe',data:'ultimate-spider-man-2000s.json',image:'ultimate-spider-man.jpg'},
-{id:'x-men',name:'X-Men',kind:'Team',data:'x-men.json',image:'x-men.jpeg'},
-{id:'avengers',name:'Avengers',kind:'Team',data:'avengers.json',image:'avengers.jpg'},
-{id:'fantastic-four',name:'Fantastic Four',kind:'Team',data:'fantastic-four.json',image:'fantastic-four.jpg'},
-{id:'daredevil',name:'Daredevil',kind:'Hero',data:'daredevil.json',image:'daredevil.webp'}];
+{id:'spider-man',name:'Spider-Man',kind:'Hero',data:'data.json'},
+{id:'ultimate-spider-man',name:'Ultimate Spider-Man',kind:'Alternate Universe',data:'ultimate-spider-man-2000s.json'},
+{id:'x-men',name:'X-Men',kind:'Team',data:'x-men.json'},
+{id:'avengers',name:'Avengers',kind:'Team',data:'avengers.json'},
+{id:'fantastic-four',name:'Fantastic Four',kind:'Team',data:'fantastic-four.json'},
+{id:'daredevil',name:'Daredevil',kind:'Hero',data:'daredevil.json'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(k,d={})=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};

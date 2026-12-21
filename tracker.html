@@ -362,12 +362,12 @@ $('markShown').onclick=()=>{const list=filteredItems();if(!list.length)return;if
 $('next').onclick=()=>{const x=items.find(i=>!state.done[i.id]);if(!x)return;state.status[x.id]='reading';save();$('search').value=x.name;filterIds.forEach(id=>$(id).value='all');render();setTimeout(()=>document.querySelector(`[data-issue="${x.id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),60)};
 
 const DEFAULT_LIBRARY=[
-  {id:'spider-man',name:'Spider-Man',kind:'Hero',ready:true,data:'data.json',image:'spider-man.jpg',background:'spider-man.jpg',description:'Spider-Man reading checklist.'},
-  {id:'ultimate-spider-man',name:'Ultimate Spider-Man',kind:'Alternate Universe',ready:true,data:'ultimate-spider-man-2000s.json',image:'ultimate-spider-man.jpg',background:'ultimate-spider-man.jpg',description:'The 2000s Ultimate Universe Spider-Man reading order.'},
-  {id:'x-men',name:'X-Men',kind:'Team',ready:true,data:'x-men.json',image:'x-men.jpeg',background:'x-men.jpeg',description:'X-Men reading checklist.'},
-  {id:'avengers',name:'Avengers',kind:'Team',ready:true,data:'avengers.json',image:'avengers.jpg',background:'avengers.jpg',description:'Avengers reading checklist.'},
-  {id:'fantastic-four',name:'Fantastic Four',kind:'Team',ready:true,data:'fantastic-four.json',image:'fantastic-four.jpg',background:'fantastic-four.jpg',description:'Fantastic Four reading checklist.'},
-  {id:'daredevil',name:'Daredevil',kind:'Hero',ready:true,data:'daredevil.json',image:'daredevil.webp',background:'daredevil.webp',description:'Daredevil reading checklist.'}
+  {id:'spider-man',name:'Spider-Man',kind:'Hero',ready:true,data:'data.json',description:'Spider-Man reading checklist.'},
+  {id:'ultimate-spider-man',name:'Ultimate Spider-Man',kind:'Alternate Universe',ready:true,data:'ultimate-spider-man-2000s.json',description:'The 2000s Ultimate Universe Spider-Man reading order.'},
+  {id:'x-men',name:'X-Men',kind:'Team',ready:true,data:'x-men.json',description:'X-Men reading checklist.'},
+  {id:'avengers',name:'Avengers',kind:'Team',ready:true,data:'avengers.json',description:'Avengers reading checklist.'},
+  {id:'fantastic-four',name:'Fantastic Four',kind:'Team',ready:true,data:'fantastic-four.json',description:'Fantastic Four reading checklist.'},
+  {id:'daredevil',name:'Daredevil',kind:'Hero',ready:true,data:'daredevil.json',description:'Daredevil reading checklist.'}
 ];
 
 let libraryCache=DEFAULT_LIBRARY;
@@ -468,7 +468,6 @@ function switchLibrary(id){
 function applyLibraryVisuals(entry){
   const body=$('appBody');
   if(body){
-    body.style.setProperty('--library-bg',entry.background ? `url("${entry.background}")` : 'none');
     body.dataset.libraryTheme=entry.id || 'spider-man';
   }
   if($('trackerTitle')){$('trackerTitle').textContent=entry.name;document.title=entry.name+' tracker | Comic Orders'}
@@ -482,12 +481,6 @@ function renderLibrary(){
 
   $('libraryGrid').innerHTML=lib.map(x=>`
     <button class="hero-card ${x.id===activeLibrary?'active':''}" type="button" data-library="${esc(x.id)}">
-      <div class="hero-image">
-        <img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="hero-image-fallback" style="display:none">${esc(x.name)}</div>
-        <div class="hero-image-shade"></div>
-      </div>
       <div class="hero-card-content">
         <div class="hero-kind">${esc(x.kind)}</div>
         <div class="hero-name">${esc(x.name)}</div>

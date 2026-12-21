@@ -17,7 +17,7 @@ AMAZON_TAG = "exr616-21"
 
 LIBRARIES = [
     {
-        "id": "spider-man", "line": "Peter Parker from Amazing Fantasy #15 to today.", "name": "Spider-Man", "kind": "Hero", "data": "data.json", "image": "spider-man.jpg",
+        "id": "spider-man", "line": "Peter Parker from Amazing Fantasy #15 to today.", "name": "Spider-Man", "kind": "Hero", "data": "data.json",
         "description": "The complete Spider-Man reading order, from Amazing Fantasy #15 to today, with a free tracker to check off every issue.",
         "intro": [
             "Spider-Man first appeared in Amazing Fantasy #15 in 1962, created by Stan Lee and Steve Ditko, and got his own series, The Amazing Spider-Man, the following year. Sixty years of comics later, knowing where to start and what to read next is the hard part.",
@@ -26,7 +26,7 @@ LIBRARIES = [
         "start": "Start with Amazing Fantasy #15, then read The Amazing Spider-Man from #1. The Lee and Ditko issues, followed by John Romita Sr.'s run, are still the foundation everything else builds on.",
     },
     {
-        "id": "ultimate-spider-man", "line": "The self-contained 2000s run by Bendis and Bagley. A good first read.", "name": "Ultimate Spider-Man", "kind": "Alternate Universe", "data": "ultimate-spider-man-2000s.json", "image": "ultimate-spider-man.jpg",
+        "id": "ultimate-spider-man", "line": "The self-contained 2000s run by Bendis and Bagley. A good first read.", "name": "Ultimate Spider-Man", "kind": "Alternate Universe", "data": "ultimate-spider-man-2000s.json",
         "description": "The original 2000s Ultimate Spider-Man reading order by Bendis and Bagley, with a free tracker to check off every issue.",
         "intro": [
             "Ultimate Spider-Man launched in 2000 as a fresh retelling of Peter Parker's story for a new generation, written by Brian Michael Bendis and drawn for its first hundred-plus issues by Mark Bagley.",
@@ -35,7 +35,7 @@ LIBRARIES = [
         "start": "Begin with Ultimate Spider-Man #1 and read straight through. The order below adds the crossovers and tie-ins in the places they belong.",
     },
     {
-        "id": "x-men", "line": "Marvel's mutants, from 1963 through the Claremont era and every spin-off.", "name": "X-Men", "kind": "Team", "data": "x-men.json", "image": "x-men.jpeg",
+        "id": "x-men", "line": "Marvel's mutants, from 1963 through the Claremont era and every spin-off.", "name": "X-Men", "kind": "Team", "data": "x-men.json",
         "description": "The complete X-Men reading order, from 1963 to today, with a free tracker to check off every issue as you go.",
         "intro": [
             "The X-Men debuted in 1963 from Stan Lee and Jack Kirby, but the team most readers know began with Giant-Size X-Men #1 in 1975, which introduced Storm, Colossus and Nightcrawler and kicked off Chris Claremont's legendary run on Uncanny X-Men.",
@@ -44,7 +44,7 @@ LIBRARIES = [
         "start": "Most readers start at Giant-Size X-Men #1 and the Claremont era of Uncanny X-Men. If you'd like the full history, begin with X-Men #1 (1963).",
     },
     {
-        "id": "avengers", "line": "Earth's Mightiest Heroes across every volume and major event.", "name": "Avengers", "kind": "Team", "data": "avengers.json", "image": "avengers.jpg",
+        "id": "avengers", "line": "Earth's Mightiest Heroes across every volume and major event.", "name": "Avengers", "kind": "Team", "data": "avengers.json",
         "description": "The complete Avengers reading order, from 1963 to today, with a free tracker to check off every issue as you go.",
         "intro": [
             "Earth's Mightiest Heroes first assembled in The Avengers #1 in 1963, by Stan Lee and Jack Kirby, bringing together Iron Man, Thor, Hulk, Ant-Man and the Wasp, with Captain America joining soon after.",
@@ -53,7 +53,7 @@ LIBRARIES = [
         "start": "Start with The Avengers #1 (1963) for the full story, or jump to the beginning of any later volume for a cleaner entry point.",
     },
     {
-        "id": "fantastic-four", "line": "Marvel's First Family, starting with the comic that began the Marvel Age.", "name": "Fantastic Four", "kind": "Team", "data": "fantastic-four.json", "image": "fantastic-four.jpg",
+        "id": "fantastic-four", "line": "Marvel's First Family, starting with the comic that began the Marvel Age.", "name": "Fantastic Four", "kind": "Team", "data": "fantastic-four.json",
         "description": "The complete Fantastic Four reading order, from 1961 to today, with a free tracker to check off every issue as you go.",
         "intro": [
             "Fantastic Four #1, by Stan Lee and Jack Kirby in 1961, is the comic that started the Marvel Age. Lee and Kirby's run that followed introduced Doctor Doom, the Silver Surfer, Galactus and much of the Marvel Universe.",
@@ -62,7 +62,7 @@ LIBRARIES = [
         "start": "Start with Fantastic Four #1 (1961). The first hundred-odd issues by Lee and Kirby are essential reading for any Marvel fan.",
     },
     {
-        "id": "daredevil", "line": "Matt Murdock, from Lee and Everett through Frank Miller and beyond.", "name": "Daredevil", "kind": "Hero", "data": "daredevil.json", "image": "daredevil.webp",
+        "id": "daredevil", "line": "Matt Murdock, from Lee and Everett through Frank Miller and beyond.", "name": "Daredevil", "kind": "Hero", "data": "daredevil.json",
         "description": "The complete Daredevil reading order, from 1964 to today, with a free tracker to check off every issue as you go.",
         "intro": [
             "Daredevil #1 arrived in 1964, created by Stan Lee and Bill Everett. The character was redefined by Frank Miller's run in the late 1970s and early 1980s, and his story Born Again remains one of the most acclaimed in comics.",
@@ -708,6 +708,22 @@ def main():
         built.append((lib, items))
         print(f"{lib['id']}: {len(items)} entries")
     (ROOT / "reading-orders.html").write_text(build_index(built), encoding="utf-8")
+    page404 = head("Page not found | Comic Orders", "This page doesn't exist on Comic Orders.", SITE + "/404.html", '<meta name="robots" content="noindex">')
+    page404 = page404.replace("<head>", '<head>\n<base href="/">', 1)
+    (ROOT / "404.html").write_text(page404 + f"""
+<body>
+<div class="wrap">
+{header()}
+<main>
+<h1>That page isn't here</h1>
+<p class="lead">The link may be old or mistyped. Everything on Comic Orders is a tap away from the reading orders page.</p>
+<div class="button-row"><a class="cta" href="reading-orders.html">See all reading orders</a><a class="cta secondary" href="index.html">Search for an issue</a></div>
+</main>
+{FOOTER}
+</div>
+</body>
+</html>
+""", encoding="utf-8")
     for ev in EVENTS:
         (ROOT / f"{ev['id']}-reading-order.html").write_text(build_event(ev), encoding="utf-8")
     for lib, items in built:
