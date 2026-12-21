@@ -33,6 +33,12 @@
 <section class="section"><h2>Your top three</h2><div id="top" class="list"></div></section>
 <section class="section"><h2>Your bottom three</h2><div id="bottom" class="list"></div></section>
 </div>
+<section class="section" id="backup">
+<h2>Back up your progress</h2>
+<p>Your progress lives in this browser only. Download a backup to keep it safe, or to move it to another phone or computer.</p>
+<div class="button-row"><button class="btn primary" id="backupDownload" type="button">Download backup</button><label class="btn" for="backupFile">Restore from backup</label><input id="backupFile" type="file" accept="application/json,.json" hidden></div>
+<p class="small" id="backupStatus" aria-live="polite"></p>
+</section>
 </main>
 <footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
@@ -65,6 +71,36 @@ async function run(){
  $('milestones').innerHTML=html;
 }
 run();
+</script>
+<script>
+(function(){
+  var PREFIXES=['marvelProgress:','marvelRatings:','comicEvents:'],KEYS=['marvelFavourites','activeMarvelLibrary'];
+  function ours(k){return KEYS.indexOf(k)>-1||PREFIXES.some(function(p){return k.indexOf(p)===0})}
+  var status=document.getElementById('backupStatus');
+  document.getElementById('backupDownload').onclick=function(){
+    var data={};
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(ours(k))data[k]=localStorage.getItem(k)}}catch(e){status.textContent='Your browser blocked access to saved progress, so there is nothing to back up.';return}
+    var blob=new Blob([JSON.stringify({app:'comic-orders',version:1,exported:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='comic-orders-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    status.textContent='Backup downloaded. Keep the file somewhere safe.';
+  };
+  document.getElementById('backupFile').onchange=function(e){
+    var file=e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var parsed;try{parsed=JSON.parse(reader.result)}catch(err){status.textContent='That file isn\'t a Comic Orders backup. Choose the .json file you downloaded from this page.';return}
+      if(!parsed||parsed.app!=='comic-orders'||typeof parsed.data!=='object'){status.textContent='That file isn\'t a Comic Orders backup. Choose the .json file you downloaded from this page.';return}
+      if(!confirm('Replace the progress saved in this browser with this backup?'))return;
+      try{
+        for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(ours(k))localStorage.removeItem(k)}
+        Object.keys(parsed.data).forEach(function(k){if(ours(k))localStorage.setItem(k,String(parsed.data[k]))});
+      }catch(err){status.textContent='Your browser blocked saving the backup. Check that site data is allowed, then try again.';return}
+      status.textContent='Progress restored.';setTimeout(function(){location.reload()},600);
+    };
+    reader.readAsText(file);e.target.value='';
+  };
+})();
 </script>
 </body>
 </html>
