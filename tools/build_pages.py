@@ -270,6 +270,150 @@ GUIDES = {
 }
 
 
+def issue_range(series, first, last):
+    return [f"{series} #{n}" for n in range(first, last + 1)]
+
+
+# Event reading orders: the core issues only. Each section is read in order.
+EVENTS = [
+    {
+        "id": "civil-war", "name": "Civil War", "year": "2006 to 2007",
+        "description": "The Civil War reading order: the seven-issue main series plus the tie-ins worth reading, with a checklist that saves your progress.",
+        "lead": "A new law forces superheroes to register with the government, and Iron Man and Captain America end up on opposite sides. Read the main series first, then the tie-ins that matter most.",
+        "sections": [
+            {"heading": "The main series", "by": "Mark Millar and Steve McNiven", "query": "Civil War Millar McNiven",
+             "issues": issue_range("Civil War", 1, 7)},
+            {"heading": "Spider-Man's side of the story", "by": "J. Michael Straczynski and Ron Garney", "query": "Civil War Amazing Spider-Man",
+             "note": "Peter's choice about his secret identity is one of the event's biggest moments.",
+             "issues": issue_range("Amazing Spider-Man", 532, 538)},
+            {"heading": "Front Line", "by": "Paul Jenkins and Ramon Bachs", "query": "Civil War Front Line",
+             "note": "The war seen through the eyes of two reporters.",
+             "issues": issue_range("Civil War: Front Line", 1, 11)},
+            {"heading": "Fantastic Four", "by": "J. Michael Straczynski and Mike McKone", "query": "Civil War Fantastic Four",
+             "issues": issue_range("Fantastic Four", 538, 543)},
+            {"heading": "The aftermath", "by": "Ed Brubaker and Steve Epting", "query": "Captain America 25 Brubaker",
+             "issues": ["Captain America #25"]},
+        ],
+    },
+    {
+        "id": "secret-wars-1984", "name": "Secret Wars (1984)", "year": "1984 to 1985",
+        "description": "The original Secret Wars reading order: all twelve issues of Marvel's first big crossover, with a checklist that saves your progress.",
+        "lead": "A cosmic being drops Marvel's heroes and villains on an alien world and tells them to fight. This is where Spider-Man gets his black costume.",
+        "sections": [
+            {"heading": "The main series", "by": "Jim Shooter, Mike Zeck and Bob Layton", "query": "Marvel Super Heroes Secret Wars 1984",
+             "issues": issue_range("Marvel Super Heroes Secret Wars", 1, 12)},
+            {"heading": "Back home", "by": "Tom DeFalco and Ron Frenz", "query": "Amazing Spider-Man black costume",
+             "note": "Spider-Man returns to New York in his new black costume.",
+             "issues": ["Amazing Spider-Man #252"]},
+        ],
+    },
+    {
+        "id": "secret-wars-2015", "name": "Secret Wars (2015)", "year": "2012 to 2016",
+        "description": "The Secret Wars (2015) reading order: Jonathan Hickman's Avengers and New Avengers, then the nine-issue event, with a checklist that saves your progress.",
+        "lead": "Jonathan Hickman spent three years building to the end of the Marvel Universe. Read his two Avengers series side by side, then the event itself.",
+        "sections": [
+            {"heading": "Avengers", "by": "Jonathan Hickman and others", "query": "Avengers Hickman",
+             "note": "Read this alongside New Avengers. The stories cross over more and more as they go.",
+             "issues": issue_range("Avengers Vol. 5", 1, 44)},
+            {"heading": "New Avengers", "by": "Jonathan Hickman and others", "query": "New Avengers Hickman",
+             "issues": issue_range("New Avengers Vol. 3", 1, 33)},
+            {"heading": "The main series", "by": "Jonathan Hickman and Esad Ribic", "query": "Secret Wars Hickman Ribic",
+             "issues": issue_range("Secret Wars", 1, 9)},
+        ],
+    },
+    {
+        "id": "infinity-gauntlet", "name": "Infinity Gauntlet", "year": "1990 to 1991",
+        "description": "The Infinity Gauntlet reading order: Thanos's return, his quest for the Infinity Gems and the six-issue event, with a checklist that saves your progress.",
+        "lead": "Thanos gathers the Infinity Gems and wipes out half the universe. Jim Starlin's story is the one the films were built on.",
+        "sections": [
+            {"heading": "Thanos returns", "by": "Jim Starlin and Ron Lim", "query": "Silver Surfer Starlin Lim Thanos",
+             "note": "Optional background, but it sets up why Thanos wants the gems.",
+             "issues": issue_range("Silver Surfer Vol. 3", 34, 38)},
+            {"heading": "The Thanos Quest", "by": "Jim Starlin and Ron Lim", "query": "Thanos Quest Starlin",
+             "issues": issue_range("The Thanos Quest", 1, 2)},
+            {"heading": "The main series", "by": "Jim Starlin, George Perez and Ron Lim", "query": "Infinity Gauntlet Starlin Perez",
+             "issues": issue_range("The Infinity Gauntlet", 1, 6)},
+        ],
+    },
+    {
+        "id": "house-of-x", "name": "House of X and Powers of X", "year": "2019",
+        "description": "The House of X and Powers of X reading order: all twelve issues in the order they were released, with a checklist that saves your progress.",
+        "lead": "Two six-issue series that rebuilt the X-Men's world and started the Krakoa era. They were released alternately and should be read that way.",
+        "sections": [
+            {"heading": "Both series, in release order", "by": "Jonathan Hickman, Pepe Larraz and R.B. Silva", "query": "House of X Powers of X",
+             "issues": ["House of X #1", "Powers of X #1", "House of X #2", "Powers of X #2", "Powers of X #3", "House of X #3",
+                        "House of X #4", "Powers of X #4", "House of X #5", "Powers of X #5", "House of X #6", "Powers of X #6"]},
+        ],
+    },
+]
+
+
+EVENT_JS = """<script>
+(function(){
+  var key='comicEvents:'+document.body.dataset.event,state={};
+  try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  var boxes=[].slice.call(document.querySelectorAll('.event-issue input'));
+  function update(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('eventCount').textContent=n+' of '+boxes.length+' read';
+    document.getElementById('eventFill').style.width=(boxes.length?n/boxes.length*100:0)+'%';
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.value];
+    b.addEventListener('change',function(){state[b.value]=b.checked;if(!b.checked)delete state[b.value];try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}update()});
+  });
+  update();
+})();
+</script>"""
+
+
+def build_event(ev):
+    page = f"{ev['id']}-reading-order.html"
+    url = f"{SITE}/{page}"
+    total = sum(len(sec["issues"]) for sec in ev["sections"])
+    n = 0
+    secs = []
+    for sec in ev["sections"]:
+        lis = []
+        for name in sec["issues"]:
+            n += 1
+            lis.append(f'<li class="event-issue"><label><input class="issue-checkbox" type="checkbox" value="{esc(name)}">'
+                       f'<span class="spider-check" aria-hidden="true"></span><span class="num">{n}</span><span>{esc(name)}</span></label></li>')
+        note = f'<p>{esc(sec["note"])}</p>' if sec.get("note") else ""
+        secs.append(f'<div class="event-section"><h3>{esc(sec["heading"])}</h3><p class="pick-meta">By {esc(sec["by"])}</p>{note}'
+                    f'<ol class="event-list">{"".join(lis)}</ol>'
+                    f'<a class="buy-link" href="{esc(amazon_search(sec["query"]))}" target="_blank" rel="noopener sponsored">Find it collected on Amazon UK (paid link)</a></div>')
+    others = "".join(f'<li><a href="{o["id"]}-reading-order.html">{esc(o["name"])}</a></li>' for o in EVENTS if o["id"] != ev["id"])
+    title = f"{ev['name']} Reading Order | Comic Orders"
+    return f"""{head(title, ev['description'], url)}
+<body data-event="{ev['id']}">
+<div class="wrap">
+{header()}
+<main>
+<p class="muted"><a href="reading-orders.html#events">Events</a> / {esc(ev['year'])}</p>
+<h1>{esc(ev['name'])} reading order</h1>
+<p class="lead">{esc(ev['lead'])}</p>
+<ul class="fact-list event-facts"><li><span>Issues</span><b>{total}</b></li><li><span>Published</span><b>{esc(ev['year'])}</b></li></ul>
+<section class="section">
+<div class="section-head"><h2>The reading order</h2><span class="small" id="eventCount" aria-live="polite"></span></div>
+<div class="bar"><div class="fill" id="eventFill"></div></div>
+<p class="small">Tick issues off as you read. Your progress is saved in this browser.</p>
+{''.join(secs)}
+<p class="disclosure">Links to Amazon are paid links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+</section>
+<section class="section">
+<h2>More events</h2>
+<ul class="other-orders">{others}</ul>
+</section>
+</main>
+{FOOTER}
+</div>
+{EVENT_JS}
+</body>
+</html>
+"""
+
+
 def build_guide(lib, items, guide):
     page = f"where-to-start-{lib['id']}.html"
     url = f"{SITE}/{page}"
@@ -499,6 +643,14 @@ def build_index(libs_items):
 <section class="section">
 <ul class="order-index">{''.join(rows)}</ul>
 </section>
+<section class="section" id="guides">
+<div class="section-head"><h2>Where to start</h2><span class="small">Ten-story guides for new readers</span></div>
+<ul class="other-orders">{''.join(f'<li><a href="where-to-start-{k}.html">{esc(next(l["name"] for l in LIBRARIES if l["id"] == k))}</a></li>' for k in GUIDES)}</ul>
+</section>
+<section class="section" id="events">
+<div class="section-head"><h2>Events</h2><span class="small">The core issues of Marvel's biggest crossovers</span></div>
+<ul class="order-index">{''.join(f'<li><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
+</section>
 </main>
 {FOOTER}
 </div>
@@ -517,12 +669,14 @@ def main():
         built.append((lib, items))
         print(f"{lib['id']}: {len(items)} entries")
     (ROOT / "reading-orders.html").write_text(build_index(built), encoding="utf-8")
+    for ev in EVENTS:
+        (ROOT / f"{ev['id']}-reading-order.html").write_text(build_event(ev), encoding="utf-8")
     for lib, items in built:
         if lib["id"] in GUIDES:
             (ROOT / f"where-to-start-{lib['id']}.html").write_text(build_guide(lib, items, GUIDES[lib["id"]]), encoding="utf-8")
 
     today = date.today().isoformat()
-    pages = ["", "reading-orders.html"] + [f"{l['id']}-reading-order.html" for l in LIBRARIES] + [f"where-to-start-{k}.html" for k in GUIDES]
+    pages = ["", "reading-orders.html"] + [f"{l['id']}-reading-order.html" for l in LIBRARIES] + [f"where-to-start-{k}.html" for k in GUIDES] + [f"{e['id']}-reading-order.html" for e in EVENTS]
     urls = "\n".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
