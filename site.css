@@ -279,3 +279,15 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .score{font-weight:800;font-size:22px;font-variation-settings:"wdth" var(--narrow);font-variant-numeric:tabular-nums}
 .status{color:var(--graphite);padding:10px 0}
 .continue-item:not(.started) .bar{display:none}.continue-item:not(.started) .meta{margin-bottom:14px}
+
+/* ---------- Where-to-start guides ---------- */
+.short-answer{margin-top:28px;padding:18px 20px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--yellow);max-width:720px}
+.short-answer h2{font-size:24px;margin-bottom:8px}
+.short-answer p{margin:0}
+.picks{list-style:none;margin:0;padding:0}
+.pick{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.pick:first-child{padding-top:8px}
+.pick-num{font-size:72px;line-height:.8;font-weight:800;font-variation-settings:"wdth" var(--narrow);color:var(--red);font-variant-numeric:tabular-nums}
+.pick h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:8px}
+.pick-meta{color:var(--graphite);font-size:15px}
+@media(max-width:560px){.pick{grid-template-columns:1fr;gap:6px}.pick-num{font-size:48px}}

@@ -73,6 +73,95 @@ LIBRARIES = [
 ]
 
 
+# "Where to start" guides. Each pick lists the issues, why it matters, an Amazon search and
+# (when the issue is in the reading order) the tracker entry to jump to.
+GUIDES = {
+    "spider-man": {
+        "title": "Where to start reading Spider-Man",
+        "description": "The ten best places to start reading Spider-Man comics, in publication order, with links to buy each story and track it issue by issue.",
+        "lead": "Sixty years of Spider-Man comics is a lot. These ten stories are the best way in: read them in this order and you'll know Peter Parker, his world and his greatest villains.",
+        "short": "Start with Amazing Fantasy #15 and the first issues of The Amazing Spider-Man. If you'd rather begin somewhere modern and self-contained, start Ultimate Spider-Man #1 instead.",
+        "picks": [
+            {"name": "Amazing Fantasy #15 and the Lee and Ditko years", "issues": "Amazing Fantasy #15, The Amazing Spider-Man #1 to #38", "year": "1962 to 1966",
+             "by": "Stan Lee and Steve Ditko", "query": "Amazing Spider-Man Lee Ditko collection", "track": "sp-0001",
+             "why": "Where it all begins: the spider bite, Uncle Ben and the lesson about power and responsibility. Most of Spider-Man's classic villains debut here, and the stories still hold up."},
+            {"name": "The Master Planner saga", "issues": "The Amazing Spider-Man #31 to #33", "year": "1965 to 1966",
+             "by": "Stan Lee and Steve Ditko", "query": "Amazing Spider-Man Master Planner", "track": "sp-0059",
+             "why": "The high point of the Ditko era. Issue #33's sequence of Peter trapped under tons of machinery is one of the most famous moments in comics."},
+            {"name": "The Night Gwen Stacy Died", "issues": "The Amazing Spider-Man #121 and #122", "year": "1973",
+             "by": "Gerry Conway and Gil Kane", "query": "Night Gwen Stacy Died", "track": "sp-0131",
+             "why": "A two-part story that changed superhero comics for good. It's the moment Spider-Man's world stopped being safe."},
+            {"name": "Nothing Can Stop the Juggernaut", "issues": "The Amazing Spider-Man #229 and #230", "year": "1982",
+             "by": "Roger Stern and John Romita Jr.", "query": "Nothing Can Stop the Juggernaut Spider-Man", "track": "sp-0166",
+             "why": "Spider-Man against an enemy he can't possibly beat, and refuses to stop fighting anyway. A perfect short read."},
+            {"name": "The Death of Jean DeWolff", "issues": "Peter Parker, The Spectacular Spider-Man #107 to #110", "year": "1985 to 1986",
+             "by": "Peter David and Rich Buckler", "query": "Death of Jean DeWolff Spider-Man", "track": "sp-0204",
+             "why": "A dark crime story that tests where Spider-Man draws the line, with Daredevil as his conscience."},
+            {"name": "Kraven's Last Hunt", "issues": "Six parts across Web of Spider-Man, The Amazing Spider-Man and The Spectacular Spider-Man", "year": "1987",
+             "by": "J.M. DeMatteis and Mike Zeck", "query": "Kraven's Last Hunt", "track": None,
+             "why": "Often named the best Spider-Man story ever. It isn't part of this reading order's main path, but it reads perfectly on its own."},
+            {"name": "The arrival of Venom", "issues": "The Amazing Spider-Man #298 to #300", "year": "1988",
+             "by": "David Michelinie and Todd McFarlane", "query": "Amazing Spider-Man 300 Venom", "track": "sp-0214",
+             "why": "Todd McFarlane's art redefined how Spider-Man looks, and issue #300 gives Venom his full debut."},
+            {"name": "J. Michael Straczynski's run", "issues": "The Amazing Spider-Man Vol. 2 #30 onward", "year": "2001",
+             "by": "J. Michael Straczynski and John Romita Jr.", "query": "Amazing Spider-Man Straczynski Romita", "track": "sp-0294",
+             "why": "A fresh start for a new century, with Peter working as a teacher and a new mystery about where his powers came from. A good jumping-on point if the older issues feel dated."},
+            {"name": "Spider-Man: Blue", "issues": "Six issues", "year": "2002 to 2003",
+             "by": "Jeph Loeb and Tim Sale", "query": "Spider-Man Blue Loeb Sale", "track": "sp-0358",
+             "why": "Peter looks back on falling in love with Gwen Stacy. A gentle, beautiful book, and a great way to feel the classic era without reading every issue."},
+            {"name": "Dying Wish and Superior Spider-Man", "issues": "The Amazing Spider-Man #698 to #700, then Superior Spider-Man #1 onward", "year": "2012 to 2013",
+             "by": "Dan Slott and others", "query": "Superior Spider-Man", "track": "sp-0654",
+             "why": "The boldest twist in years: Doctor Octopus takes over Peter's life. Divisive when it came out, now a modern favourite."},
+        ],
+        "fresh": ("ultimate-spider-man", "Prefer a clean start? Ultimate Spider-Man retells Peter's story from the beginning, with no backstory needed."),
+    },
+}
+
+
+def build_guide(lib, items, guide):
+    page = f"where-to-start-{lib['id']}.html"
+    url = f"{SITE}/{page}"
+    ids = {x["id"] for x in items}
+    picks = []
+    for n, pk in enumerate(guide["picks"], start=1):
+        track = ""
+        if pk["track"] and pk["track"] in ids:
+            track = f'<a class="cta secondary" href="tracker.html?library={lib["id"]}&amp;issue={pk["track"]}">Track these issues</a>'
+        picks.append(
+            f'<li class="pick"><span class="pick-num">{n}</span><div><h2>{esc(pk["name"])}</h2>'
+            f'<p class="pick-meta">{esc(pk["issues"])}<br>{esc(pk["year"])}, by {esc(pk["by"])}</p>'
+            f'<p>{esc(pk["why"])}</p>'
+            f'<div class="button-row"><a class="cta buy" href="{esc(amazon_search(pk["query"]))}" target="_blank" rel="noopener sponsored">Find it on Amazon UK (paid link)</a>{track}</div></div></li>')
+    fresh_id, fresh_text = guide["fresh"]
+    fresh_name = next(o["name"] for o in LIBRARIES if o["id"] == fresh_id)
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": guide["title"], "description": guide["description"], "url": url}
+    return f"""{head(guide['title'] + ' | Comic Orders', guide['description'], url, '<script type="application/ld+json">' + json.dumps(ld) + '</script>')}
+<body>
+<div class="wrap">
+{header()}
+<main>
+<p class="muted"><a href="{lib['id']}-reading-order.html">{esc(lib['name'])} reading order</a> / Where to start</p>
+<h1>{esc(guide['title']).replace('-', '\u2011')}</h1>
+<p class="lead">{esc(guide['lead'])}</p>
+<div class="short-answer"><h2>The short answer</h2><p>{esc(guide['short'])}</p></div>
+<section class="section">
+<div class="section-head"><h2>Ten stories, in the order they came out</h2></div>
+<ol class="picks">{''.join(picks)}</ol>
+</section>
+<section class="section">
+<h2>Then what?</h2>
+<p>Once you've read a few of these, the <a href="{lib['id']}-reading-order.html">full {esc(lib['name'])} reading order</a> fills in everything between them. {esc(fresh_text)} <a href="{fresh_id}-reading-order.html">See the {esc(fresh_name)} reading order</a>.</p>
+<div class="button-row"><a class="cta" href="tracker.html?library={lib['id']}">Track the full order</a></div>
+<p class="disclosure">Links to Amazon are paid links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+</section>
+</main>
+{{FOOTER}}
+</div>
+</body>
+</html>
+""".replace("{FOOTER}", FOOTER)
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -215,6 +304,7 @@ def build_page(lib, items):
 <section class="section">
 <h2>Where to start</h2>
 <p class="lead">{esc(lib['start'])}</p>
+{f'<p><a class="cta secondary" href="where-to-start-{lib["id"]}.html">Read the ten best places to start</a></p>' if lib['id'] in GUIDES else ''}
 <div class="prose">{intro}</div>
 </section>
 <section class="section" id="order">
@@ -271,9 +361,12 @@ def main():
         built.append((lib, items))
         print(f"{lib['id']}: {len(items)} entries")
     (ROOT / "reading-orders.html").write_text(build_index(built), encoding="utf-8")
+    for lib, items in built:
+        if lib["id"] in GUIDES:
+            (ROOT / f"where-to-start-{lib['id']}.html").write_text(build_guide(lib, items, GUIDES[lib["id"]]), encoding="utf-8")
 
     today = date.today().isoformat()
-    pages = ["", "reading-orders.html"] + [f"{l['id']}-reading-order.html" for l in LIBRARIES]
+    pages = ["", "reading-orders.html"] + [f"{l['id']}-reading-order.html" for l in LIBRARIES] + [f"where-to-start-{k}.html" for k in GUIDES]
     urls = "\n".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
