@@ -708,6 +708,23 @@ def main():
         built.append((lib, items))
         print(f"{lib['id']}: {len(items)} entries")
     (ROOT / "reading-orders.html").write_text(build_index(built), encoding="utf-8")
+    compare = head("Compare reading progress | Comic Orders", "Compare your Marvel reading progress with a friend.", SITE + "/compare.html",
+                   '<meta name="robots" content="noindex"><script src="compare.js" defer></script>')
+    (ROOT / "compare.html").write_text(compare + f"""
+<body>
+<div class="wrap">
+{header()}
+<main>
+<p class="caption">Compare</p>
+<h1 id="compareTitle">Compare with a friend</h1>
+<div id="compareRoot"></div>
+</main>
+{FOOTER}
+</div>
+<script>document.addEventListener('DOMContentLoaded',function(){{renderCompare()}})</script>
+</body>
+</html>
+""", encoding="utf-8")
     page404 = head("Page not found | Comic Orders", "This page doesn't exist on Comic Orders.", SITE + "/404.html", '<meta name="robots" content="noindex">')
     page404 = page404.replace("<head>", '<head>\n<base href="/">', 1)
     (ROOT / "404.html").write_text(page404 + f"""

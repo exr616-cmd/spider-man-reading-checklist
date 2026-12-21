@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script src="share.js" defer></script>
+<script src="compare.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -36,6 +37,15 @@
 <section class="section"><h2>Your top three</h2><div id="top" class="list"></div></section>
 <section class="section"><h2>Your bottom three</h2><div id="bottom" class="list"></div></section>
 </div>
+<section class="section" id="compare">
+<h2>Compare with a friend</h2>
+<p>Send a friend a link to your progress. They'll see how far each of you has got in every reading order, and which issues you've read that they haven't. Nothing is uploaded: your progress is packed into the link itself.</p>
+<label for="compareName">Your name (optional)</label>
+<input id="compareName" class="input" maxlength="24" autocomplete="nickname" style="max-width:320px">
+<div class="button-row" style="margin-top:12px"><button class="btn primary" id="compareShare" type="button">Share your compare link</button></div>
+<p class="small" id="compareStatus" aria-live="polite"></p>
+<input id="compareLink" class="input" readonly hidden>
+</section>
 <section class="section" id="backup">
 <h2>Back up your progress</h2>
 <p>Your progress lives in this browser only. Download a backup to keep it safe, or to move it to another phone or computer.</p>
@@ -104,6 +114,7 @@ run();
     reader.readAsText(file);e.target.value='';
   };
 })();
+document.addEventListener('DOMContentLoaded',function(){setUpCompareShare()});
 document.getElementById('shareProgress').onclick=function(){var st=window.PROFILE_STATS||{read:0,total:0};shareProgressCard({read:st.read,total:st.total,label:'of '+st.total.toLocaleString()+' issues in six reading orders',title:'Marvel reading orders'},this)};
 </script>
 </body>

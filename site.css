@@ -384,3 +384,19 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 @media(max-width:560px){.order-index li:last-child:nth-child(even),.continue-item:last-child:nth-child(even){grid-column:auto}
   .home-hero::after{width:48%;height:70%;top:-8%;right:-10%}}
 .short-answer h2{margin:0 0 10px}
+
+/* ---------- Compare ---------- */
+.compare-figures{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;margin:8px 0 28px}
+.compare-figures .figure:nth-child(n){border-top:0}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+.compare-panel{border:3px solid var(--ink);padding:16px 18px}
+.compare-panel h2{font-size:30px;margin-bottom:4px}
+.compare-panel h2 a{text-decoration:none}
+.compare-panel h3{font-size:18px;margin:16px 0 4px}
+.compare-line{font-weight:600}
+.compare-row{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.compare-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compare-row b{text-align:right;font-variant-numeric:tabular-nums}
+.compare-row .bar{margin:6px 0}
+.fill.them{background-color:var(--red);background-image:radial-gradient(circle,rgba(0,0,0,.25) 32%,transparent 36%)}
