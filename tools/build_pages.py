@@ -115,6 +115,82 @@ GUIDES = {
         ],
         "fresh": ("ultimate-spider-man", "Prefer a clean start? Ultimate Spider-Man retells Peter's story from the beginning, with no backstory needed."),
     },
+    "x-men": {
+        "title": "Where to start reading X-Men",
+        "description": "The ten best places to start reading X-Men comics, in publication order, with links to buy each story and track it issue by issue.",
+        "lead": "The X-Men have the most tangled history in comics, but you don't need to read all of it. These ten stories, read in this order, cover the characters and moments everything else builds on.",
+        "short": "Start with Giant-Size X-Men #1 and Chris Claremont's run on Uncanny X-Men from #94. For a modern starting point, try Astonishing X-Men #1 from 2004.",
+        "picks": [
+            {"name": "The original X-Men", "issues": "X-Men #1", "year": "1963",
+             "by": "Stan Lee and Jack Kirby", "query": "X-Men Lee Kirby Masterworks", "track": "x-men-00001",
+             "why": "Professor X, his first five students and Magneto. The early issues are of their time, but issue #1 sets up the idea that drives every X-Men story since."},
+            {"name": "Giant-Size X-Men #1", "issues": "Giant-Size X-Men #1", "year": "1975",
+             "by": "Len Wein and Dave Cockrum", "query": "Giant-Size X-Men 1", "track": "x-men-00002",
+             "why": "The new, international team: Storm, Colossus, Nightcrawler and Wolverine. This is where the modern X-Men begin."},
+            {"name": "The Dark Phoenix Saga", "issues": "Uncanny X-Men #129 to #137", "year": "1980",
+             "by": "Chris Claremont and John Byrne", "query": "X-Men Dark Phoenix Saga", "track": "x-men-00151",
+             "why": "Jean Grey's transformation and its consequences. The most famous X-Men story, and the peak of Claremont and Byrne's partnership."},
+            {"name": "Days of Future Past", "issues": "Uncanny X-Men #141 and #142", "year": "1981",
+             "by": "Chris Claremont and John Byrne", "query": "X-Men Days of Future Past", "track": "x-men-00163",
+             "why": "A two-issue glimpse of a dark future for mutants. Short, tight and endlessly influential."},
+            {"name": "God Loves, Man Kills", "issues": "Marvel Graphic Novel #5", "year": "1982",
+             "by": "Chris Claremont and Brent Anderson", "query": "X-Men God Loves Man Kills", "track": "x-men-00194",
+             "why": "A standalone story about prejudice that shows exactly why the X-Men matter. A great single-volume read."},
+            {"name": "Wolverine", "issues": "Wolverine #1 to #4 (limited series)", "year": "1982",
+             "by": "Chris Claremont and Frank Miller", "query": "Wolverine Claremont Miller", "track": None,
+             "why": "The story that made Wolverine a star, set in Japan. It isn't part of this reading order's main path, but it reads perfectly on its own."},
+            {"name": "Age of Apocalypse", "issues": "A crossover event across the X-Men titles", "year": "1995",
+             "by": "Scott Lobdell, Mark Waid and others", "query": "X-Men Age of Apocalypse", "track": None,
+             "why": "Every X-Men book is replaced by a nightmare alternate world for four months. Big, ambitious and a fan favourite. It's sold as its own set of collections."},
+            {"name": "Grant Morrison's New X-Men", "issues": "New X-Men #114 onward", "year": "2001",
+             "by": "Grant Morrison and Frank Quitely", "query": "New X-Men Grant Morrison", "track": "x-men-00003",
+             "why": "A bold reinvention that threw out the old formula. Strange, smart and still one of the best runs the team has had."},
+            {"name": "Astonishing X-Men", "issues": "Astonishing X-Men #1 onward", "year": "2004",
+             "by": "Joss Whedon and John Cassaday", "query": "Astonishing X-Men Whedon Cassaday", "track": "x-men-00595",
+             "why": "The friendliest modern starting point: classic characters, sharp dialogue and a self-contained 24-issue story."},
+            {"name": "House of X and Powers of X", "issues": "Two six-issue series, read together", "year": "2019",
+             "by": "Jonathan Hickman, Pepe Larraz and R.B. Silva", "query": "House of X Powers of X", "track": None,
+             "why": "The start of the Krakoa era, which rebuilt the X-Men's whole world. Dense but rewarding, and the gateway to the books that followed."},
+        ],
+    },
+    "daredevil": {
+        "title": "Where to start reading Daredevil",
+        "description": "The ten best places to start reading Daredevil comics, in publication order, with links to buy each story and track it issue by issue.",
+        "lead": "Daredevil has had more great runs than almost any other Marvel hero. These ten stories, read in this order, take you from his first issue to the modern classics.",
+        "short": "Start with Frank Miller's run from Daredevil #158, then read Born Again. For a modern starting point, begin with Mark Waid's Daredevil #1 from 2011.",
+        "picks": [
+            {"name": "Daredevil #1", "issues": "Daredevil #1", "year": "1964",
+             "by": "Stan Lee and Bill Everett", "query": "Daredevil Masterworks Volume 1", "track": "daredevil-00001",
+             "why": "Matt Murdock's origin: the accident, the radar sense and his father's last fight."},
+            {"name": "Frank Miller's first run", "issues": "Daredevil #158 to #191", "year": "1979 to 1983",
+             "by": "Frank Miller and Klaus Janson", "query": "Daredevil Frank Miller Klaus Janson", "track": "daredevil-00015",
+             "why": "The run that turned Daredevil into a noir classic and introduced Elektra. Where most fans start."},
+            {"name": "Born Again", "issues": "Daredevil #227 to #233", "year": "1986",
+             "by": "Frank Miller and David Mazzucchelli", "query": "Daredevil Born Again", "track": "daredevil-00056",
+             "why": "The Kingpin learns Daredevil's secret identity and takes Matt's life apart. Widely considered the best Daredevil story."},
+            {"name": "The Man Without Fear", "issues": "Five issues", "year": "1993",
+             "by": "Frank Miller and John Romita Jr.", "query": "Daredevil The Man Without Fear Miller Romita", "track": "daredevil-00003",
+             "why": "A retelling of Matt's early years that fills in his origin. Easy to read on its own."},
+            {"name": "Guardian Devil", "issues": "Daredevil Vol. 2 #1 to #8", "year": "1998",
+             "by": "Kevin Smith and Joe Quesada", "query": "Daredevil Guardian Devil", "track": "daredevil-00002",
+             "why": "A relaunch that tests Matt's faith and brought Daredevil back to the top of the sales charts."},
+            {"name": "Daredevil: Yellow", "issues": "Six issues", "year": "2001",
+             "by": "Jeph Loeb and Tim Sale", "query": "Daredevil Yellow Loeb Sale", "track": "daredevil-00129",
+             "why": "Matt remembers his first days in costume and his love for Karen Page. A warm, beautifully drawn introduction."},
+            {"name": "Bendis and Maleev", "issues": "Daredevil Vol. 2 #26 onward", "year": "2001",
+             "by": "Brian Michael Bendis and Alex Maleev", "query": "Daredevil Bendis Maleev", "track": "daredevil-00135",
+             "why": "A long crime saga in which Matt's secret identity goes public. Gritty, grounded and hugely influential."},
+            {"name": "Brubaker and Lark", "issues": "Daredevil Vol. 2 #82 onward", "year": "2006",
+             "by": "Ed Brubaker and Michael Lark", "query": "Daredevil Brubaker Lark", "track": "daredevil-00191",
+             "why": "Picks up straight after Bendis, with Matt in prison. A tense, dark continuation."},
+            {"name": "Mark Waid's run", "issues": "Daredevil Vol. 3 #1 onward", "year": "2011",
+             "by": "Mark Waid, Paolo Rivera and Marcos Martin", "query": "Daredevil Mark Waid", "track": "daredevil-00239",
+             "why": "After years of tragedy, Matt decides to enjoy being a hero again. Bright, clever and the best modern starting point."},
+            {"name": "Zdarsky and Checchetto", "issues": "Daredevil Vol. 6 #1 onward", "year": "2019",
+             "by": "Chip Zdarsky and Marco Checchetto", "query": "Daredevil Zdarsky Checchetto", "track": "daredevil-00356",
+             "why": "Matt questions whether Daredevil should exist at all. One of the most acclaimed runs of recent years."},
+        ],
+    },
 }
 
 
@@ -132,8 +208,12 @@ def build_guide(lib, items, guide):
             f'<p class="pick-meta">{esc(pk["issues"])}<br>{esc(pk["year"])}, by {esc(pk["by"])}</p>'
             f'<p>{esc(pk["why"])}</p>'
             f'<div class="button-row"><a class="cta buy" href="{esc(amazon_search(pk["query"]))}" target="_blank" rel="noopener sponsored">Find it on Amazon UK (paid link)</a>{track}</div></div></li>')
-    fresh_id, fresh_text = guide["fresh"]
-    fresh_name = next(o["name"] for o in LIBRARIES if o["id"] == fresh_id)
+    fresh = ""
+    if guide.get("fresh"):
+        fresh_id, fresh_text = guide["fresh"]
+        fresh_name = next(o["name"] for o in LIBRARIES if o["id"] == fresh_id)
+        fresh = f' {esc(fresh_text)} <a href="{fresh_id}-reading-order.html">See the {esc(fresh_name)} reading order</a>.'
+    count = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][len(guide["picks"])]
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": guide["title"], "description": guide["description"], "url": url}
     return f"""{head(guide['title'] + ' | Comic Orders', guide['description'], url, '<script type="application/ld+json">' + json.dumps(ld) + '</script>')}
 <body>
@@ -145,12 +225,12 @@ def build_guide(lib, items, guide):
 <p class="lead">{esc(guide['lead'])}</p>
 <div class="short-answer"><h2>The short answer</h2><p>{esc(guide['short'])}</p></div>
 <section class="section">
-<div class="section-head"><h2>Ten stories, in the order they came out</h2></div>
+<div class="section-head"><h2>{count} stories, in the order they came out</h2></div>
 <ol class="picks">{''.join(picks)}</ol>
 </section>
 <section class="section">
 <h2>Then what?</h2>
-<p>Once you've read a few of these, the <a href="{lib['id']}-reading-order.html">full {esc(lib['name'])} reading order</a> fills in everything between them. {esc(fresh_text)} <a href="{fresh_id}-reading-order.html">See the {esc(fresh_name)} reading order</a>.</p>
+<p>Once you've read a few of these, the <a href="{lib['id']}-reading-order.html">full {esc(lib['name'])} reading order</a> fills in everything between them.{fresh}</p>
 <div class="button-row"><a class="cta" href="tracker.html?library={lib['id']}">Track the full order</a></div>
 <p class="disclosure">Links to Amazon are paid links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
 </section>
