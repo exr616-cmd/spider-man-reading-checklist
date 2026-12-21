@@ -16,6 +16,11 @@
   --gutter:clamp(16px,4vw,32px);
 }
 
+/* Dark mode follows the phone or computer setting. Yellow surfaces always carry black text. */
+@media (prefers-color-scheme:dark){
+  :root{--paper:#121212;--stock:#1F1F1D;--ink:#F2F2EE;--graphite:#A6A69F;--rule:#3A3A36;--red:#E5392F;--red-dark:#C42A21;color-scheme:dark}
+}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -307,3 +312,7 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .event-section .buy-link::before{content:"";display:inline-block;width:10px;height:10px;background:var(--yellow);border:1.5px solid var(--ink);margin-right:8px;vertical-align:-1px}
 .search-input{max-width:640px;font-size:17px}.search-section .section-head label{font:inherit;color:inherit;margin:0}
 #searchStatus{margin-top:8px}
+
+/* Text on yellow stays black in both modes */
+.buy,.buy:hover,.amazon-button,.amazon-button:hover,.rating-70{color:#000!important}
+.buy{border-color:#000}

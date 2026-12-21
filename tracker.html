@@ -181,7 +181,7 @@ function showIssueDetails(issue){
  <div class="amazon-affiliate">
  <div class="amazon-affiliate-title">Catching up?</div>
  <div class="source-buttons"><button type="button" class="source-button" data-mark-upto>Mark everything up to here as read</button></div>
- <p class="amazon-affiliate-note">Ticks this issue and the ${(items.indexOf(issue)).toLocaleString()} before it in the reading order.</p>
+ <p class="amazon-affiliate-note">${items.indexOf(issue)>0?'Ticks this issue and every issue before it in the reading order ('+(items.indexOf(issue)+1).toLocaleString()+' in total).':'This is the first issue in the order.'}</p>
  </div>
  ${ratingHTML(issue)}
  ${favouriteHTML(issue)}
