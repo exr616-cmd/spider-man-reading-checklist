@@ -552,6 +552,34 @@ def facts(lib, items):
     return out
 
 
+def faqs(lib, items):
+    all_runs = runs(items)
+    optional = sum(1 for x in items if x.get("statusType") == "optional")
+    name = lib["name"]
+    start = lib["start"]
+    if lib["id"] in GUIDES:
+        start += f" For ten of the best places to jump in, see the where-to-start guide for {name}."
+    if optional:
+        every = (f"No. {optional:,} entries are marked optional and can be skipped without losing the story. "
+                 "Most readers also pick a run that interests them and start there rather than at issue #1.")
+    else:
+        every = ("No. Most readers pick a run that interests them and start there rather than at issue #1. "
+                 "The where-to-start section above suggests good jumping-on points.")
+    return [
+        (f"How many {name} comics are in this reading order?",
+         f"This reading order has {len(items):,} entries across {len(all_runs):,} runs of different series, "
+         f"starting with {issue_label(items[0])} and running to {issue_label(items[-1])}."),
+        (f"Where should I start reading {name}?", start),
+        (f"Do I need to read every {name} issue?", every),
+        (f"Where can I read {name} comics?",
+         "Many of these issues are on Marvel Unlimited, Marvel's digital comics subscription. "
+         "You can also buy collected editions, which gather several issues into one book, from bookshops and Amazon."),
+        ("How do I keep track of what I've read?",
+         f"Open the {name} tracker on Comic Orders and tick issues off as you read. It's free, needs no account and "
+         "saves your progress in your browser. You can download a backup from your profile page."),
+    ]
+
+
 def build_page(lib, items):
     page = f"{lib['id']}-reading-order.html"
     url = f"{SITE}/{page}"
@@ -585,10 +613,14 @@ def build_page(lib, items):
             {"@type": "ListItem", "position": 2, "name": f"{lib['name']} reading order", "item": url},
         ],
     }
+    qa = faqs(lib, items)
+    faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in qa)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
     fact_html = "".join(f"<li><span>{esc(k)}</span><b>{esc(v)}</b></li>" for k, v in facts(lib, items))
     fact_html += f"<li><span>Starts with</span><b>{esc(issue_label(items[0]))}</b></li>"
     intro = "".join(f"<p>{esc(p)}</p>" for p in lib["intro"])
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script><script type="application/ld+json">{json.dumps(faq_ld)}</script>'
 
     return f"""{head(title, lib['description'], url, extra)}
 <body>
@@ -615,6 +647,10 @@ def build_page(lib, items):
 {''.join(run_html)}
 <div class="button-row" style="margin-top:20px"><a class="cta" href="{tracker}">Track {esc(lib['name'])} issue by issue</a></div>
 <p class="disclosure">Tick issues off as you read, rate them and jump back to your next unread issue. Your progress is saved in this browser.</p>
+</section>
+<section class="section faq">
+<h2>Questions</h2>
+{faq_html}
 </section>
 <section class="section">
 <h2>More reading orders</h2>

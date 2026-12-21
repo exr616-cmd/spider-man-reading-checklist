@@ -317,3 +317,5 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .buy,.buy:hover,.amazon-button,.amazon-button:hover,.rating-70{color:#000!important}
 .buy{border-color:#000}
 .progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.faq h3{font-size:22px;margin:22px 0 6px}
+.faq h3:first-of-type{margin-top:4px}
