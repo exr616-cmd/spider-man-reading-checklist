@@ -319,3 +319,68 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .faq h3{font-size:22px;margin:22px 0 6px}
 .faq h3:first-of-type{margin-top:4px}
+
+
+/* ---------- Comic layer ----------
+   Kept to five devices, each with one job:
+   panels (frames around things you act on), halftone dots (texture in the hero and progress),
+   caption boxes (where you are), a speech balloon (the home page question), bursts (milestones you've reached). */
+:root{--shadow:var(--ink);--burst:polygon(50.0% 0.0%,56.4% 9.5%,65.5% 2.4%,68.6% 13.5%,79.4% 9.5%,79.0% 21.0%,90.5% 20.6%,86.5% 31.4%,97.6% 34.5%,90.5% 43.6%,100.0% 50.0%,90.5% 56.4%,97.6% 65.5%,86.5% 68.6%,90.5% 79.4%,79.0% 79.0%,79.4% 90.5%,68.6% 86.5%,65.5% 97.6%,56.4% 90.5%,50.0% 100.0%,43.6% 90.5%,34.5% 97.6%,31.4% 86.5%,20.6% 90.5%,21.0% 79.0%,9.5% 79.4%,13.5% 68.6%,2.4% 65.5%,9.5% 56.4%,0.0% 50.0%,9.5% 43.6%,2.4% 34.5%,13.5% 31.4%,9.5% 20.6%,21.0% 21.0%,20.6% 9.5%,31.4% 13.5%,34.5% 2.4%,43.6% 9.5%)}
+
+/* Buttons press in like a stamp */
+.btn,.cta,.source-button,.favourite-button{box-shadow:3px 3px 0 var(--shadow);transition:transform .07s ease,box-shadow .07s ease}
+.btn:active,.cta:active,.source-button:active,.favourite-button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.cta,.btn.primary{border-color:var(--ink)}
+.view-toggle{box-shadow:3px 3px 0 var(--shadow)}
+
+/* Caption boxes: the yellow narration box, used for "where you are" */
+.caption{display:inline-block;background:var(--yellow);color:#000;border:2px solid #000;padding:3px 10px;font-size:14px;font-weight:600;margin:0 0 18px;max-width:none}
+.caption a{color:#000}
+
+/* Halftone progress */
+.fill{background-color:var(--yellow);background-image:radial-gradient(circle,rgba(0,0,0,.22) 32%,transparent 36%);background-size:6px 6px}
+
+/* Home: a splash panel with a speech balloon asking the question the site answers */
+.home-hero{position:relative;overflow:hidden;border:4px solid var(--ink);padding:clamp(28px,6vw,64px) clamp(20px,5vw,56px);background:var(--paper)}
+.home-hero::after{content:"";position:absolute;right:-6%;top:-30%;width:62%;height:170%;pointer-events:none;
+  background-image:radial-gradient(circle,var(--red) 30%,transparent 34%);background-size:16px 16px;
+  -webkit-mask-image:radial-gradient(ellipse at 100% 45%,#000 0,rgba(0,0,0,.55) 35%,transparent 70%);mask-image:radial-gradient(ellipse at 100% 45%,#000 0,rgba(0,0,0,.55) 35%,transparent 70%)}
+.home-hero>*{position:relative;z-index:1}
+.home-hero h1{margin-top:8px}
+.balloon{position:relative;display:inline-block;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:50%;
+  padding:18px 30px;font-weight:700;font-size:clamp(17px,2.4vw,21px);line-height:1.2;margin:0 0 30px;max-width:none}
+.balloon::before,.balloon::after{content:"";position:absolute;left:22%;width:0;height:0;border-style:solid}
+.balloon::before{bottom:-24px;border-width:24px 22px 0 0;border-color:var(--ink) transparent transparent transparent}
+.balloon::after{bottom:-16px;left:calc(22% + 4px);border-width:17px 15px 0 0;border-color:var(--paper) transparent transparent transparent}
+
+/* Comic-page grids: bordered panels with gutters; the first panel is the wide one */
+.continue-grid,.order-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.order-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+.continue-item,.order-index li{border:3px solid var(--ink);background:var(--paper)}
+.continue-item{padding:16px 18px 18px}
+.continue-item:first-child,.order-index li:first-child{grid-column:span 2}
+.order-index li+li{border-top:3px solid var(--ink)}
+.order-index a{padding:18px 20px}
+.order-index li:first-child a,.continue-item:first-child{background-image:radial-gradient(circle,var(--rule) 30%,transparent 35%);background-size:10px 10px;background-position:right top;
+  background-repeat:no-repeat;background-size:10px 10px}
+@media(max-width:860px){.continue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.continue-grid,.order-index{grid-template-columns:1fr}.continue-item:first-child,.order-index li:first-child{grid-column:auto}}
+
+/* Bursts: only for things you've achieved */
+.mile.unlocked .mile-target{display:inline-block;background:var(--yellow);color:#000;clip-path:var(--burst);padding:20px 26px;font-size:32px}
+.milestone-toast{box-shadow:6px 6px 0 var(--shadow)}
+.milestone-toast-eyebrow{display:inline-block;background:var(--yellow);color:#000;clip-path:var(--burst);padding:16px 30px;font-weight:800;font-size:15px;margin:-4px 0 4px -6px}
+
+/* Guide picks: the number sits in a small black panel */
+.pick-num{display:flex;align-items:center;justify-content:center;width:72px;height:72px;background:var(--ink);color:var(--paper);font-size:48px;line-height:1}
+@media(max-width:560px){.pick-num{width:52px;height:52px;font-size:34px}}
+.short-answer{box-shadow:6px 6px 0 var(--shadow)}
+.short-answer h2{display:inline-block;background:var(--yellow);color:#000;border:2px solid #000;padding:2px 10px;font-size:20px;margin:-34px 0 12px -8px}
+/* Comic-page rhythm: panels zigzag across the rows instead of leaving a gap */
+.order-index li:first-child a,.continue-item:first-child{background-image:none}
+.order-index li:last-child:nth-child(even){grid-column:span 2}
+.continue-item:nth-child(4),.continue-item:nth-child(5){grid-column:span 2}
+@media(max-width:860px){.continue-item:nth-child(4),.continue-item:nth-child(5){grid-column:auto}.continue-item:last-child:nth-child(even){grid-column:span 2}}
+@media(max-width:560px){.order-index li:last-child:nth-child(even),.continue-item:last-child:nth-child(even){grid-column:auto}
+  .home-hero::after{width:48%;height:70%;top:-8%;right:-10%}}
+.short-answer h2{margin:0 0 10px}

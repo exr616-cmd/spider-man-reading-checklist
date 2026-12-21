@@ -26,6 +26,7 @@
 <header class="site-header"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav></header>
 <main>
 <section class="home-hero">
+<p class="balloon" id="homeBalloon">Where do I even start?</p>
 <h1 id="homeTitle">Read Marvel in order.</h1>
 <p class="lead" id="homeLead">Free reading orders for Marvel's biggest heroes and teams, with a tracker that remembers every issue you've read.</p>
 <div class="button-row"><a class="cta" href="reading-orders.html">Browse reading orders</a></div>
@@ -51,7 +52,7 @@
 </main>
 <footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
-<script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Your reading orders'}}catch(e){}</script>
+<script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Your reading orders'}}catch(e){}</script>
 <script>
 const LIBS=[
 {id:'spider-man',name:'Spider-Man',kind:'Hero',data:'data.json'},

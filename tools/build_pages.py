@@ -390,7 +390,7 @@ def build_event(ev):
 <div class="wrap">
 {header()}
 <main>
-<p class="muted"><a href="reading-orders.html#events">Events</a> / {esc(ev['year'])}</p>
+<p class="caption"><a href="reading-orders.html#events">Events</a> / {esc(ev['year'])}</p>
 <h1>{esc(ev['name'])} reading order</h1>
 <p class="lead">{esc(ev['lead'])}</p>
 <ul class="fact-list event-facts"><li><span>Issues</span><b>{total}</b></li><li><span>Published</span><b>{esc(ev['year'])}</b></li></ul>
@@ -440,7 +440,7 @@ def build_guide(lib, items, guide):
 <div class="wrap">
 {header()}
 <main>
-<p class="muted"><a href="{lib['id']}-reading-order.html">{esc(lib['name'])} reading order</a> / Where to start</p>
+<p class="caption"><a href="{lib['id']}-reading-order.html">{esc(lib['name'])} reading order</a> / Where to start</p>
 <h1>{esc(guide['title']).replace('-', '\u2011')}</h1>
 <p class="lead">{esc(guide['lead'])}</p>
 <div class="short-answer"><h2>The short answer</h2><p>{esc(guide['short'])}</p></div>
@@ -629,7 +629,7 @@ def build_page(lib, items):
 <main>
 <section class="page-intro">
 <div>
-<p class="muted"><a href="reading-orders.html">Reading orders</a> / {esc(lib['kind'])}</p>
+<p class="caption"><a href="reading-orders.html">Reading orders</a> / {esc(lib['kind'])}</p>
 <h1>{esc(lib['name'])} reading order</h1>
 <p class="lead">{esc(lib['description'])}</p>
 <div class="button-row"><a class="cta" href="{tracker}">Track your progress</a><a class="cta secondary" href="#order">See the full order</a></div>
