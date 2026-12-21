@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script src="share.js" defer></script>
 </head>
 <body id="appBody" class="tracker">
 <div class="wrap">
@@ -32,7 +33,7 @@
 <div class="figure"><b id="filteredPct">0%</b><span>Of this view read</span></div>
 </div>
 <div class="bar"><div class="fill" id="fill"></div></div>
-<div class="small" id="summary">Loading…</div>
+<div class="progress-row"><span class="small" id="summary">Loading…</span><button class="btn" id="shareProgress" type="button">Share your progress</button></div>
 </section>
 
 <section class="continue-card" hidden><div id="continueGrid" class="continue-grid"></div></section>
@@ -355,6 +356,7 @@ filterIds.forEach(id=>$(id).onchange=render);$('search').oninput=render;$('sort'
 $('goal').oninput=()=>{state.goal=Math.max(1,+$('goal').value||1);$('goalLabel').textContent=state.goal;save();update();updateLibraryProgress()};
 $('clearFilters').onclick=()=>{filterIds.forEach(id=>$(id).value='all');$('search').value='';render()};
 $('clear').onclick=()=>{if(confirm('Clear all checked issues and statuses?')){state.done={};state.status={};state.milestones=[];save();render()}};
+$('shareProgress').onclick=function(){const n=items.filter(x=>state.done[x.id]).length,name=$('trackerTitle').textContent;shareProgressCard({read:n,total:items.length,label:'of '+items.length.toLocaleString()+' '+name+' issues',title:name+' reading order'},this)};
 $('markShown').onclick=()=>{const list=filteredItems();if(!list.length)return;if(!confirm('Mark all '+list.length.toLocaleString()+' issues shown as read?'))return;markMany(list,true)};
 $('next').onclick=()=>{const x=items.find(i=>!state.done[i.id]);if(!x)return;state.status[x.id]='reading';save();$('search').value=x.name;filterIds.forEach(id=>$(id).value='all');render();setTimeout(()=>document.querySelector(`[data-issue="${x.id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),60)};
 

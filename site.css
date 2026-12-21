@@ -316,3 +316,4 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 /* Text on yellow stays black in both modes */
 .buy,.buy:hover,.amazon-button,.amazon-button:hover,.rating-70{color:#000!important}
 .buy{border-color:#000}
+.progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
