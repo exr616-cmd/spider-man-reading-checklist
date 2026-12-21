@@ -58,7 +58,7 @@
 <div class="filter"><label for="importance">Importance</label><select id="importance" class="select"><option value="all">Essential and optional</option><option value="essential">Essential only</option><option value="optional">Optional only</option></select></div>
 <div class="filter"><label for="universe">Universe</label><select id="universe" class="select"><option value="all">Main and alternate</option><option value="main">Main universe</option><option value="alternate">Alternate universe</option></select></div>
 </div>
-<div class="toolbar"><button class="btn" id="clearFilters" type="button">Clear filters</button><button class="btn danger" id="clear" type="button">Reset progress</button></div>
+<div class="toolbar"><button class="btn" id="clearFilters" type="button">Clear filters</button><button class="btn" id="markShown" type="button">Mark all shown as read</button><button class="btn danger" id="clear" type="button">Reset progress</button></div>
 </details>
 <div id="chips" class="chips"></div>
 
@@ -178,9 +178,16 @@ function showIssueDetails(issue){
  <a class="source-button" href="${esc(wiki)}" target="_blank" rel="noopener">Marvel Database wiki</a>
  </div>
  </div>
+ <div class="amazon-affiliate">
+ <div class="amazon-affiliate-title">Catching up?</div>
+ <div class="source-buttons"><button type="button" class="source-button" data-mark-upto>Mark everything up to here as read</button></div>
+ <p class="amazon-affiliate-note">Ticks this issue and the ${(items.indexOf(issue)).toLocaleString()} before it in the reading order.</p>
+ </div>
  ${ratingHTML(issue)}
  ${favouriteHTML(issue)}
  </div>`;
+ const upto=modal.querySelector('[data-mark-upto]');
+ if(upto)upto.onclick=()=>{const list=items.slice(0,items.indexOf(issue)+1);if(list.length>1&&!confirm('Mark '+list.length.toLocaleString()+' issues as read?'))return;markMany(list,true);closeIssueDetails()};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
  modal.querySelector('.modal-close').onclick=closeIssueDetails;
  modal.onclick=e=>{if(e.target===modal)closeIssueDetails()};
@@ -211,6 +218,12 @@ function derive(x){
 }
 function setupFilters(){items.forEach(derive);fillSelect('category',items.map(x=>x.category),'All categories');fillSelect('decade',items.map(x=>x.decade),'All decades');fillSelect('title',items.map(x=>x.title),'All titles');fillSelect('writer',items.map(x=>x.writer),'All writers');fillSelect('artist',items.map(x=>x.artist),'All artists');fillSelect('storyline',items.map(x=>x.storyline),'All storylines')}
 function currentStatus(x){return state.status[x.id]||'unread'}
+function markMany(list,done){
+ const before=getUnlockedMilestones();
+ list.forEach(x=>{state.done[x.id]=done;state.status[x.id]=done?'read':'unread'});
+ save();render();checkMilestones(before);
+ if(typeof updateLibraryProgress==='function')updateLibraryProgress();
+}
 function filteredItems(){
  const q=$('search').value.trim().toLowerCase();
  return items.filter(x=>{const s=currentStatus(x);return(!q||(x.name||'').toLowerCase().includes(q)||(x.note||'').toLowerCase().includes(q))&&($('category').value==='all'||valueOrUnknown(x.category)===$('category').value)&&($('decade').value==='all'||valueOrUnknown(x.decade)===$('decade').value)&&($('title').value==='all'||valueOrUnknown(x.title)===$('title').value)&&($('writer').value==='all'||valueOrUnknown(x.writer)===$('writer').value)&&($('artist').value==='all'||valueOrUnknown(x.artist)===$('artist').value)&&($('storyline').value==='all'||valueOrUnknown(x.storyline)===$('storyline').value)&&($('status').value==='all'||s===$('status').value)&&($('importance').value==='all'||x.statusType===$('importance').value)&&($('universe').value==='all'||x.universe===$('universe').value)})
@@ -342,6 +355,7 @@ filterIds.forEach(id=>$(id).onchange=render);$('search').oninput=render;$('sort'
 $('goal').oninput=()=>{state.goal=Math.max(1,+$('goal').value||1);$('goalLabel').textContent=state.goal;save();update();updateLibraryProgress()};
 $('clearFilters').onclick=()=>{filterIds.forEach(id=>$(id).value='all');$('search').value='';render()};
 $('clear').onclick=()=>{if(confirm('Clear all checked issues and statuses?')){state.done={};state.status={};state.milestones=[];save();render()}};
+$('markShown').onclick=()=>{const list=filteredItems();if(!list.length)return;if(!confirm('Mark all '+list.length.toLocaleString()+' issues shown as read?'))return;markMany(list,true)};
 $('next').onclick=()=>{const x=items.find(i=>!state.done[i.id]);if(!x)return;state.status[x.id]='reading';save();$('search').value=x.name;filterIds.forEach(id=>$(id).value='all');render();setTimeout(()=>document.querySelector(`[data-issue="${x.id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),60)};
 
 const DEFAULT_LIBRARY=[
