@@ -305,3 +305,5 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .event-issue label{font-size:16px;font-weight:400;color:var(--ink);margin:0}
 .event-section .buy-link{display:inline-block;margin:2px 0 16px;font-size:14px;font-weight:600}
 .event-section .buy-link::before{content:"";display:inline-block;width:10px;height:10px;background:var(--yellow);border:1.5px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.search-input{max-width:640px;font-size:17px}.search-section .section-head label{font:inherit;color:inherit;margin:0}
+#searchStatus{margin-top:8px}
