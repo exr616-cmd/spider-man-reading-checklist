@@ -226,3 +226,16 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.addEventListener('pagehide', function () { if (meta(META.dirty) && meta(META.user)) push(); });
 })();
+
+/* Visitor counts (goatcounter.com): no cookies. Only on the live site, not in the app or in testing.
+   Sends the page address only. Search terms, single-issue links and sign-in links are left out. */
+(function(){
+ if(!/^(www\.)?comicorders\.com$/.test(location.hostname))return;
+ if(/\/account\.html$/.test(location.pathname)&&(location.search||location.hash))return;
+ const lib=new URLSearchParams(location.search).get('library');
+ const path=location.pathname.replace(/index\.html$/,'')+(lib&&/^[a-z0-9-]+$/.test(lib)?'?library='+lib:'');
+ window.goatcounter={path:()=>path};
+ const s=document.createElement('script');
+ s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://d4rk.goatcounter.com/count';
+ document.head.appendChild(s);
+})();

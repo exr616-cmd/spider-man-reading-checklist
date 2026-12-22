@@ -1,4 +1,4 @@
-const VERSION = 'comic-orders-v40';
+const VERSION = 'comic-orders-v41';
 
 const CORE_ASSETS = [
   './',
