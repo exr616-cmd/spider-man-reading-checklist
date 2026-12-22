@@ -71,14 +71,18 @@ LIBRARIES = [
         "start": "Start with Daredevil #1 (1964), or begin with Frank Miller's run if you'd like to dive straight into the stories that made the character famous.",
     },
     {
-        "id": "batman", "line": "The essential Batman stories, from Detective Comics #27 to Absolute Batman.", "name": "Batman", "kind": "DC hero",
-        "publisher": "DC", "data": "batman.json",
-        "description": "The essential Batman reading order: the stories that matter most, from 1939 to today, with every issue listed and a free tracker.",
+        "id": "batman", "line": "Batman in collected editions, from Year One to City of Bane, in story order.", "name": "Batman", "kind": "DC hero",
+        "publisher": "DC", "unit": "books", "data": "batman.json",
+        "credit": ('This order follows <a href="https://dc.fandom.com/wiki/User:MrBlonde267/Batman_Trade_Reading_Order" rel="noopener">'
+                   'MrBlonde267\'s Batman Trade Reading Order</a> on the DC Database, used under '
+                   '<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA</a>. '
+                   'This reading order is shared under the same licence.'),
+        "description": "The Batman reading order in collected editions: every main Batman book from Year One to City of Bane, in story order, with a free tracker.",
         "intro": [
-            "Batman first appeared in Detective Comics #27 in 1939, created by Bob Kane and Bill Finger. More than 85 years and thousands of issues later, nobody needs to read every one.",
-            "This reading order picks the stories that matter most and lists every issue in each, in the order to read them. Stories marked essential are the core; the rest are worth reading once you're hooked. A few, like The Dark Knight Returns, are set outside the main timeline and are marked as alternate.",
+            "Batman first appeared in Detective Comics #27 in 1939. Most readers today read him in collected editions, the books that gather a run of issues into one story, so this order lists those books rather than single issues.",
+            "The books are in the order the story happens, not the order they came out, so stories set early in his career, like The Long Halloween, come first. Three alternate-universe classics are at the end.",
         ],
-        "start": "Start with Batman: Year One (Batman #404 to #407). It's four issues, it tells you who Batman and Jim Gordon are, and almost everything after it builds on it. Then read The Long Halloween.",
+        "start": "Start with Batman: Year One. It's four issues, it tells you who Batman and Jim Gordon are, and almost everything after it builds on it. Then read The Long Halloween and Dark Victory.",
     },
 ]
 
@@ -92,6 +96,14 @@ def reading_time(count):
     if hours < 10:
         return f"About {hours:.0f} hours" if round(hours) != 1 else "About an hour"
     return f"About {round(hours, -1 if hours >= 100 else 0):,.0f} hours"
+
+
+def issue_total(items):
+    return sum(int(x.get("issueCount") or 1) for x in items)
+
+
+def unit(lib):
+    return lib.get("unit", "issues")
 
 
 def publisher(lib):
@@ -582,12 +594,14 @@ FOOTER = ('<footer class="site-footer"><p>Comic Orders is an independent, fan-ma
 def facts(lib, items):
     all_runs = runs(items)
     optional = sum(1 for x in items if x.get("statusType") == "optional")
-    out = [("Issues", f"{len(items):,}")]
+    out = [(unit(lib).capitalize(), f"{len(items):,}")]
+    if unit(lib) != "issues":
+        out.append(("Issues collected", f"About {issue_total(items):,}"))
     if optional:
         out.append(("Essential", f"{len(items) - optional:,}"))
-    out.append(("Reading time", reading_time(len(items))))
+    out.append(("Reading time", reading_time(issue_total(items))))
     if optional:
-        out.append(("Essential only", reading_time(len(items) - optional)))
+        out.append(("Essential only", reading_time(issue_total([x for x in items if x.get("statusType") != "optional"]))))
     out.append(("Series runs", f"{len(all_runs):,}"))
     return out
 
@@ -607,7 +621,7 @@ def faqs(lib, items):
                  "The where-to-start section above suggests good jumping-on points.")
     return [
         (f"How many {name} comics are in this reading order?",
-         f"This reading order has {len(items):,} issues across {len(all_runs):,} runs of different series, "
+         f"This reading order has {len(items):,} {unit(lib)} across {len(all_runs):,} runs of different series, "
          f"starting with {issue_label(items[0])} and running to {issue_label(items[-1])}."),
         (f"Where should I start reading {name}?", start),
         (f"Do I need to read every {name} issue?", every),
@@ -634,9 +648,13 @@ def build_page(lib, items):
         for idx, item in run["items"]:
             opt = '<span class="tag">Optional</span>' if item.get("statusType") == "optional" else ""
             note = f'<span class="note">{esc(item["note"])}</span>' if item.get("note") else ""
-            lis.append(f'<li><span class="num">{idx:,}</span><span>{esc(item.get("name"))}{opt}{note}</span></li>')
+            book_buy = ""
+            if unit(lib) == "books":
+                book_buy = (f' <a class="book-buy" href="{esc(amazon_search(item.get("name", "") + " " + publisher(lib)))}" '
+                            f'target="_blank" rel="noopener sponsored">Find it on Amazon UK (paid link)</a>')
+            lis.append(f'<li><span class="num">{idx:,}</span><span>{esc(item.get("name"))}{opt}{note}{book_buy}</span></li>')
         count = len(run["items"])
-        buy = "" if count < 3 else (f'<a class="buy-link" href="{esc(amazon_search(run["series"] + " " + publisher(lib) + " collection"))}" '
+        buy = "" if count < 3 or unit(lib) == "books" else (f'<a class="buy-link" href="{esc(amazon_search(run["series"] + " " + publisher(lib) + " collection"))}" '
                                     f'target="_blank" rel="noopener sponsored">{esc(run["series"])} collections on Amazon UK (paid link)</a>')
         run_html.append(
             f'<details class="run"{" open" if n == 0 else ""}><summary><span><span class="run-name">{esc(run["series"])}</span>'
@@ -680,6 +698,7 @@ def build_page(lib, items):
 <p class="lead">{esc(lib['start'])}</p>
 {f'<p><a class="cta secondary" href="where-to-start-{lib["id"]}.html">Read the ten best places to start</a></p>' if lib['id'] in GUIDES else ''}
 <div class="prose">{intro}</div>
+{f'<p class="small credit">{lib["credit"]}</p>' if lib.get("credit") else ''}
 </section>
 <section class="panel faq w3">
 <h2>Questions</h2>
@@ -708,7 +727,7 @@ def build_index(libs_items):
     for lib, items in libs_items:
         rows.append(
             f'<li class="panel" data-theme="{lib["id"]}"><a href="{lib["id"]}-reading-order.html"><span class="order-name">{esc(lib["name"])}</span>'
-            f'<span class="order-facts">{len(items):,} issues<br>{reading_time(len(items)).lower()}</span><span class="order-line">{esc(lib["line"])}</span></a></li>')
+            f'<span class="order-facts">{len(items):,} {unit(lib)}<br>{reading_time(issue_total(items)).lower()}</span><span class="order-line">{esc(lib["line"])}</span></a></li>')
     desc = ("Free Marvel and DC reading orders for Spider-Man, X-Men, Avengers, Fantastic Four, Daredevil, Batman and more, "
             "with a tracker to check off every issue.")
     return f"""{head("Marvel and DC Reading Orders and Tracker | Comic Orders", desc, SITE + "/reading-orders.html")}

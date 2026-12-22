@@ -571,3 +571,6 @@ body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--
 [data-theme="batman"]{--t-primary:#2A2D34;--t-on:#F1D77A;--t-bg:#7E7046;--t-dot:rgba(0,0,0,.14)}
 .order-facts{line-height:1.35}
 .panel-set>.section-head .small{color:inherit;opacity:.9}
+.book-buy{display:inline-block;font-size:13px;font-weight:600;margin-top:2px}
+.book-buy::before{content:"";display:inline-block;width:9px;height:9px;background:var(--yellow);border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.credit{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}

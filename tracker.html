@@ -152,6 +152,8 @@ function slug(s){return String(s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g
 function issueSearchUrl(issue){return 'https://www.google.com/search?q='+encodeURIComponent(issue.name+' comic')}
 function marvelSearchUrl(issue){return 'https://www.marvel.com/search?q='+encodeURIComponent(issue.name)}
 const DC_LIBRARIES=['batman'];
+function unitWord(){const e=(typeof libraryCache!=='undefined'?libraryCache:[]).find(x=>x.id===activeLibrary);return (e&&e.unit)||'issues'}
+function issueWeight(x){return Number(x.issueCount)||1}
 function publisher(){return DC_LIBRARIES.includes(activeLibrary)?'DC':'Marvel'}
 function readLinksHTML(issue,wiki){
  if(publisher()==='DC')return `<a class="source-button" href="https://www.dcuniverseinfinite.com/search?q=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC Universe Infinite</a>
@@ -188,11 +190,11 @@ function showIssueDetails(issue){
  <div class="modal-meta">${esc([issue.title,issue.decade].filter(Boolean).join(', '))}</div>
  ${issue.writer?`<p>Written by ${esc(issue.writer)}</p>`:''}
  ${issue.artist?`<p>Art by ${esc(issue.artist)}</p>`:''}
- ${issue.storyline?`<p>Storyline: ${esc(issue.storyline)}</p>`:''}
+ ${issue.storyline?`<p>${unitWord()==='books'?'':'Storyline: '}${esc(issue.storyline)}</p>`:''}${unitWord()==='books'&&/Collects /.test(issue.note||'')?`<p>${esc(issue.note.slice(issue.note.indexOf('Collects ')))}</p>`:''}
  <div class="amazon-affiliate">
    <div class="amazon-affiliate-title">Buy it</div>
    <div class="source-buttons">
-     <a class="source-button amazon-button" href="${esc(issue.amazonUrl?amazonLink(issue.amazonUrl,issue.name+' '+publisher()):amazonSearchUrl(issue.name+' '+publisher()))}" target="_blank" rel="noopener sponsored">This issue on Amazon UK <span>(paid link)</span></a>
+     <a class="source-button amazon-button" href="${esc(issue.amazonUrl?amazonLink(issue.amazonUrl,issue.name+' '+publisher()):amazonSearchUrl(issue.name+' '+publisher()))}" target="_blank" rel="noopener sponsored">${unitWord()==='books'?'This book':'This issue'} on Amazon UK <span>(paid link)</span></a>
      <a class="source-button amazon-button" href="${esc(amazonSearchUrl(seriesName(issue)+' '+publisher()+' collection'))}" target="_blank" rel="noopener sponsored">${esc(seriesName(issue))} collections <span>(paid link)</span></a>
    </div>
    ${issue.masterworks?`<p class="amazon-affiliate-note">Collected in <a href="${esc(amazonLink(issue.masterworks.amazonUrl,issue.masterworks.name))}" target="_blank" rel="noopener sponsored">${esc(issue.masterworks.name)}</a> (paid link).</p>`:''}
@@ -317,11 +319,11 @@ function checkMilestones(beforeIds){
 function update(){
  const n=items.filter(x=>state.done[x.id]).length,g=Math.max(1,+state.goal||1),p=Math.min(100,n/g*100),a=filteredItems(),fn=a.filter(x=>state.done[x.id]).length,fp=a.length?fn/a.length*100:0;
  $('read').textContent=n.toLocaleString();$('pct').textContent=p.toFixed(p%1?1:0)+'%';$('left').textContent=Math.max(0,g-n).toLocaleString();$('filteredPct').textContent=fp.toFixed(fp%1?1:0)+'%';$('fill').style.width=p+'%';
- {const left=(items.length-n)*10/60;$('summary').textContent=`${n.toLocaleString()} of ${items.length.toLocaleString()} issues read`+(n<items.length?`, ${left<1?'under an hour':'about '+Math.round(left).toLocaleString()+(Math.round(left)===1?' hour':' hours')} to go`:'. Finished!');}
+ {const left=items.filter(x=>!state.done[x.id]).reduce((t,x)=>t+issueWeight(x),0)*10/60;$('summary').textContent=`${n.toLocaleString()} of ${items.length.toLocaleString()} ${unitWord()} read`+(n<items.length?`, ${left<1?'under an hour':'about '+Math.round(left).toLocaleString()+(Math.round(left)===1?' hour':' hours')} to go`:'. Finished!');}
 }
 function render(){
  const a=filteredItems();if($('sort').value==='alpha')a.sort((x,y)=>(x.name||'').localeCompare(y.name||''));
- $('count').textContent=a.length===items.length?`${items.length.toLocaleString()} issues`:`${a.length.toLocaleString()} of ${items.length.toLocaleString()} issues`;
+ $('count').textContent=a.length===items.length?`${items.length.toLocaleString()} ${unitWord()}`:`${a.length.toLocaleString()} of ${items.length.toLocaleString()} ${unitWord()}`;
  const ratings=getRatings();
  $('list').innerHTML=a.map(x=>{const st=currentStatus(x),done=!!state.done[x.id],rating=ratings[x.id]??'';return `<div class="issue ${done?'done':''}" data-issue="${esc(x.id)}">
  <input class="issue-checkbox" type="checkbox" data-id="${esc(x.id)}" ${done?'checked':''} aria-label="Mark ${esc(x.name)} as read">
@@ -330,7 +332,7 @@ function render(){
    <input class="rating-input" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="—" value="${rating}" data-rating-id="${esc(x.id)}" aria-label="Rating for ${esc(x.name)} out of 10">
  </div>
  <div class="issue-info"><div class="name">${esc(x.name)}</div><div class="meta">${esc([x.title,x.decade,st!=='unread'?st:'',x.statusType==='optional'?'optional':''].filter(Boolean).join(', '))}</div>
- ${x.storyline?`<div class="meta">Storyline: ${esc(x.storyline)}</div>`:''}
+ ${x.storyline?`<div class="meta">${unitWord()==='books'?'':'Storyline: '}${esc(x.storyline)}</div>`:''}
  ${x.writer?`<div class="meta">Writer: ${esc(x.writer)}</div>`:''}
  ${x.artist?`<div class="meta">Artist: ${esc(x.artist)}</div>`:''}</div>
  </div>`}).join('')||'<div class="empty">Nothing matches these filters.</div>';
@@ -382,7 +384,7 @@ filterIds.forEach(id=>$(id).onchange=render);$('search').oninput=render;$('sort'
 $('goal').oninput=()=>{state.goal=Math.max(1,+$('goal').value||1);$('goalLabel').textContent=state.goal;save();update();updateLibraryProgress()};
 $('clearFilters').onclick=()=>{filterIds.forEach(id=>$(id).value='all');$('search').value='';render()};
 $('clear').onclick=()=>{if(confirm('Clear all checked issues and statuses?')){state.done={};state.status={};state.milestones=[];save();render()}};
-$('shareProgress').onclick=function(){const n=items.filter(x=>state.done[x.id]).length,name=$('trackerTitle').textContent;shareProgressCard({read:n,total:items.length,label:'of '+items.length.toLocaleString()+' '+name+' issues',title:name+' reading order'},this)};
+$('shareProgress').onclick=function(){const n=items.filter(x=>state.done[x.id]).length,name=$('trackerTitle').textContent;shareProgressCard({read:n,total:items.length,label:'of '+items.length.toLocaleString()+' '+name+' '+unitWord(),title:name+' reading order'},this)};
 $('markShown').onclick=()=>{const list=filteredItems();if(!list.length)return;if(!confirm('Mark all '+list.length.toLocaleString()+' issues shown as read?'))return;markMany(list,true)};
 $('next').onclick=()=>{const x=items.find(i=>!state.done[i.id]);if(!x)return;state.status[x.id]='reading';save();$('search').value=x.name;filterIds.forEach(id=>$(id).value='all');render();setTimeout(()=>document.querySelector(`[data-issue="${x.id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),60)};
 
@@ -393,7 +395,7 @@ const DEFAULT_LIBRARY=[
   {id:'avengers',name:'Avengers',kind:'Team',ready:true,data:'avengers.json',description:'Avengers reading checklist.'},
   {id:'fantastic-four',name:'Fantastic Four',kind:'Team',ready:true,data:'fantastic-four.json',description:'Fantastic Four reading checklist.'},
   {id:'daredevil',name:'Daredevil',kind:'Hero',ready:true,data:'daredevil.json',description:'Daredevil reading checklist.'},
-  {id:'batman',name:'Batman',kind:'DC hero',ready:true,data:'batman.json',description:'The essential Batman stories, every issue in order.'}
+  {id:'batman',name:'Batman',kind:'DC hero',ready:true,data:'batman.json',unit:'books',description:'Batman in collected editions, in story order.'}
 ];
 
 let libraryCache=DEFAULT_LIBRARY;
