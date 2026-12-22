@@ -1,23 +1,17 @@
 // "Compare with a friend": progress is packed into the link itself (after the #),
 // so nothing is uploaded and no account is needed.
 (function () {
-  var LIBS = [
-    ['spider-man', 'sm', 'Spider-Man', 'data.json'],
-    ['ultimate-spider-man', 'us', 'Ultimate Spider-Man', 'ultimate-spider-man-2000s.json'],
-    ['x-men', 'xm', 'X-Men', 'x-men.json'],
-    ['avengers', 'av', 'Avengers', 'avengers.json'],
-    ['fantastic-four', 'ff', 'Fantastic Four', 'fantastic-four.json'],
-    ['daredevil', 'dd', 'Daredevil', 'daredevil.json'],
-    ['batman', 'bm', 'Batman', 'batman.json']
-  ];
+  var LIBS = (window.COMIC_LIBRARIES || []).map(function (l) { return [l.id, l.code, l.name, l.data]; });
 
   function get(key) { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; } }
   function b64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; var s = atob(str), out = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  function loadAll() {
-    return Promise.all(LIBS.map(function (l) {
+  function started(id) { var d = get('marvelProgress:' + id).done || {}; return Object.keys(d).some(function (k) { return d[k]; }); }
+  // Only download the orders that matter: ones you've started, plus any in your friend's link.
+  function loadAll(codes) {
+    return Promise.all(LIBS.filter(function (l) { return started(l[0]) || (codes && codes.indexOf(l[1]) > -1); }).map(function (l) {
       return fetch(l[3]).then(function (r) { return r.json(); }).then(function (items) {
         return { id: l[0], code: l[1], name: l[2], items: Array.isArray(items) ? items : (items.issues || []) };
       }).catch(function () { return { id: l[0], code: l[1], name: l[2], items: [] }; });
@@ -92,7 +86,7 @@
     document.getElementById('compareTitle').textContent = 'You and ' + them;
     document.title = 'You and ' + them + ' | Comic Orders';
     root.innerHTML = '<p class="status">Loading reading orders…</p>';
-    loadAll().then(function (libs) {
+    loadAll(Object.keys(data.sets)).then(function (libs) {
       var html = '', totalMe = 0, totalThem = 0;
       libs.forEach(function (lib) {
         var mine = myRead(lib), theirs = friendRead(lib, data.sets), n = lib.items.length;

@@ -22,6 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="libraries.js"></script>
 <script src="sync.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Comic Orders","alternateName":"comicorders.com","url":"https://comicorders.com/"},{"@type":"Organization","name":"Comic Orders","url":"https://comicorders.com/","logo":"https://comicorders.com/icon-512.png"}]}</script>
 </head>
@@ -54,30 +56,36 @@
 <div id="milestones" class="milestones"></div>
 </section>
 </main>
-<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel or DC and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
 <script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Your reading orders'}}catch(e){}</script>
 <script>
-const LIBS=[
-{id:'spider-man',name:'Spider-Man',kind:'Hero',data:'data.json'},
-{id:'ultimate-spider-man',name:'Ultimate Spider-Man',kind:'Alternate Universe',data:'ultimate-spider-man-2000s.json'},
-{id:'x-men',name:'X-Men',kind:'Team',data:'x-men.json'},
-{id:'avengers',name:'Avengers',kind:'Team',data:'avengers.json'},
-{id:'fantastic-four',name:'Fantastic Four',kind:'Team',data:'fantastic-four.json'},
-{id:'daredevil',name:'Daredevil',kind:'Hero',data:'daredevil.json'},
-{id:'batman',name:'Batman',kind:'DC hero',data:'batman.json'}];
+const LIBS=window.COMIC_LIBRARIES||[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(k,d={})=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
+function hasProgress(id){const d=get('marvelProgress:'+id,{}).done||{};return Object.values(d).some(Boolean)}
+async function fetchLib(l){const d=await (await fetch(l.data)).json();const p=get('marvelProgress:'+l.id,{}),r=get('marvelRatings:'+l.id,{}),done=p.done||{};return {l,d,read:d.filter(x=>done[x.id]),next:d.find(x=>!done[x.id]),r,done}}
+function toIssues(rows){const all=[];rows.forEach(x=>x.d.forEach((y,i)=>all.push({...y,lib:x.l,pos:i+1,read:!!x.done[y.id],rating:x.r[y.id]??''})));return all}
 async function load(){
- const all=[],rows=[];
- for(const l of LIBS){try{const d=await (await fetch(l.data,{cache:'no-store'})).json();const p=get('marvelProgress:'+l.id,{}),r=get('marvelRatings:'+l.id,{}),done=p.done||{};const read=d.filter(x=>done[x.id]),next=d.find(x=>!done[x.id]);rows.push({l,d,read,next,r});d.forEach((x,i)=>all.push({...x,lib:l,pos:i+1,read:!!done[x.id],rating:r[x.id]??''}))}catch(e){console.warn(e)}}
- window.ALL_ISSUES=all;renderContinue(rows);renderMile(all,rows);renderRec(all,rows);runSearch();
+ // Only download the reading orders this reader has started; the rest load when they search.
+ const started=LIBS.filter(l=>hasProgress(l.id));
+ const rows=(await Promise.all(started.map(l=>fetchLib(l).catch(()=>null)))).filter(Boolean);
+ const others=LIBS.filter(l=>!started.includes(l)).slice(0,started.length?3:6);
+ const all=toIssues(rows);
+ renderContinue(rows,others);renderMile(all,rows);renderRec(all,rows);
 }
-function renderContinue(rows){
+let searchLoad=null;
+function loadAllForSearch(){
+ if(!searchLoad)searchLoad=Promise.all(LIBS.map(l=>fetchLib(l).catch(()=>null))).then(rows=>{window.ALL_ISSUES=toIssues(rows.filter(Boolean));runSearch()});
+ return searchLoad;
+}
+function renderContinue(rows,others){
  $('continueGrid').innerHTML=rows.map((x,i)=>'<div class="continue-item panel'+(x.read.length?' started':'')+'" data-theme="'+x.l.id+'"><a class="name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
  (x.next?'<div class="next">'+(x.read.length?'Next up: ':'Starts with ')+esc(x.next.name)+'</div><div class="meta">'+x.read.length.toLocaleString()+' of '+x.d.length.toLocaleString()+' read</div><div class="bar"><div class="fill" style="width:'+(x.d.length?x.read.length/x.d.length*100:0)+'%"></div></div><div class="actions"><a class="btn'+(x.read.length?' primary':'')+'" href="tracker.html?library='+x.l.id+'&issue='+encodeURIComponent(x.next.id)+'">'+(x.read.length?'Continue':'Start tracking')+'</a></div>':
- '<div class="next">Finished</div><div class="meta">All '+x.d.length.toLocaleString()+' read</div>')+'</div>').join('');
+ '<div class="next">Finished</div><div class="meta">All '+x.d.length.toLocaleString()+' read</div>')+'</div>').join('')+
+ others.map(l=>'<div class="continue-item panel" data-theme="'+l.id+'"><a class="name" href="'+l.id+'-reading-order.html">'+esc(l.name)+'</a><div class="next">'+esc(l.description||'')+'</div><div class="meta">'+Number(l.count||0).toLocaleString()+' '+esc(l.unit||'issues')+'</div><div class="actions"><a class="btn" href="tracker.html?library='+l.id+'">Start tracking</a></div></div>').join('')+
+ '<a class="continue-item panel see-all" href="reading-orders.html"><span class="name">All '+LIBS.length+' reading orders</span><span class="next">Marvel, DC and independent comics</span></a>';
 }
 const MILES=[['🕷️','Origin Story','Read your first comic.',1],['📚','If This Be My Destiny...','Read 10 comics.',10],['🔥','Prospect','Read 50 comics.',50],['💯','Full-Blown Hero','Read 100 comics.',100],['🏆','Defender','Read 250 comics.',250],['💎','Legend','Read 500 comics.',500],['👑','Avenger','Read 1,000 comics.',1000]];
 function renderMile(all,rows){
@@ -100,7 +108,7 @@ function norm(t){return String(t||'').toLowerCase().replace(/[’']/g,'').replac
 function runSearch(){
  const box=$('siteSearch');if(!box)return;const q=norm(box.value);
  if(!q){$('searchResults').innerHTML='';$('searchStatus').textContent='';return}
- if(!window.ALL_ISSUES){$('searchStatus').textContent='Loading reading orders…';return}
+ if(!window.ALL_ISSUES){$('searchStatus').textContent='Loading every reading order…';loadAllForSearch();return}
  const words=q.split(' ');
  const hits=window.ALL_ISSUES.filter(x=>{const hay=norm([x.name,x.title,x.storyline,x.writer,x.artist,x.lib.name].join(' '));return words.every(w=>hay.includes(w))});
  const shown=hits.slice(0,25);

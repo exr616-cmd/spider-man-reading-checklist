@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="libraries.js"></script>
 <script src="sync.js" defer></script>
 <script src="share.js" defer></script>
 <script src="compare.js" defer></script>
@@ -57,14 +59,18 @@
 <p class="small" id="backupStatus" aria-live="polite"></p>
 </section>
 </main>
-<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel or DC and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
 <script>
-const libs=[['spider-man','Spider-Man','data.json'],['ultimate-spider-man','Ultimate Spider-Man','ultimate-spider-man-2000s.json'],['x-men','X-Men','x-men.json'],['avengers','Avengers','avengers.json'],['fantastic-four','Fantastic Four','fantastic-four.json'],['daredevil','Daredevil','daredevil.json'],['batman','Batman','batman.json']];
+const allLibs=(window.COMIC_LIBRARIES||[]).map(l=>[l.id,l.name,l.data]);
+function followed(id){try{const p=(JSON.parse(localStorage.getItem('marvelProgress:'+id)||'{}').done)||{},r=JSON.parse(localStorage.getItem('marvelRatings:'+id)||'{}'),f=(JSON.parse(localStorage.getItem('marvelFavourites')||'{}')[id])||{};return Object.values(p).some(Boolean)||Object.keys(r).length>0||Object.keys(f).length>0}catch(e){return false}}
+// Only the reading orders this reader has started are downloaded.
+const libs=allLibs.filter(([id])=>followed(id));
 const $=x=>document.getElementById(x);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const get=(k,d={})=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
 async function run(){
  const all=[];
- for(const [id,name,file] of libs){try{const d=await (await fetch(file,{cache:'no-store'})).json();const p=get('marvelProgress:'+id,{}),r=get('marvelRatings:'+id,{}),done=p.done||{};d.forEach(x=>all.push({...x,lib:id,libName:name,read:!!done[x.id],rating:r[x.id]??''}))}catch(e){}}
+ const loaded=await Promise.all(libs.map(([id,name,file])=>fetch(file).then(r=>r.json()).then(d=>[id,name,d]).catch(()=>null)));
+ for(const row of loaded.filter(Boolean)){const [id,name,d]=row;try{const p=get('marvelProgress:'+id,{}),r=get('marvelRatings:'+id,{}),done=p.done||{};d.forEach(x=>all.push({...x,lib:id,libName:name,read:!!done[x.id],rating:r[x.id]??''}))}catch(e){}}
  const read=all.filter(x=>x.read),rated=all.filter(x=>x.rating!==''&&Number.isFinite(Number(x.rating)));
  const favourites=get('marvelFavourites',{});
  const favs=all.filter(x=>!!(favourites[x.lib]&&favourites[x.lib][x.id]));
@@ -119,7 +125,7 @@ run();
   };
 })();
 document.addEventListener('DOMContentLoaded',function(){setUpCompareShare()});
-document.getElementById('shareProgress').onclick=function(){var st=window.PROFILE_STATS||{read:0,total:0};shareProgressCard({read:st.read,total:st.total,label:'of '+st.total.toLocaleString()+' issues in six reading orders',title:'Marvel reading orders'},this)};
+document.getElementById('shareProgress').onclick=function(){var st=window.PROFILE_STATS||{read:0,total:0};shareProgressCard({read:st.read,total:st.total,label:'of '+st.total.toLocaleString()+' issues in my reading orders',title:'My reading orders'},this)};
 </script>
 </body>
 </html>

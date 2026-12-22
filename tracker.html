@@ -15,6 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="libraries.js"></script>
 <script src="sync.js" defer></script>
 <script src="share.js" defer></script>
 </head>
@@ -82,7 +84,7 @@
 <div id="list" class="list"></div>
 </section>
 </main>
-<footer class="site-footer"><p>Reading orders are based on ComicBookReadingOrders.com. Comic Orders is an independent, fan-made tracker, not affiliated with Marvel or DC, and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<footer class="site-footer"><p>Reading orders are based on ComicBookReadingOrders.com. Comic Orders is an independent, fan-made tracker, not affiliated with Marvel, DC or any other publisher, and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
 <div id="issueModal" class="modal" aria-hidden="true"></div>
 <div id="milestoneToast" class="milestone-toast" aria-live="polite">
@@ -97,7 +99,7 @@
 const urlParams=new URLSearchParams(location.search);
 const requestedLibrary=urlParams.get('library');
 const requestedIssue=urlParams.get('issue');
-const validLibraries=['spider-man','ultimate-spider-man','x-men','avengers','fantastic-four','daredevil','batman'];
+const validLibraries=(window.COMIC_LIBRARIES||[]).map(l=>l.id);
 let items=[],activeLibrary=validLibraries.includes(requestedLibrary)?requestedLibrary:(localStorage.getItem('activeMarvelLibrary')||'spider-man');
 if(validLibraries.includes(requestedLibrary)) localStorage.setItem('activeMarvelLibrary',activeLibrary);
 let state=JSON.parse(localStorage.getItem('marvelProgress:'+activeLibrary)||'{}');
@@ -151,11 +153,12 @@ function valueOrUnknown(v){return v||'Unknown'}
 function slug(s){return String(s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function issueSearchUrl(issue){return 'https://www.google.com/search?q='+encodeURIComponent(issue.name+' comic')}
 function marvelSearchUrl(issue){return 'https://www.marvel.com/search?q='+encodeURIComponent(issue.name)}
-const DC_LIBRARIES=['batman'];
 function unitWord(){const e=(typeof libraryCache!=='undefined'?libraryCache:[]).find(x=>x.id===activeLibrary);return (e&&e.unit)||'issues'}
 function issueWeight(x){return Number(x.issueCount)||1}
-function publisher(){return DC_LIBRARIES.includes(activeLibrary)?'DC':'Marvel'}
+function publisher(){const e=(window.COMIC_LIBRARIES||[]).find(x=>x.id===activeLibrary);return (e&&e.publisher)||'Marvel'}
 function readLinksHTML(issue,wiki){
+ if(publisher()!=='DC'&&publisher()!=='Marvel')return `<a class="source-button" href="https://www.amazon.co.uk/s?k=${encodeURIComponent(issue.name+' '+publisher())}&i=digital-text&tag=exr616-21" target="_blank" rel="noopener sponsored">Kindle and ComiXology <span>(paid link)</span></a>
+ <a class="source-button" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(issue.title||issue.name)}" target="_blank" rel="noopener">Wikipedia</a>`;
  if(publisher()==='DC')return `<a class="source-button" href="https://www.dcuniverseinfinite.com/search?q=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC Universe Infinite</a>
  <a class="source-button" href="https://www.dc.com/search?q=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC.com</a>
  <a class="source-button" href="https://dc.fandom.com/wiki/Special:Search?query=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC Database wiki</a>`;
@@ -388,15 +391,7 @@ $('shareProgress').onclick=function(){const n=items.filter(x=>state.done[x.id]).
 $('markShown').onclick=()=>{const list=filteredItems();if(!list.length)return;if(!confirm('Mark all '+list.length.toLocaleString()+' issues shown as read?'))return;markMany(list,true)};
 $('next').onclick=()=>{const x=items.find(i=>!state.done[i.id]);if(!x)return;state.status[x.id]='reading';save();$('search').value=x.name;filterIds.forEach(id=>$(id).value='all');render();setTimeout(()=>document.querySelector(`[data-issue="${x.id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),60)};
 
-const DEFAULT_LIBRARY=[
-  {id:'spider-man',name:'Spider-Man',kind:'Hero',ready:true,data:'data.json',description:'Spider-Man reading checklist.'},
-  {id:'ultimate-spider-man',name:'Ultimate Spider-Man',kind:'Alternate Universe',ready:true,data:'ultimate-spider-man-2000s.json',description:'The 2000s Ultimate Universe Spider-Man reading order.'},
-  {id:'x-men',name:'X-Men',kind:'Team',ready:true,data:'x-men.json',description:'X-Men reading checklist.'},
-  {id:'avengers',name:'Avengers',kind:'Team',ready:true,data:'avengers.json',description:'Avengers reading checklist.'},
-  {id:'fantastic-four',name:'Fantastic Four',kind:'Team',ready:true,data:'fantastic-four.json',description:'Fantastic Four reading checklist.'},
-  {id:'daredevil',name:'Daredevil',kind:'Hero',ready:true,data:'daredevil.json',description:'Daredevil reading checklist.'},
-  {id:'batman',name:'Batman',kind:'DC hero',ready:true,data:'batman.json',unit:'books',description:'Batman in collected editions, in story order.'}
-];
+const DEFAULT_LIBRARY=(window.COMIC_LIBRARIES||[]).map(l=>Object.assign({ready:true},l));
 
 let libraryCache=DEFAULT_LIBRARY;
 let pendingContinue=null;
@@ -407,29 +402,21 @@ function getNextUnread(data,saved){
 }
 
 async function updateLibraryProgress(){
-  const continueData=[];
-  await Promise.all(libraryCache.map(async entry=>{
-    try{
-      const response=await fetch(entry.data,{cache:'no-store'});
-      if(!response.ok) throw new Error('HTTP '+response.status);
-      const data=await response.json();
-      const total=Array.isArray(data)?data.length:0;
-      const saved=JSON.parse(localStorage.getItem('marvelProgress:'+entry.id)||'{}');
-      const done=(saved&&saved.done)||{};
-      const read=Array.isArray(data)?data.reduce((n,item)=>n+(done[item.id]?1:0),0):0;
-      const goal=Math.max(1,Number(saved&&saved.goal)||100);
-      const readPct=total?Math.round(read/total*100):0;
-      const goalPct=Math.min(100,Math.round(read/goal*100));
-      const readEl=document.querySelector(`[data-progress-read="${entry.id}"]`);
-      const goalEl=document.querySelector(`[data-progress-goal="${entry.id}"]`);
-      if(readEl) readEl.textContent=`${readPct}% read`;
-      if(goalEl) goalEl.textContent=`${goalPct}% of goal`;
-      if(Array.isArray(data)) continueData.push({entry,data,saved,read,total,next:getNextUnread(data,saved),goal,readPct,goalPct});
-    }catch(err){
-      console.warn('Could not calculate progress for '+entry.id,err);
-    }
-  }));
-  renderContinue(continueData);
+  // Tab percentages come from saved progress and each order's issue count, so no other orders are downloaded.
+  libraryCache.forEach(entry=>{
+    let saved={};try{saved=JSON.parse(localStorage.getItem('marvelProgress:'+entry.id)||'{}')}catch(e){}
+    const done=(saved&&saved.done)||{};
+    const total=entry.id===activeLibrary&&items.length?items.length:Number(entry.count)||0;
+    const read=entry.id===activeLibrary&&items.length?items.filter(x=>done[x.id]).length:Object.values(done).filter(Boolean).length;
+    const goal=Math.max(1,Number(saved&&saved.goal)||100);
+    const readPct=total?Math.min(100,Math.round(read/total*100)):0;
+    const goalPct=Math.min(100,Math.round(read/goal*100));
+    const readEl=document.querySelector(`[data-progress-read="${entry.id}"]`);
+    const goalEl=document.querySelector(`[data-progress-goal="${entry.id}"]`);
+    if(readEl) readEl.textContent=`${readPct}% read`;
+    if(goalEl) goalEl.textContent=`${goalPct}% of goal`;
+  });
+  renderContinue([]);
 }
 
 function renderContinue(rows){
