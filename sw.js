@@ -1,4 +1,4 @@
-const VERSION = 'comic-orders-v28';
+const VERSION = 'comic-orders-v29';
 
 const CORE_ASSETS = [
   './',
@@ -32,6 +32,8 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Leave other sites (accounts, fonts, Amazon) to the browser
+  if (new URL(event.request.url).origin !== location.origin) return;
 
   event.respondWith(
     fetch(event.request)

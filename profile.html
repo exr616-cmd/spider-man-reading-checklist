@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script src="sync.js" defer></script>
 <script src="share.js" defer></script>
 <script src="compare.js" defer></script>
 </head>
@@ -48,7 +49,7 @@
 </section>
 <section class="section" id="backup">
 <h2>Back up your progress</h2>
-<p>Your progress lives in this browser only. Download a backup to keep it safe, or to move it to another phone or computer.</p>
+<p>Your progress lives in this browser unless you <a href="account.html">sign in</a>, which syncs it to every device automatically. You can also download a backup to keep it safe, or to move it by hand.</p>
 <div class="button-row"><button class="btn primary" id="backupDownload" type="button">Download backup</button><label class="btn" for="backupFile">Restore from backup</label><input id="backupFile" type="file" accept="application/json,.json" hidden></div>
 <p class="small" id="backupStatus" aria-live="polite"></p>
 </section>

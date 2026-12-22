@@ -527,6 +527,7 @@ def head(title, description, url, extra=""):
 <meta name="twitter:card" content="summary_large_image">
 {FONTS}
 <link rel="stylesheet" href="site.css">
+<script src="sync.js" defer></script>
 {extra}
 </head>"""
 
@@ -708,6 +709,69 @@ def main():
         built.append((lib, items))
         print(f"{lib['id']}: {len(items)} entries")
     (ROOT / "reading-orders.html").write_text(build_index(built), encoding="utf-8")
+    account = head("Your account | Comic Orders", "Sign in to sync your Comic Orders progress across devices.", SITE + "/account.html",
+                   '<meta name="robots" content="noindex"><script src="account.js" defer></script>')
+    (ROOT / "account.html").write_text(account + f"""
+<body data-page="account">
+<div class="wrap">
+{header()}
+<main>
+<p class="caption">Account</p>
+<h1 id="accountTitle">Sign in</h1>
+<p class="lead" id="accountLead">Sign in to keep your progress on every device and add your ratings to the community averages. Your progress is still saved in this browser either way.</p>
+<p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+
+<section id="signedOut" hidden>
+<div class="view-toggle account-tabs" role="tablist" aria-label="Account">
+<button type="button" class="view-btn" role="tab" data-tab="signIn">Sign in</button>
+<button type="button" class="view-btn" role="tab" data-tab="signUp">Create account</button>
+</div>
+<form id="signInForm" class="account-form" novalidate>
+<label for="signInEmail">Email</label><input id="signInEmail" class="input" type="email" autocomplete="email" required>
+<label for="signInPassword">Password</label><input id="signInPassword" class="input" type="password" autocomplete="current-password" required>
+<div class="button-row"><button class="btn primary" type="submit">Sign in</button><button class="link-button" type="button" data-tab="reset">Forgot your password?</button></div>
+</form>
+<form id="signUpForm" class="account-form" novalidate hidden>
+<label for="signUpName">Username</label><input id="signUpName" class="input" autocomplete="username" maxlength="20" required>
+<p class="small">3 to 20 lowercase letters, numbers or underscores. Other readers may see it later.</p>
+<label for="signUpEmail">Email</label><input id="signUpEmail" class="input" type="email" autocomplete="email" required>
+<label for="signUpPassword">Password</label><input id="signUpPassword" class="input" type="password" autocomplete="new-password" minlength="8" required>
+<p class="small">At least 8 characters.</p>
+<div class="button-row"><button class="btn primary" type="submit">Create account</button></div>
+</form>
+<form id="resetForm" class="account-form" novalidate hidden>
+<p>Enter your email and we'll send you a link to choose a new password.</p>
+<label for="resetEmail">Email</label><input id="resetEmail" class="input" type="email" autocomplete="email" required>
+<div class="button-row"><button class="btn primary" type="submit">Send reset link</button><button class="link-button" type="button" data-tab="signIn">Back to sign in</button></div>
+</form>
+</section>
+
+<section id="recovery" hidden>
+<form id="recoveryForm" class="account-form" novalidate>
+<label for="newPassword">New password</label><input id="newPassword" class="input" type="password" autocomplete="new-password" minlength="8" required>
+<div class="button-row"><button class="btn primary" type="submit">Save new password</button></div>
+</form>
+</section>
+
+<section id="signedIn" hidden>
+<div class="figures account-figures">
+<div class="figure"><b id="accountName">…</b><span id="accountEmail"></span></div>
+<div class="figure"><b id="lastSynced">…</b><span>Last synced</span></div>
+</div>
+<p>Your progress, ratings and favourites sync automatically whenever you tick something off. Sign in with the same account on your other devices to pick up where you left off.</p>
+<div class="button-row"><button class="btn" id="syncNow" type="button">Sync now</button><button class="btn" id="signOut" type="button">Sign out</button></div>
+<section class="section">
+<h2>Delete your account</h2>
+<p>This removes your account, synced progress and ratings for good. Progress saved in this browser stays.</p>
+<button class="btn danger" id="deleteAccount" type="button">Delete account</button>
+</section>
+</section>
+</main>
+{FOOTER}
+</div>
+</body>
+</html>
+""", encoding="utf-8")
     compare = head("Compare reading progress | Comic Orders", "Compare your Marvel reading progress with a friend.", SITE + "/compare.html",
                    '<meta name="robots" content="noindex"><script src="compare.js" defer></script>')
     (ROOT / "compare.html").write_text(compare + f"""

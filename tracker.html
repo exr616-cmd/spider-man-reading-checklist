@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script src="sync.js" defer></script>
 <script src="share.js" defer></script>
 </head>
 <body id="appBody" class="tracker">
@@ -128,7 +129,17 @@ function favouriteHTML(issue){
 
 function ratingStore(){return JSON.parse(localStorage.getItem('marvelRatings:'+activeLibrary)||'{}')}
 function saveRating(id,score){const r=ratingStore();r[id]=score;localStorage.setItem('marvelRatings:'+activeLibrary,JSON.stringify(r))}
-function ratingHTML(issue){const r=ratingStore(),cur=Number(r[issue.id]||0);return `<div class="rating-wrap"><div class="rating-title">Your rating</div><div class="rating-buttons" data-rating-id="${esc(issue.id)}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="rating-button ${n===cur?'active':''}" data-score="${n}">${n}</button>`).join('')}</div><div class="rating-note">${cur?`You rated this ${cur}/10.`:'Rate it out of 10 if you like.'}</div></div>`}
+function ratingHTML(issue){const r=ratingStore(),cur=Number(r[issue.id]||0);return `<div class="rating-wrap"><div class="rating-title">Your rating</div><div class="rating-buttons" data-rating-id="${esc(issue.id)}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="rating-button ${n===cur?'active':''}" data-score="${n}">${n}</button>`).join('')}</div><div class="rating-note">${cur?`You rated this ${cur}/10.`:'Rate it out of 10 if you like.'}</div><div class="community" data-community="${esc(issue.id)}">Loading community rating…</div></div>`}
+function fillCommunity(){
+ const box=document.querySelector('[data-community]');if(!box)return;
+ if(!window.ComicAccount){box.remove();return}
+ const id=box.dataset.community;
+ ComicAccount.ratingStats(activeLibrary).then(map=>{
+  const st=map[id],b=document.querySelector('[data-community="'+CSS.escape(id)+'"]');if(!b)return;
+  const join=localStorage.getItem('comicSync:user')?'':' <a href="account.html#signup">Sign in</a> to add yours.';
+  b.innerHTML=st?`Readers rate this <b>${st.average.toFixed(1)}</b>/10 from ${st.votes.toLocaleString()} ${st.votes===1?'rating':'ratings'}.${join}`:`No community ratings yet.${join||' Yours will be the first.'}`;
+ }).catch(()=>{const b=document.querySelector('[data-community]');if(b)b.textContent='Community ratings are unavailable right now.'});
+}
 
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
 function valueOrUnknown(v){return v||'Unknown'}
@@ -188,6 +199,7 @@ function showIssueDetails(issue){
  ${ratingHTML(issue)}
  ${favouriteHTML(issue)}
  </div>`;
+ fillCommunity();
  const upto=modal.querySelector('[data-mark-upto]');
  if(upto)upto.onclick=()=>{const list=items.slice(0,items.indexOf(issue)+1);if(list.length>1&&!confirm('Mark '+list.length.toLocaleString()+' issues as read?'))return;markMany(list,true);closeIssueDetails()};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');

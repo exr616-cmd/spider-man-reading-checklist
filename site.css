@@ -400,3 +400,21 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .compare-row b{text-align:right;font-variant-numeric:tabular-nums}
 .compare-row .bar{margin:6px 0}
 .fill.them{background-color:var(--red);background-image:radial-gradient(circle,rgba(0,0,0,.25) 32%,transparent 36%)}
+
+/* ---------- Account ---------- */
+.account-status{min-height:1.5em;font-weight:600;margin:0 0 14px}
+.account-status.error{color:var(--red)}
+.account-status.ok::before{content:"";display:inline-block;width:10px;height:10px;background:var(--yellow);border:1.5px solid var(--ink);margin-right:8px;vertical-align:0}
+.account-tabs{margin-bottom:-3px;position:relative;z-index:1;box-shadow:none}
+.view-btn[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.account-form{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shadow);padding:20px;max-width:460px;background:var(--paper)}
+.account-form label{margin-top:12px}
+.account-form label:first-child,.account-form p+label{margin-top:0}
+.account-form .button-row{margin-top:18px;align-items:center}
+.account-form .small{margin:4px 0 0}
+.link-button{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.account-figures{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:4px 0 20px}
+.account-figures .figure:nth-child(n){border-top:0}
+.account-figures .figure span{overflow-wrap:anywhere}
+.community{margin-top:10px;padding:10px 12px;border:2px dashed var(--rule);font-size:15px}
+.community b{font-size:22px;font-variation-settings:"wdth" var(--narrow)}
