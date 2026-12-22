@@ -789,7 +789,7 @@ def header(current=""):
     def link(href, label):
         cur = ' aria-current="page"' if href == current else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    return ('<header class="site-header"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a>'
+    return ('<header class="site-header"><a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a>'
             f'<nav class="site-nav" aria-label="Main">{link("reading-orders.html", "Reading orders")}{link("profile.html", "Profile")}</nav></header>')
 
 
@@ -1132,7 +1132,7 @@ def main():
 <p class="balloon">Wait, where am I?</p>
 <h1>That page isn't here</h1>
 <p class="lead">The link may be old or mistyped. Everything on Comic Orders is a tap away from the reading orders page.</p>
-<div class="button-row"><a class="cta" href="reading-orders.html">See all reading orders</a><a class="cta secondary" href="index.html">Search for an issue</a></div>
+<div class="button-row"><a class="cta" href="reading-orders.html">See all reading orders</a><a class="cta secondary" href="./">Search for an issue</a></div>
 </header>
 </main>
 {FOOTER}
