@@ -37,6 +37,7 @@ ORDERS = {
         seg("Death of Wolverine", 1, 4, 2014, 2014),
         seg("Return of Wolverine", 1, 5, 2018, 2019),
         seg("Wolverine (2020)", 1, 50, 2020, 2024),
+        seg("Wolverine (2024)", 1, 30, 2024, 2026, "The current series."),
     ],
     "deadpool": [
         seg("Deadpool: The Circle Chase", 1, 4, 1993, 1993, "Deadpool's first solo limited series."),
@@ -51,6 +52,7 @@ ORDERS = {
         seg("Deadpool (2019)", 1, 10, 2020, 2020),
         seg("Deadpool (2022)", 1, 10, 2022, 2023),
         seg("Deadpool (2024)", 1, 15, 2024, 2025),
+        seg("Wade Wilson: Deadpool", 1, 11, 2026, 2026, "The current series."),
     ],
     "iron-man": [
         seg("Tales of Suspense", 39, 99, 1963, 1968, "Iron Man's first appearance. From #59 he shares the book with Captain America."),
@@ -68,6 +70,8 @@ ORDERS = {
         seg("Tony Stark: Iron Man", 1, 19, 2018, 2019),
         seg("Iron Man (2020)", 1, 25, 2020, 2022),
         seg("Invincible Iron Man (2022)", 1, 20, 2022, 2024),
+        seg("Iron Man (2024)", 1, 10, 2024, 2025, "Spencer Ackerman's run."),
+        seg("Iron Man (2026)", 1, 13, 2026, 2026, "The current series, by Joshua Williamson."),
     ],
     "captain-america": [
         seg("Tales of Suspense", 59, 99, 1964, 1968, "Captain America's solo stories begin, sharing the book with Iron Man."),
@@ -87,6 +91,7 @@ ORDERS = {
         seg("Captain America (2018)", 1, 30, 2018, 2021, "Ta-Nehisi Coates's run."),
         seg("Captain America: Sentinel of Liberty (2022)", 1, 13, 2022, 2023),
         seg("Captain America (2023)", 1, 16, 2023, 2024, "J. Michael Straczynski's run."),
+        seg("Captain America (2025)", 1, 18, 2025, 2026, "The current series, by Chip Zdarsky."),
     ],
     "thor": [
         seg("Journey into Mystery", 83, 125, 1962, 1966, "Thor's first appearance."),
@@ -104,7 +109,7 @@ ORDERS = {
         seg("Thor (2020)", 1, 35, 2020, 2023, "Donny Cates's run."),
         seg("Immortal Thor", 1, 25, 2023, 2025),
         seg("Mortal Thor", 1, 13, 2025, 2026),
-        seg("Thor (2026)", 800, 801, 2026, 2026, "The current series, with legacy numbering."),
+        seg("Thor (2026)", 800, 804, 2026, 2026, "The current series, with legacy numbering."),
     ],
     "hulk": [
         seg("The Incredible Hulk (1962)", 1, 6, 1962, 1963, "The Hulk's first appearance."),
@@ -119,11 +124,12 @@ ORDERS = {
         seg("The Incredible Hulk (2011)", 1, 15, 2011, 2012),
         seg("Indestructible Hulk", 1, 20, 2013, 2014),
         seg("Hulk (2014)", 1, 16, 2014, 2015),
+        seg("The Totally Awesome Hulk", 1, 23, 2015, 2017, "Amadeus Cho becomes the Hulk.", optional=True),
         seg("The Incredible Hulk", 709, 717, 2017, 2018, "Back to legacy numbering."),
         seg("The Immortal Hulk", 1, 50, 2018, 2021, "Al Ewing's horror reinvention."),
         seg("Hulk (2022)", 1, 14, 2022, 2023),
         seg("The Incredible Hulk (2023)", 1, 30, 2023, 2025),
-        seg("Infernal Hulk", 1, 1, 2026, 2026, "The current series."),
+        seg("Infernal Hulk", 1, 10, 2025, 2026),
     ],
     "venom": [
         seg("Venom: Lethal Protector", 1, 6, 1993, 1993,
@@ -136,7 +142,8 @@ ORDERS = {
         seg("Venom (2018)", 1, 35, 2018, 2021, "Donny Cates's run."),
         seg("Venom (2021)", 1, 39, 2021, 2024),
         seg("All-New Venom", 1, 10, 2024, 2025),
-        seg("Venom", 250, 257, 2025, 2026, "All-New Venom returns to legacy numbering."),
+        seg("Venom", 250, 262, 2025, 2026, "All-New Venom returns to legacy numbering."),
+        seg("Venom (2026)", 1, 2, 2026, 2026, "The current series."),
     ],
     "moon-knight": [
         seg("Moon Knight (1980)", 1, 38, 1980, 1984),
@@ -162,6 +169,8 @@ ORDERS = {
         seg("Spider-Men II", 1, 5, 2017, 2018),
         seg("Spider-Man", 234, 240, 2018, 2018, "The 2016 series switches to its legacy numbering."),
         seg("Miles Morales: Spider-Man (2018)", 1, 42, 2018, 2022, "Saladin Ahmed's run."),
+        seg("Miles Morales: Spider-Man (2022)", 1, 42, 2022, 2026, "Cody Ziglar's run."),
+        seg("Miles Morales: Spider-Man (2026)", 1, 5, 2026, 2026, "The current series."),
     ],
     # ---------------- DC ----------------
     "superman": [
@@ -172,7 +181,7 @@ ORDERS = {
         seg("Superman (2016)", 1, 45, 2016, 2018, "Peter Tomasi and Patrick Gleason's run."),
         seg("Superman (2018)", 1, 32, 2018, 2021, "Brian Michael Bendis's run."),
         seg("Superman: Son of Kal-El", 1, 18, 2021, 2022, "Jon Kent wears the cape.", optional=True),
-        seg("Superman (2023)", 1, 19, 2023, 2024, "Joshua Williamson's run."),
+        seg("Superman (2023)", 1, 44, 2023, 2026, "Starts with Joshua Williamson's run."),
     ],
     "wonder-woman": [
         seg("Wonder Woman (1942)", 1, 329, 1942, 1986),
@@ -182,7 +191,7 @@ ORDERS = {
         seg("Wonder Woman (2011)", 1, 52, 2011, 2016, "Brian Azzarello and Cliff Chiang's run."),
         seg("Wonder Woman (2016)", 1, 83, 2016, 2019, "Greg Rucka's Rebirth run."),
         seg("Wonder Woman", 750, 800, 2020, 2023, "Back to legacy numbering."),
-        seg("Wonder Woman (2023)", 1, 37, 2023, 2026, "Tom King and Daniel Sampere's run."),
+        seg("Wonder Woman (2023)", 1, 40, 2023, 2026, "Tom King and Daniel Sampere's run."),
     ],
     "flash": [
         seg("Showcase", 4, 4, 1956, 1956, "Barry Allen's first appearance as the Flash."),
@@ -194,7 +203,7 @@ ORDERS = {
         seg("The Flash (2011)", 1, 52, 2011, 2016),
         seg("The Flash (2016)", 1, 88, 2016, 2020, "Joshua Williamson's Rebirth run."),
         seg("The Flash", 750, 800, 2020, 2023, "Back to legacy numbering."),
-        seg("The Flash (2023)", 1, 31, 2023, 2026, "Simon Spurrier's run, with Wally West."),
+        seg("The Flash (2023)", 1, 39, 2023, 2026, "Starts with Simon Spurrier's run, with Wally West."),
     ],
     "green-lantern": [
         seg("Showcase", 22, 24, 1959, 1960, "Hal Jordan's first appearance."),
@@ -207,7 +216,7 @@ ORDERS = {
         seg("The Green Lantern", 1, 12, 2018, 2019, "Grant Morrison and Liam Sharp."),
         seg("The Green Lantern Season Two", 1, 12, 2020, 2021),
         seg("Green Lantern (2021)", 1, 12, 2021, 2022, "John Stewart and the Corps.", optional=True),
-        seg("Green Lantern (2023)", 1, 10, 2023, 2024, "Jeremy Adams's run, with Hal Jordan."),
+        seg("Green Lantern (2023)", 1, 41, 2023, 2026, "Starts with Jeremy Adams's run, with Hal Jordan."),
     ],
     "nightwing": [
         seg("Nightwing (1995)", 1, 4, 1995, 1995, "Dick Grayson's first solo limited series as Nightwing."),
@@ -215,13 +224,13 @@ ORDERS = {
         seg("Nightwing (2011)", 1, 30, 2011, 2014),
         seg("Grayson", 1, 20, 2014, 2016, "Dick becomes a spy."),
         seg("Nightwing: Rebirth", None, None, 2016, 2016),
-        seg("Nightwing (2016)", 1, 135, 2016, 2026, "Includes Tom Taylor and Bruno Redondo's run from #78."),
+        seg("Nightwing (2016)", 1, 145, 2016, 2026, "Includes Tom Taylor and Bruno Redondo's run from #78."),
     ],
     "harley-quinn": [
         seg("Harley Quinn (2000)", 1, 38, 2000, 2004),
         seg("Harley Quinn (2013)", 0, 30, 2014, 2016, "Amanda Conner and Jimmy Palmiotti's run."),
         seg("Harley Quinn (2016)", 1, 75, 2016, 2020),
-        seg("Harley Quinn (2021)", 1, 56, 2021, 2025),
+        seg("Harley Quinn (2021)", 1, 68, 2021, 2026),
     ],
     # ---------------- Independent ----------------
     "invincible": [seg("Invincible", 1, 144, 2003, 2018, "Robert Kirkman, Cory Walker and Ryan Ottley's complete series.")],
@@ -230,7 +239,7 @@ ORDERS = {
         seg("Saga", 1, 54, 2012, 2018, "Brian K. Vaughan and Fiona Staples."),
         seg("Saga", 55, 72, 2022, 2025, "Saga returns after a three-year break."),
     ],
-    "spawn": [seg("Spawn", 1, 350, 1992, 2024, "Todd McFarlane's series, still going.")],
+    "spawn": [seg("Spawn", 1, 381, 1992, 2026, "Todd McFarlane's series, still going.")],
     "the-boys": [seg("The Boys", 1, 72, 2006, 2012, "Garth Ennis and Darick Robertson's complete series.")],
     # ---------------- Batch two ----------------
     "punisher": [
@@ -250,6 +259,7 @@ ORDERS = {
         seg("The Punisher (2018)", 1, 16, 2018, 2019),
         seg("Punisher (2022)", 1, 12, 2022, 2023),
         seg("Punisher (2023)", 1, 4, 2023, 2024),
+        seg("Punisher (2026)", 1, 11, 2026, 2026, "The current series."),
     ],
     "black-panther": [
         seg("Jungle Action", 6, 22, 1973, 1976, "Don McGregor's Panther's Rage (#6 to #18), then Panther vs. the Klan."),
@@ -292,7 +302,7 @@ ORDERS = {
         seg("Justice League (2011)", 1, 52, 2011, 2016, "Geoff Johns and Jim Lee's relaunch."),
         seg("Justice League (2016)", 1, 43, 2016, 2018),
         seg("Justice League (2018)", 1, 75, 2018, 2022, "Starts with Scott Snyder's run."),
-        seg("Justice League Unlimited (2024)", 1, 16, 2024, 2026, "Mark Waid's series."),
+        seg("Justice League Unlimited (2024)", 1, 25, 2024, 2026, "Mark Waid's series."),
     ],
     "teen-titans": [
         seg("Teen Titans (1966)", 1, 53, 1966, 1978),
@@ -308,7 +318,8 @@ ORDERS = {
         seg("Teen Titans (2014)", 1, 24, 2014, 2016),
         seg("Titans (2016)", 1, 36, 2016, 2019),
         seg("Teen Titans (2016)", 1, 47, 2016, 2021),
-        seg("Titans (2023)", 1, 32, 2023, 2026, "Tom Taylor's series. It becomes New Titans from #33."),
+        seg("Titans (2023)", 1, 32, 2023, 2026, "Starts with Tom Taylor's run."),
+        seg("New Titans (2026)", 33, 42, 2026, 2026, "Titans (2023) under a new name, with the same numbering."),
     ],
     "hellboy": [
         seg("Hellboy: Seed of Destruction", 1, 4, 1994, 1994, "Hellboy's first story, by Mike Mignola and John Byrne."),

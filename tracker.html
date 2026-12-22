@@ -84,7 +84,7 @@
 <div id="list" class="list"></div>
 </section>
 </main>
-<footer class="site-footer"><p>Reading orders are based on ComicBookReadingOrders.com. Comic Orders is an independent, fan-made tracker, not affiliated with Marvel, DC or any other publisher, and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>
+<footer class="site-footer"><p>Some Marvel orders are based on <a href="https://comicbookreadingorders.com" rel="noopener">Comic Book Reading Orders</a>, and each order's page says how it was made. Comic Orders is an independent, fan-made tracker, not affiliated with Marvel, DC or any other publisher, and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>
 </div>
 <div id="issueModal" class="modal" aria-hidden="true"></div>
 <div id="milestoneToast" class="milestone-toast" aria-live="polite">
@@ -216,6 +216,7 @@ function showIssueDetails(issue){
  </div>
  ${ratingHTML(issue)}
  ${favouriteHTML(issue)}
+ <p class="amazon-affiliate-note"><a href="${esc(reportUrl(issue))}" target="_blank" rel="noopener">Spotted a mistake with this one?</a> Reports go on GitHub, which needs a free account.</p>
  </div>`;
  fillCommunity();
  const upto=modal.querySelector('[data-mark-upto]');
@@ -224,6 +225,8 @@ function showIssueDetails(issue){
  modal.querySelector('.modal-close').onclick=closeIssueDetails;
  modal.onclick=e=>{if(e.target===modal)closeIssueDetails()};
 }
+function reportUrl(issue){const lib=(window.COMIC_LIBRARIES||[]).find(l=>l.id===activeLibrary)||{};
+ return 'https://github.com/exr616-cmd/spider-man-reading-checklist/issues/new?title='+encodeURIComponent('Mistake in the '+(lib.name||'')+' reading order: '+issue.name)+'&body='+encodeURIComponent("What's wrong?\n\n\nWhat should it be? (A link helps, but isn't needed.)\n")}
 function closeIssueDetails(){const m=$('issueModal');m.classList.remove('open');m.setAttribute('aria-hidden','true')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeIssueDetails()});
 function fillSelect(id,values,label){

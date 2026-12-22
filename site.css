@@ -676,3 +676,8 @@ body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--
   .site-nav{gap:18px}
   .site-nav a{font-size:15px}
 }
+
+/* Where an order came from, and how to report a mistake */
+.order-note{border-left:6px solid var(--yellow);padding:2px 0 2px 14px;margin:0 0 18px;max-width:75ch}
+.order-note p{margin:0 0 6px;font-size:15px;line-height:1.5}
+.order-note p:last-child{margin-bottom:0}

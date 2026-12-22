@@ -42,7 +42,6 @@ def parse_page(slug, url):
     lines = [x for x in lines if x]
 
     records = []
-    seen = set()
 
     for line in lines:
         match = ISSUE_RE.match(line)
@@ -60,11 +59,6 @@ def parse_page(slug, url):
             "single issues", "comments"
         }:
             continue
-
-        key = (title.lower(), number, year or "", note.lower())
-        if key in seen:
-            continue
-        seen.add(key)
 
         decade = f"{int(year)//10*10}s" if year else ""
 
@@ -88,6 +82,50 @@ def parse_page(slug, url):
     if not records:
         raise RuntimeError(f"No issues parsed from {url}")
 
+    return tidy(slug, records)
+
+
+def same_issue(r):
+    return (r["title"].lower(), r["issueNumber"])
+
+
+def tidy(slug, records):
+    """Drop the page's "alternate starting points" and repeats.
+
+    The source lists starting points above the order itself. They used to be read as the first
+    entries, which put them in the wrong place and dropped them from the right one.
+    """
+    if slug == "x-men":
+        for r in records:  # the page's intro uses the comic's original title
+            if r["title"] == "X-Men" and r["issueNumber"] == 1 and r["year"] == 1963:
+                r["title"], r["name"] = "Uncanny X-Men", "Uncanny X-Men #1 (1963)"
+    kept = [r for i, r in enumerate(records)
+            if not (i < 6 and any(same_issue(r) == same_issue(o) for o in records[i + 1:]))]
+    out, seen = [], set()
+    for r in kept:
+        key = (*same_issue(r), r["year"] or "", r["note"].lower())
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
+
+def keep_ids(slug, records, existing):
+    """Readers' ticks are stored by id, so an issue must keep its id even when the order changes."""
+    def keyed(items):
+        count = {}
+        for r in items:
+            k = same_issue(r)
+            count[k] = count.get(k, 0) + 1
+            yield (*k, count[k]), r
+    old = {k: r["id"] for k, r in keyed(existing)}
+    nxt = max([int(r["id"].rsplit("-", 1)[1]) for r in existing], default=0)
+    for k, r in keyed(records):
+        if k in old:
+            r["id"] = old[k]
+        else:
+            nxt += 1
+            r["id"] = f"{slug}-{nxt:05d}"
     return records
 
 def main():
@@ -99,7 +137,11 @@ def main():
         if slug == "spider-man" or slug not in SOURCES:
             continue  # hand-made orders (like Batman) are never overwritten
 
-        data = parse_page(slug, SOURCES[slug])
+        path = ROOT / entry["data"]
+        existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        data = keep_ids(slug, parse_page(slug, SOURCES[slug]), existing)
+        if len(data) < len(existing) * 0.9:
+            raise RuntimeError(f"{slug}: only {len(data)} issues found, had {len(existing)}. Not overwriting.")
         (ROOT / entry["data"]).write_text(
             json.dumps(data, ensure_ascii=False, indent=2),
             encoding="utf-8"

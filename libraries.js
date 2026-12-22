@@ -9,7 +9,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "data.json",
-  "count": 1232,
+  "count": 1264,
   "description": "Peter Parker from Amazing Fantasy #15 to today."
  },
  {
@@ -33,7 +33,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "x-men.json",
-  "count": 1152,
+  "count": 1151,
   "description": "Marvel's mutants, from 1963 through the Claremont era and every spin-off."
  },
  {
@@ -45,7 +45,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "avengers.json",
-  "count": 933,
+  "count": 932,
   "description": "Earth's Mightiest Heroes across every volume and major event."
  },
  {
@@ -57,7 +57,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "fantastic-four.json",
-  "count": 520,
+  "count": 519,
   "description": "Marvel's First Family, starting with the comic that began the Marvel Age."
  },
  {
@@ -69,7 +69,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "daredevil.json",
-  "count": 445,
+  "count": 444,
   "description": "Matt Murdock, from Lee and Everett through Frank Miller and beyond."
  },
  {
@@ -81,8 +81,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "wolverine.json",
-  "count": 389,
-  "description": "Logan's solo series, from the 1982 limited series to Wolverine (2020)."
+  "count": 419,
+  "description": "Logan's solo series, from the 1982 limited series to Wolverine (2024)."
  },
  {
   "id": "deadpool",
@@ -93,8 +93,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "deadpool.json",
-  "count": 335,
-  "description": "Wade Wilson's solo series, from The Circle Chase to Deadpool (2024)."
+  "count": 346,
+  "description": "Wade Wilson's solo series, from The Circle Chase to Wade Wilson: Deadpool."
  },
  {
   "id": "iron-man",
@@ -105,8 +105,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "iron-man.json",
-  "count": 725,
-  "description": "Tony Stark's solo series, from Tales of Suspense #39 to Invincible Iron Man (2022)."
+  "count": 748,
+  "description": "Tony Stark's solo series, from Tales of Suspense #39 to Iron Man (2026)."
  },
  {
   "id": "captain-america",
@@ -117,8 +117,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "captain-america.json",
-  "count": 705,
-  "description": "Steve Rogers's solo series, from Tales of Suspense #59 to Captain America (2023)."
+  "count": 723,
+  "description": "Steve Rogers's solo series, from Tales of Suspense #59 to Captain America (2025)."
  },
  {
   "id": "thor",
@@ -129,7 +129,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "thor.json",
-  "count": 719,
+  "count": 722,
   "description": "The God of Thunder, from Journey into Mystery #83 to Thor (2026)."
  },
  {
@@ -141,7 +141,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "hulk.json",
-  "count": 780,
+  "count": 812,
   "description": "Bruce Banner's series, from The Incredible Hulk #1 to Infernal Hulk."
  },
  {
@@ -153,8 +153,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "venom.json",
-  "count": 193,
-  "description": "The symbiote's series, from Lethal Protector to Venom (2025)."
+  "count": 200,
+  "description": "The symbiote's series, from Lethal Protector to Venom (2026)."
  },
  {
   "id": "moon-knight",
@@ -177,8 +177,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "miles-morales.json",
-  "count": 123,
-  "description": "Miles Morales as Spider-Man, from Ultimate Comics: Spider-Man to Miles Morales: Spider-Man (2018)."
+  "count": 170,
+  "description": "Miles Morales as Spider-Man, from Ultimate Comics: Spider-Man to Miles Morales: Spider-Man (2026)."
  },
  {
   "id": "punisher",
@@ -189,8 +189,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "punisher.json",
-  "count": 394,
-  "description": "Frank Castle's solo series, from the 1986 limited series to Punisher (2023)."
+  "count": 405,
+  "description": "Frank Castle's solo series, from the 1986 limited series to Punisher (2026)."
  },
  {
   "id": "black-panther",
@@ -249,7 +249,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "superman.json",
-  "count": 880,
+  "count": 905,
   "description": "The Superman title, from Superman #1 in 1939 to Superman (2023)."
  },
  {
@@ -261,7 +261,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "wonder-woman.json",
-  "count": 837,
+  "count": 840,
   "description": "Diana's series, from Wonder Woman #1 in 1942 to Wonder Woman (2023)."
  },
  {
@@ -273,7 +273,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "flash.json",
-  "count": 731,
+  "count": 739,
   "description": "Barry Allen and Wally West, from Showcase #4 to The Flash (2023)."
  },
  {
@@ -285,7 +285,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "green-lantern.json",
-  "count": 629,
+  "count": 660,
   "description": "Hal Jordan's series, from Showcase #22 to Green Lantern (2023)."
  },
  {
@@ -297,7 +297,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "nightwing.json",
-  "count": 343,
+  "count": 353,
   "description": "Dick Grayson's solo series, from the 1995 limited series to Nightwing (2016)."
  },
  {
@@ -309,7 +309,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "harley-quinn.json",
-  "count": 200,
+  "count": 212,
   "description": "Harley's solo series, from Harley Quinn (2000) to Harley Quinn (2021)."
  },
  {
@@ -321,7 +321,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "justice-league.json",
-  "count": 748,
+  "count": 757,
   "description": "DC's flagship team, from The Brave and the Bold #28 to Justice League Unlimited."
  },
  {
@@ -333,8 +333,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "DC",
   "unit": "issues",
   "data": "teen-titans.json",
-  "count": 622,
-  "description": "The Titans' main series, from Teen Titans (1966) to Titans (2023)."
+  "count": 632,
+  "description": "The Titans' main series, from Teen Titans (1966) to New Titans (2026)."
  },
  {
   "id": "sandman",
@@ -405,8 +405,8 @@ window.COMIC_LIBRARIES = [
   "publisher": "Image",
   "unit": "issues",
   "data": "spawn.json",
-  "count": 350,
-  "description": "Todd McFarlane's series, from #1 in 1992 to #350."
+  "count": 381,
+  "description": "Todd McFarlane's series, from #1 in 1992 to #381."
  },
  {
   "id": "the-boys",

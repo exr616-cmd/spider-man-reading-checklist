@@ -9,7 +9,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote, quote_plus
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://comicorders.com"
@@ -18,7 +18,7 @@ AMAZON_TAG = "exr616-21"
 LIBRARIES = [
     {
         "id": "spider-man", "code": "sm", "group": "Marvel", "theme": ('#A3302B', '#FFFFFF', '#2B3D5E', 'rgba(255,255,255,.08)'), "line": "Peter Parker from Amazing Fantasy #15 to today.", "name": "Spider-Man", "kind": "Hero", "data": "data.json",
-        "description": "The complete Spider-Man reading order, from Amazing Fantasy #15 to today, with a free tracker to check off every issue.",
+        "description": "The Spider-Man reading order: the essential and recommended issues from Amazing Fantasy #15 to today, with a free tracker to check them off.",
         "intro": [
             "Spider-Man first appeared in Amazing Fantasy #15 in 1962, created by Stan Lee and Steve Ditko, and got his own series, The Amazing Spider-Man, the following year. Sixty years of comics later, knowing where to start and what to read next is the hard part.",
             "This order follows Peter Parker's main Marvel continuity in sequence, folding in the spin-off series and crossovers where they fit the story. Entries marked optional can be skipped without losing the thread.",
@@ -32,11 +32,11 @@ LIBRARIES = [
             "Ultimate Spider-Man launched in 2000 as a fresh retelling of Peter Parker's story for a new generation, written by Brian Michael Bendis and drawn for its first hundred-plus issues by Mark Bagley.",
             "Because it sits outside Marvel's main continuity, it is one of the easiest places for a new reader to begin: no decades of backstory, just one long, self-contained run.",
         ],
-        "start": "Begin with Ultimate Spider-Man #1 and read straight through. The order below adds the crossovers and tie-ins in the places they belong.",
+        "start": "Begin with Ultimate Spider-Man #1 and read straight through. Two companion series, Ultimate Marvel Team-Up and Ultimate Six, are listed at the end.",
     },
     {
         "id": "x-men", "code": "xm", "group": "Marvel", "theme": ('#2D4878', '#FFFFFF', '#B3934A', 'rgba(0,0,0,.12)'), "line": "Marvel's mutants, from 1963 through the Claremont era and every spin-off.", "name": "X-Men", "kind": "Team", "data": "x-men.json",
-        "description": "The complete X-Men reading order, from 1963 to today, with a free tracker to check off every issue as you go.",
+        "description": "The X-Men reading order: the essential and recommended issues from 1963 to today, with a free tracker to check them off as you go.",
         "intro": [
             "The X-Men debuted in 1963 from Stan Lee and Jack Kirby, but the team most readers know began with Giant-Size X-Men #1 in 1975, which introduced Storm, Colossus and Nightcrawler and kicked off Chris Claremont's legendary run on Uncanny X-Men.",
             "With dozens of spin-offs and crossovers, the X-Men are famously hard to read in order. This list puts the core titles and the essential side series into a single path.",
@@ -45,7 +45,7 @@ LIBRARIES = [
     },
     {
         "id": "avengers", "code": "av", "group": "Marvel", "theme": ('#AE8A45', '#000000', '#3C4048', 'rgba(255,255,255,.07)'), "line": "Earth's Mightiest Heroes across every volume and major event.", "name": "Avengers", "kind": "Team", "data": "avengers.json",
-        "description": "The complete Avengers reading order, from 1963 to today, with a free tracker to check off every issue as you go.",
+        "description": "The Avengers reading order: the essential and recommended issues from 1963 to today, with a free tracker to check them off as you go.",
         "intro": [
             "Earth's Mightiest Heroes first assembled in The Avengers #1 in 1963, by Stan Lee and Jack Kirby, bringing together Iron Man, Thor, Hulk, Ant-Man and the Wasp, with Captain America joining soon after.",
             "Over the decades the team's roster and titles have multiplied. This order follows the main Avengers story across its volumes and major events.",
@@ -54,7 +54,7 @@ LIBRARIES = [
     },
     {
         "id": "fantastic-four", "code": "ff", "group": "Marvel", "theme": ('#2F6890', '#FFFFFF', '#C3CAD3', 'rgba(0,0,0,.08)'), "line": "Marvel's First Family, starting with the comic that began the Marvel Age.", "name": "Fantastic Four", "kind": "Team", "data": "fantastic-four.json",
-        "description": "The complete Fantastic Four reading order, from 1961 to today, with a free tracker to check off every issue as you go.",
+        "description": "The Fantastic Four reading order: the essential and recommended issues from 1961 to today, with a free tracker to check them off as you go.",
         "intro": [
             "Fantastic Four #1, by Stan Lee and Jack Kirby in 1961, is the comic that started the Marvel Age. Lee and Kirby's run that followed introduced Doctor Doom, the Silver Surfer, Galactus and much of the Marvel Universe.",
             "This order follows Marvel's First Family from that first issue through every volume since.",
@@ -63,7 +63,7 @@ LIBRARIES = [
     },
     {
         "id": "daredevil", "code": "dd", "group": "Marvel", "theme": ('#7B2026', '#FFFFFF', '#2A2223', 'rgba(255,255,255,.06)'), "line": "Matt Murdock, from Lee and Everett through Frank Miller and beyond.", "name": "Daredevil", "kind": "Hero", "data": "daredevil.json",
-        "description": "The complete Daredevil reading order, from 1964 to today, with a free tracker to check off every issue as you go.",
+        "description": "The Daredevil reading order: the essential and recommended issues from 1964 to today, with a free tracker to check them off as you go.",
         "intro": [
             "Daredevil #1 arrived in 1964, created by Stan Lee and Bill Everett. The character was redefined by Frank Miller's run in the late 1970s and early 1980s, and his story Born Again remains one of the most acclaimed in comics.",
             "This order follows Matt Murdock through every volume of his series and the key stories around them.",
@@ -86,28 +86,28 @@ LIBRARIES = [
     },
     {
         "id": "wolverine", "code": "wv", "group": "Marvel", "publisher": "Marvel", "theme": ('#B8942F', '#000000', '#24324F', 'rgba(255,255,255,.07)'),
-        "line": "Logan's solo series, from the 1982 limited series to Wolverine (2020).", "name": 'Wolverine', "kind": 'Marvel hero', "data": "wolverine.json",
+        "line": "Logan's solo series, from the 1982 limited series to Wolverine (2024).", "name": 'Wolverine', "kind": 'Marvel hero', "data": "wolverine.json",
         "description": "The Wolverine reading order: every issue of Logan's main solo series, from the 1982 limited series to today, with a free tracker.",
         "intro": ["Wolverine first appeared in The Incredible Hulk #180 and #181 in 1974 and became the X-Men's breakout star. His first solo story, the 1982 limited series by Chris Claremont and Frank Miller, is still one of his best.", "This order follows his main solo series volume by volume. It doesn't include his many appearances in X-Men books; see the X-Men reading order for those."],
         "start": "Start with the 1982 limited series. It's four issues, it reads on its own, and it set up everything about the character that followed.",
     },
     {
         "id": "deadpool", "code": "dp", "group": "Marvel", "publisher": "Marvel", "theme": ('#8E2A2A', '#FFFFFF', '#1F1F22', 'rgba(255,255,255,.06)'),
-        "line": "Wade Wilson's solo series, from The Circle Chase to Deadpool (2024).", "name": 'Deadpool', "kind": 'Marvel hero', "data": "deadpool.json",
+        "line": "Wade Wilson's solo series, from The Circle Chase to Wade Wilson: Deadpool.", "name": 'Deadpool', "kind": 'Marvel hero', "data": "deadpool.json",
         "description": "The Deadpool reading order: every issue of Deadpool's main solo series, from 1993 to today, with a free tracker.",
         "intro": ['Deadpool first appeared in The New Mutants #98 in 1991 as a villain. His 1997 series by Joe Kelly turned him into the fourth-wall-breaking antihero fans know today.', "This order follows his solo series volume by volume, including Cable & Deadpool, which is as much his book as anyone's."],
         "start": "Start with Deadpool (1997) #1. Joe Kelly's run defined the character's voice. For something more recent, Gerry Duggan's Deadpool (2012) #1 is a good jumping-on point.",
     },
     {
         "id": "iron-man", "code": "im", "group": "Marvel", "publisher": "Marvel", "theme": ('#9C2F2A', '#FFFFFF', '#7A6230', 'rgba(0,0,0,.14)'),
-        "line": "Tony Stark's solo series, from Tales of Suspense #39 to Invincible Iron Man (2022).", "name": 'Iron Man', "kind": 'Marvel hero', "data": "iron-man.json",
+        "line": "Tony Stark's solo series, from Tales of Suspense #39 to Iron Man (2026).", "name": 'Iron Man', "kind": 'Marvel hero', "data": "iron-man.json",
         "description": "The Iron Man reading order: every issue of Tony Stark's main solo series, from Tales of Suspense #39 in 1963 to today, with a free tracker.",
         "intro": ["Iron Man first appeared in Tales of Suspense #39 in 1963 and got his own series in 1968. Six decades later, he's had more volumes and relaunches than almost any other Marvel hero.", 'This order follows his solo series volume by volume, including the legacy-numbered issues that tie the volumes together.'],
         "start": "Start with Iron Man (1968) #120 for Demon in a Bottle, or with Iron Man (2005) #1 for Warren Ellis and Adi Granov's Extremis, the story the first film borrowed from.",
     },
     {
         "id": "captain-america", "code": "ca", "group": "Marvel", "publisher": "Marvel", "theme": ('#2E4A7D', '#FFFFFF', '#8C2F2C', 'rgba(0,0,0,.14)'),
-        "line": "Steve Rogers's solo series, from Tales of Suspense #59 to Captain America (2023).", "name": 'Captain America', "kind": 'Marvel hero', "data": "captain-america.json",
+        "line": "Steve Rogers's solo series, from Tales of Suspense #59 to Captain America (2025).", "name": 'Captain America', "kind": 'Marvel hero', "data": "captain-america.json",
         "description": "The Captain America reading order: every issue of Captain America's main solo series, from his 1964 return to today, with a free tracker.",
         "intro": ['Captain America first appeared in 1941. After being revived in Avengers #4 in 1964, he got his own stories in Tales of Suspense, which became Captain America with #100 in 1968.', 'This order follows his main series from that point, volume by volume, including Captain America: Reborn and the legacy-numbered issues.'],
         "start": "Start with Ed Brubaker's run in Captain America (2004) #1. It introduces the Winter Soldier and is the best modern starting point.",
@@ -128,7 +128,7 @@ LIBRARIES = [
     },
     {
         "id": "venom", "code": "ve", "group": "Marvel", "publisher": "Marvel", "theme": ('#1E1E22', '#FFFFFF', '#6A7079', 'rgba(0,0,0,.12)'),
-        "line": "The symbiote's series, from Lethal Protector to Venom (2025).", "name": 'Venom', "kind": 'Marvel antihero', "data": "venom.json",
+        "line": "The symbiote's series, from Lethal Protector to Venom (2026).", "name": 'Venom', "kind": 'Marvel antihero', "data": "venom.json",
         "description": "The Venom reading order: every issue of Venom's main solo series, from Lethal Protector to today, with a free tracker.",
         "intro": ['Venom first appeared in full in The Amazing Spider-Man #300 in 1988 and got the first of many limited series in 1993. Eddie Brock, Flash Thompson and others have worn the symbiote since.', "This order follows Venom's main series volume by volume, starting with Lethal Protector."],
         "start": "Start with Donny Cates's Venom (2018) #1. It reinvents the symbiote's history and needs no background.",
@@ -142,8 +142,8 @@ LIBRARIES = [
     },
     {
         "id": "miles-morales", "code": "mm", "group": "Marvel", "publisher": "Marvel", "theme": ('#1F1F22', '#E2574C', '#7A2A2A', 'rgba(0,0,0,.15)'),
-        "line": 'Miles Morales as Spider-Man, from Ultimate Comics: Spider-Man to Miles Morales: Spider-Man (2018).', "name": 'Miles Morales', "kind": 'Marvel hero', "data": "miles-morales.json",
-        "description": "The Miles Morales reading order: every issue of Miles Morales's Spider-Man series, from 2011 to Miles Morales: Spider-Man, with a free tracker.",
+        "line": 'Miles Morales as Spider-Man, from Ultimate Comics: Spider-Man to Miles Morales: Spider-Man (2026).', "name": 'Miles Morales', "kind": 'Marvel hero', "data": "miles-morales.json",
+        "description": "The Miles Morales reading order: every issue of Miles Morales's Spider-Man series, from 2011 to today, with a free tracker.",
         "intro": ['Miles Morales first appeared in Ultimate Fallout #4 in 2011, created by Brian Michael Bendis and Sara Pichelli, and took over as Spider-Man in the Ultimate Universe. He later joined the main Marvel Universe.', 'This order follows his series in publication order, including the Spider-Men crossovers with Peter Parker.'],
         "start": "Start with Ultimate Comics: Spider-Man (2011) #1. Bendis and Pichelli's first arc tells Miles's origin from the beginning.",
     },
@@ -206,15 +206,15 @@ LIBRARIES = [
     {
         "id": "saga", "code": "sa", "group": "Independent", "publisher": "Image", "theme": ('#8A3E57', '#FFFFFF', '#2D2A3E', 'rgba(255,255,255,.07)'),
         "line": "Brian K. Vaughan and Fiona Staples's space opera, from #1.", "name": 'Saga', "kind": 'Image series', "data": "saga.json",
-        "description": "The Saga reading order: every issue of Brian K. Vaughan and Fiona Staples's Saga, from 2012 to today, with a free tracker.",
+        "description": "The Saga reading order: every issue of Brian K. Vaughan and Fiona Staples's Saga, from 2012 to #72, with a free tracker.",
         "intro": ['Saga is a space opera about a family on the run, written by Brian K. Vaughan and drawn by Fiona Staples. It launched in 2012, paused after #54 in 2018 and returned in 2022.', "It's one ongoing series, so the reading order is simply issue #1 onward. Saga is for adult readers."],
         "start": 'Start with Saga #1 and read straight through.',
     },
     {
         "id": "spawn", "code": "sp", "group": "Independent", "publisher": "Image", "theme": ('#7E1F1F', '#FFFFFF', '#151515', 'rgba(255,255,255,.05)'),
-        "line": "Todd McFarlane's series, from #1 in 1992 to #350.", "name": 'Spawn', "kind": 'Image series', "data": "spawn.json",
-        "description": 'The Spawn reading order: every issue of Spawn, from 1992 to #350, with a free tracker.',
-        "intro": ['Spawn launched in 1992 as one of the first Image Comics titles, created by Todd McFarlane. It became the longest-running creator-owned superhero comic.', 'This order lists the main Spawn series from #1 to #350.'],
+        "line": "Todd McFarlane's series, from #1 in 1992 to #381.", "name": 'Spawn', "kind": 'Image series', "data": "spawn.json",
+        "description": 'The Spawn reading order: every issue of Spawn, from 1992 to #381, with a free tracker.',
+        "intro": ['Spawn launched in 1992 as one of the first Image Comics titles, created by Todd McFarlane. It became the longest-running creator-owned superhero comic.', 'This order lists the main Spawn series from #1 to #381.'],
         "start": 'Start with Spawn #1 and read straight through.',
     },
     {
@@ -226,7 +226,7 @@ LIBRARIES = [
     },
     {
         "id": "punisher", "code": "pu", "group": "Marvel", "publisher": "Marvel", "theme": ('#ECEAE2', '#000000', '#33402F', 'rgba(255,255,255,.06)'),
-        "line": "Frank Castle's solo series, from the 1986 limited series to Punisher (2023).", "name": 'The Punisher', "kind": 'Marvel antihero', "data": "punisher.json",
+        "line": "Frank Castle's solo series, from the 1986 limited series to Punisher (2026).", "name": 'The Punisher', "kind": 'Marvel antihero', "data": "punisher.json",
         "description": "The Punisher reading order: every issue of Frank Castle's main solo series, from 1986 to today, with a free tracker.",
         "intro": ["The Punisher first appeared in The Amazing Spider-Man #129 in 1974 as a villain, and got his first limited series in 1986. Garth Ennis's runs from 2000 onward are widely seen as the definitive take.", "This order follows his main solo series volume by volume. Two of them, Garth Ennis's Punisher MAX and Jason Aaron's PunisherMAX, are for adult readers."],
         "start": "Start with Garth Ennis and Steve Dillon's The Punisher (2000) #1, known as Welcome Back, Frank.",
@@ -234,14 +234,14 @@ LIBRARIES = [
     {
         "id": "black-panther", "code": "bp", "group": "Marvel", "publisher": "Marvel", "theme": ('#4B3A6B', '#FFFFFF', '#1C1B22', 'rgba(255,255,255,.06)'),
         "line": "T'Challa's series, from Jungle Action to Black Panther (2023).", "name": 'Black Panther', "kind": 'Marvel hero', "data": "black-panther.json",
-        "description": "The Black Panther reading order: every issue of Black Panther's main solo series, from Jungle Action in 1973 to today, with a free tracker.",
+        "description": "The Black Panther reading order: every issue of Black Panther's main solo series, from Jungle Action in 1973 to Black Panther (2023), with a free tracker.",
         "intro": ["Black Panther first appeared in Fantastic Four #52 in 1966, created by Stan Lee and Jack Kirby. His first solo stories came in Jungle Action, where Don McGregor's Panther's Rage is often called Marvel's first graphic novel.", "This order follows his solo series volume by volume. It skips his 2011 to 2012 stories, which ran under Daredevil's numbering."],
         "start": "Start with Christopher Priest's Black Panther (1998) #1, or with Ta-Nehisi Coates's Black Panther (2016) #1 for a modern starting point.",
     },
     {
         "id": "she-hulk", "code": "sh", "group": "Marvel", "publisher": "Marvel", "theme": ('#5F8238', '#FFFFFF', '#5C4470', 'rgba(255,255,255,.07)'),
         "line": "Jennifer Walters's series, from The Savage She-Hulk to Sensational She-Hulk (2023).", "name": 'She-Hulk', "kind": 'Marvel hero', "data": "she-hulk.json",
-        "description": "The She-Hulk reading order: every issue of She-Hulk's solo series, from 1980 to today, with a free tracker.",
+        "description": "The She-Hulk reading order: every issue of She-Hulk's solo series, from 1980 to Sensational She-Hulk (2023), with a free tracker.",
         "intro": ["She-Hulk first appeared in The Savage She-Hulk #1 in 1980, created by Stan Lee and John Buscema. John Byrne's Sensational She-Hulk gave her the comedic, fourth-wall-breaking voice she's known for.", "This order follows her solo series volume by volume, including Mariko Tamaki's Hulk series starring Jen."],
         "start": "Start with Dan Slott's She-Hulk (2004) #1. It's funny, self-contained and sets up her job as a superhuman lawyer.",
     },
@@ -261,7 +261,7 @@ LIBRARIES = [
     },
     {
         "id": "teen-titans", "code": "tt", "group": "DC", "publisher": "DC", "theme": ('#3E2E6B', '#FFFFFF', '#A88A3E', 'rgba(0,0,0,.12)'),
-        "line": "The Titans' main series, from Teen Titans (1966) to Titans (2023).", "name": 'Teen Titans', "kind": 'DC team', "data": "teen-titans.json",
+        "line": "The Titans' main series, from Teen Titans (1966) to New Titans (2026).", "name": 'Teen Titans', "kind": 'DC team', "data": "teen-titans.json",
         "description": "The Teen Titans reading order: every issue of the Teen Titans' and Titans' main series, from 1966 to today, with a free tracker.",
         "intro": ["The Teen Titans first teamed up in The Brave and the Bold #54 in 1964 and got their own series in 1966. Marv Wolfman and George Perez's New Teen Titans made them one of DC's biggest books in the 1980s.", "This order follows the team's main series in publication order. Some volumes ran at the same time; they're listed one after the other."],
         "start": 'Start with The New Teen Titans (1980) #1. The Judas Contract, in Tales of the Teen Titans #42 to #44, is the high point.',
@@ -644,6 +644,7 @@ def build_event(ev):
 </aside>
 <section class="panel-set">
 <div class="section-head"><h2>The reading order</h2></div>
+<div class="panel">{order_note(ev["name"])}</div>
 <div class="event-sections">{''.join(secs)}</div>
 </section>
 <section class="panel">
@@ -796,6 +797,40 @@ FOOTER = ('<footer class="site-footer"><p>Comic Orders is an independent, fan-ma
           'As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>')
 
 
+REPO = "https://github.com/exr616-cmd/spider-man-reading-checklist"
+CBRO = "https://comicbookreadingorders.com/marvel/characters/"
+CHECKED = "December 2026"
+FROM_CBRO = {"spider-man", "x-men", "avengers", "fantastic-four", "daredevil"}
+ONE_SERIES = {"invincible", "walking-dead", "saga", "spawn", "the-boys", "sandman", "y-the-last-man"}
+
+
+def how_made(lib):
+    """Plain statement of where an order came from. Shown on its page."""
+    if lib.get("credit"):
+        return lib["credit"]
+    if lib["id"] in FROM_CBRO:
+        extra = " Comic Orders added the newest Amazing Spider-Man issues." if lib["id"] == "spider-man" else ""
+        return (f'This order is based on the <a href="{CBRO}{lib["id"]}-reading-order/" rel="noopener">{esc(lib["name"])} reading order</a> '
+                'by Comic Book Reading Orders. It picks out the essential and recommended issues, so some issues are left out on purpose. '
+                'Comic Orders isn\'t connected to that site.' + extra)
+    if lib["id"] == "ultimate-spider-man":
+        return "This order lists the original 2000s series by issue number, with Ultimate Marvel Team-Up and Ultimate Six after it."
+    if lib["id"] in ONE_SERIES:
+        return f"This order is the main series in the order it was published. The latest issue numbers were checked in {CHECKED}."
+    if lib["id"] == "hellboy":
+        return "This order lists the main Hellboy miniseries in the order they were published. Most short stories and one-shots are left out."
+    return ("This order lists the main series in the order they were published. It isn't a fan-picked story order. Most crossovers, team-ups and "
+            f"spin-offs are left out, so some stories carry on in other books. The latest issue numbers were checked in {CHECKED}.")
+
+
+def order_note(name, how=""):
+    body = "What's wrong?\n\n\nWhat should it be? (A link helps, but isn't needed.)\n"
+    url = f"{REPO}/issues/new?title={quote(f'Mistake in the {name} reading order')}&body={quote(body)}"
+    first = f'<p><b>How this order was made.</b> {how}</p>' if how else ""
+    return (f'<div class="order-note">{first}<p><a href="{esc(url)}" target="_blank" rel="noopener">Spotted a mistake?</a> '
+            'Reports go on GitHub, which needs a free account.</p></div>')
+
+
 def facts(lib, items):
     all_runs = runs(items)
     optional = sum(1 for x in items if x.get("statusType") == "optional")
@@ -833,7 +868,8 @@ def faqs(lib, items):
         (f"Do I need to read every {name} issue?", every),
         (f"Where can I read {name} comics?",
          ("Many of these issues are on Marvel Unlimited, Marvel's digital comics subscription. " if publisher(lib) == "Marvel" else
-          "Many of these issues are on DC Universe Infinite, DC's digital comics subscription. ") +
+          "Many of these issues are on DC Universe Infinite, DC's digital comics subscription. " if publisher(lib) == "DC" else
+          "Digital issues are sold on Kindle, which includes ComiXology. ") +
          "You can also buy collected editions, which gather several issues into one book, from bookshops and Amazon."),
         ("How do I keep track of what I've read?",
          f"Open the {name} tracker on Comic Orders and tick issues off as you read. It's free, needs no account and "
@@ -846,7 +882,7 @@ def build_page(lib, items):
     url = f"{SITE}/{page}"
     tracker = f"tracker.html?library={lib['id']}"
     all_runs = runs(items)
-    title = f"{lib['name']} Reading Order ({len(items):,} Issues) | Comic Orders"
+    title = f"{lib['name']} Reading Order ({len(items):,} {unit(lib).capitalize()}) | Comic Orders"
 
     run_html = []
     for n, run in enumerate(all_runs):
@@ -904,7 +940,6 @@ def build_page(lib, items):
 <p class="lead">{esc(lib['start'])}</p>
 {f'<p><a class="cta secondary" href="where-to-start-{lib["id"]}.html">Read the ten best places to start</a></p>' if lib['id'] in GUIDES else ''}
 <div class="prose">{intro}</div>
-{f'<p class="small credit">{lib["credit"]}</p>' if lib.get("credit") else ''}
 </section>
 <section class="panel faq w3">
 <h2>Questions</h2>
@@ -912,6 +947,7 @@ def build_page(lib, items):
 </section>
 <section class="panel" id="order">
 <div class="section-head"><h2>The full order</h2><span class="small">Grouped into runs of the same series</span></div>
+{order_note(lib["name"], how_made(lib))}
 {''.join(run_html)}
 <div class="button-row" style="margin-top:20px"><a class="cta" href="{tracker}">Track {esc(lib['name'])} issue by issue</a></div>
 <p class="disclosure">Tick issues off as you read, rate them and jump back to your next unread issue. Your progress is saved in this browser.</p>
@@ -949,7 +985,7 @@ def build_index(libs_items):
 <main class="comic-page">
 <header class="panel title-panel">
 <h1>Reading orders</h1>
-<p class="lead">Every issue in order, from the first appearance to the latest run. Pick one to see where to start, then track it issue by issue.</p>
+<p class="lead">Marvel, DC and independent comics in order, from first appearances to the latest runs. Pick one to see where to start, then track it issue by issue.</p>
 </header>
 {groups_html}
 <section class="panel w2" id="guides">
