@@ -82,8 +82,9 @@
     var data = decode(location.hash);
     if (!data) {
       document.getElementById('compareTitle').textContent = 'Compare with a friend';
-      root.innerHTML = '<p class="lead">This page puts a friend\'s progress next to yours. Ask them to open their profile on Comic Orders and send you their compare link.</p>' +
+      document.getElementById('compareIntro').innerHTML = '<p class="lead">This page puts a friend\'s progress next to yours. Ask them to open their profile on Comic Orders and send you their compare link.</p>' +
         '<div class="button-row"><a class="cta" href="profile.html#compare">Send your own link</a></div>';
+      root.innerHTML = '';
       return;
     }
     var them = data.name || 'Your friend';
@@ -101,7 +102,7 @@
         var gap = [];
         lib.items.forEach(function (x, i) { if (theirs[i] && !mine[i] && gap.length < 5) gap.push(x); });
         var gapCount = theirs.filter(function (t, i) { return t && !mine[i]; }).length;
-        html += '<article class="compare-panel"><h2><a href="' + lib.id + '-reading-order.html">' + esc(lib.name) + '</a></h2><p class="compare-line">' + line + '</p>' +
+        html += '<article class="compare-panel panel" data-theme="' + lib.id + '"><h2><a href="' + lib.id + '-reading-order.html">' + esc(lib.name) + '</a></h2><p class="compare-line">' + line + '</p>' +
           '<div class="compare-row"><span>You</span><div class="bar"><div class="fill" style="width:' + (n ? me / n * 100 : 0) + '%"></div></div><b>' + me.toLocaleString() + '</b></div>' +
           '<div class="compare-row"><span>' + esc(them) + '</span><div class="bar"><div class="fill them" style="width:' + (n ? th / n * 100 : 0) + '%"></div></div><b>' + th.toLocaleString() + '</b></div>' +
           (gap.length ? '<h3>' + esc(them) + ' has read these and you haven\'t</h3><ul class="rec-list">' + gap.map(function (x) {
@@ -109,9 +110,9 @@
           }).join('') + '</ul>' + (gapCount > gap.length ? '<p class="small">And ' + (gapCount - gap.length).toLocaleString() + ' more.</p>' : '') : '') +
           '</article>';
       });
-      var head = '<div class="figures compare-figures"><div class="figure"><b>' + totalMe.toLocaleString() + '</b><span>You\'ve read</span></div><div class="figure"><b>' + totalThem.toLocaleString() + '</b><span>' + esc(them) + ' has read</span></div></div>';
-      root.innerHTML = head + (html ? '<div class="compare-grid">' + html + '</div>' : '<p class="lead">Neither of you has ticked anything off yet. Open a reading order and start tracking.</p>') +
-        '<section class="section"><h2>Send yours back</h2><p>Share your own link so ' + esc(them) + ' can see your progress too.</p><div class="button-row"><a class="cta" href="profile.html#compare">Get your compare link</a></div></section>';
+      var head = '<div class="panel w2"><h2>Totals</h2><div class="figures compare-figures"><div class="figure"><b>' + totalMe.toLocaleString() + '</b><span>You\'ve read</span></div><div class="figure"><b>' + totalThem.toLocaleString() + '</b><span>' + esc(them) + ' has read</span></div></div></div>';
+      root.innerHTML = head + (html ? '<section class="panel-set"><div class="section-head"><h2>Reading order by reading order</h2></div><div class="compare-grid">' + html + '</div></section>' : '<p class="panel lead">Neither of you has ticked anything off yet. Open a reading order and start tracking.</p>') +
+        '<section class="panel"><h2>Send yours back</h2><p>Share your own link so ' + esc(them) + ' can see your progress too.</p><div class="button-row"><a class="cta" href="profile.html#compare">Get your compare link</a></div></section>';
     });
   };
   window.addEventListener('hashchange', function () { if (document.getElementById('compareRoot')) window.renderCompare(); });

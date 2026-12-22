@@ -380,30 +380,36 @@ def build_event(ev):
             lis.append(f'<li class="event-issue"><label><input class="issue-checkbox" type="checkbox" value="{esc(name)}">'
                        f'<span class="spider-check" aria-hidden="true"></span><span class="num">{n}</span><span>{esc(name)}</span></label></li>')
         note = f'<p>{esc(sec["note"])}</p>' if sec.get("note") else ""
-        secs.append(f'<div class="event-section"><h3>{esc(sec["heading"])}</h3><p class="pick-meta">By {esc(sec["by"])}</p>{note}'
+        secs.append(f'<div class="event-section panel"><h2>{esc(sec["heading"])}</h2><p class="pick-meta">By {esc(sec["by"])}</p>{note}'
                     f'<ol class="event-list">{"".join(lis)}</ol>'
                     f'<a class="buy-link" href="{esc(amazon_search(sec["query"]))}" target="_blank" rel="noopener sponsored">Find it collected on Amazon UK (paid link)</a></div>')
     others = "".join(f'<li><a href="{o["id"]}-reading-order.html">{esc(o["name"])}</a></li>' for o in EVENTS if o["id"] != ev["id"])
     title = f"{ev['name']} Reading Order | Comic Orders"
     return f"""{head(title, ev['description'], url)}
-<body data-event="{ev['id']}">
+<body data-event="{ev['id']}" data-theme="{ev['id']}">
 <div class="wrap">
 {header()}
-<main>
+<main class="comic-page">
+<header class="panel title-panel w4">
 <p class="caption"><a href="reading-orders.html#events">Events</a> / {esc(ev['year'])}</p>
 <h1>{esc(ev['name'])} reading order</h1>
 <p class="lead">{esc(ev['lead'])}</p>
-<ul class="fact-list event-facts"><li><span>Issues</span><b>{total}</b></li><li><span>Published</span><b>{esc(ev['year'])}</b></li></ul>
-<section class="section">
-<div class="section-head"><h2>The reading order</h2><span class="small" id="eventCount" aria-live="polite"></span></div>
+</header>
+<aside class="panel w2">
+<h2>Your progress</h2>
+<ul class="fact-list"><li><span>Issues</span><b>{total}</b></li><li><span>Published</span><b>{esc(ev['year'])}</b></li></ul>
 <div class="bar"><div class="fill" id="eventFill"></div></div>
+<p class="small" id="eventCount" aria-live="polite"></p>
 <p class="small">Tick issues off as you read. Your progress is saved in this browser.</p>
-{''.join(secs)}
-<p class="disclosure">Links to Amazon are paid links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+</aside>
+<section class="panel-set">
+<div class="section-head"><h2>The reading order</h2></div>
+<div class="event-sections">{''.join(secs)}</div>
 </section>
-<section class="section">
+<section class="panel">
 <h2>More events</h2>
 <ul class="other-orders">{others}</ul>
+<p class="disclosure">Links to Amazon are paid links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
 </section>
 </main>
 {FOOTER}
@@ -424,7 +430,7 @@ def build_guide(lib, items, guide):
         if pk["track"] and pk["track"] in ids:
             track = f'<a class="cta secondary" href="tracker.html?library={lib["id"]}&amp;issue={pk["track"]}">Track these issues</a>'
         picks.append(
-            f'<li class="pick"><span class="pick-num">{n}</span><div><h2>{esc(pk["name"])}</h2>'
+            f'<li class="pick panel"><span class="pick-num">{n}</span><div><h3>{esc(pk["name"])}</h3>'
             f'<p class="pick-meta">{esc(pk["issues"])}<br>{esc(pk["year"])}, by {esc(pk["by"])}</p>'
             f'<p>{esc(pk["why"])}</p>'
             f'<div class="button-row"><a class="cta buy" href="{esc(amazon_search(pk["query"]))}" target="_blank" rel="noopener sponsored">Find it on Amazon UK (paid link)</a>{track}</div></div></li>')
@@ -436,19 +442,21 @@ def build_guide(lib, items, guide):
     count = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][len(guide["picks"])]
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": guide["title"], "description": guide["description"], "url": url}
     return f"""{head(guide['title'] + ' | Comic Orders', guide['description'], url, '<script type="application/ld+json">' + json.dumps(ld) + '</script>')}
-<body>
+<body data-theme="{lib['id']}">
 <div class="wrap">
 {header()}
-<main>
+<main class="comic-page">
+<header class="panel title-panel w4">
 <p class="caption"><a href="{lib['id']}-reading-order.html">{esc(lib['name'])} reading order</a> / Where to start</p>
 <h1>{esc(guide['title']).replace('-', '\u2011')}</h1>
 <p class="lead">{esc(guide['lead'])}</p>
-<div class="short-answer"><h2>The short answer</h2><p>{esc(guide['short'])}</p></div>
-<section class="section">
+</header>
+<aside class="panel short-answer w2"><h2>The short answer</h2><p>{esc(guide['short'])}</p></aside>
+<section class="panel-set">
 <div class="section-head"><h2>{count} stories, in the order they came out</h2></div>
 <ol class="picks">{''.join(picks)}</ol>
 </section>
-<section class="section">
+<section class="panel">
 <h2>Then what?</h2>
 <p>Once you've read a few of these, the <a href="{lib['id']}-reading-order.html">full {esc(lib['name'])} reading order</a> fills in everything between them.{fresh}</p>
 <div class="button-row"><a class="cta" href="tracker.html?library={lib['id']}">Track the full order</a></div>
@@ -624,36 +632,34 @@ def build_page(lib, items):
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script><script type="application/ld+json">{json.dumps(faq_ld)}</script>'
 
     return f"""{head(title, lib['description'], url, extra)}
-<body>
+<body data-theme="{lib['id']}">
 <div class="wrap">
 {header()}
-<main>
-<section class="page-intro">
-<div>
+<main class="comic-page">
+<header class="panel title-panel w4">
 <p class="caption"><a href="reading-orders.html">Reading orders</a> / {esc(lib['kind'])}</p>
 <h1>{esc(lib['name'])} reading order</h1>
 <p class="lead">{esc(lib['description'])}</p>
 <div class="button-row"><a class="cta" href="{tracker}">Track your progress</a><a class="cta secondary" href="#order">See the full order</a></div>
-</div>
-<ul class="fact-list">{fact_html}</ul>
-</section>
-<section class="section">
+</header>
+<aside class="panel w2"><h2>At a glance</h2><ul class="fact-list">{fact_html}</ul></aside>
+<section class="panel w3">
 <h2>Where to start</h2>
 <p class="lead">{esc(lib['start'])}</p>
 {f'<p><a class="cta secondary" href="where-to-start-{lib["id"]}.html">Read the ten best places to start</a></p>' if lib['id'] in GUIDES else ''}
 <div class="prose">{intro}</div>
 </section>
-<section class="section" id="order">
+<section class="panel faq w3">
+<h2>Questions</h2>
+{faq_html}
+</section>
+<section class="panel" id="order">
 <div class="section-head"><h2>The full order</h2><span class="small">Grouped into runs of the same series</span></div>
 {''.join(run_html)}
 <div class="button-row" style="margin-top:20px"><a class="cta" href="{tracker}">Track {esc(lib['name'])} issue by issue</a></div>
 <p class="disclosure">Tick issues off as you read, rate them and jump back to your next unread issue. Your progress is saved in this browser.</p>
 </section>
-<section class="section faq">
-<h2>Questions</h2>
-{faq_html}
-</section>
-<section class="section">
+<section class="panel">
 <h2>More reading orders</h2>
 <ul class="other-orders">{others}</ul>
 </section>
@@ -669,7 +675,7 @@ def build_index(libs_items):
     rows = []
     for lib, items in libs_items:
         rows.append(
-            f'<li><a href="{lib["id"]}-reading-order.html"><span class="order-name">{esc(lib["name"])}</span>'
+            f'<li class="panel" data-theme="{lib["id"]}"><a href="{lib["id"]}-reading-order.html"><span class="order-name">{esc(lib["name"])}</span>'
             f'<span class="order-facts">{len(items):,} entries</span><span class="order-line">{esc(lib["line"])}</span></a></li>')
     desc = ("Free Marvel reading orders for Spider-Man, X-Men, Avengers, Fantastic Four, Daredevil and Ultimate Spider-Man, "
             "with a tracker to check off every issue.")
@@ -677,19 +683,22 @@ def build_index(libs_items):
 <body>
 <div class="wrap">
 {header("reading-orders.html")}
-<main>
+<main class="comic-page">
+<header class="panel title-panel">
 <h1>Reading orders</h1>
 <p class="lead">Every issue in order, from the first appearance to the latest run. Pick one to see where to start, then track it issue by issue.</p>
-<section class="section">
+</header>
+<section class="panel-set">
+<div class="section-head"><h2>Characters and teams</h2></div>
 <ul class="order-index">{''.join(rows)}</ul>
 </section>
-<section class="section" id="guides">
+<section class="panel w2" id="guides">
 <div class="section-head"><h2>Where to start</h2><span class="small">Ten-story guides for new readers</span></div>
-<ul class="other-orders">{''.join(f'<li><a href="where-to-start-{k}.html">{esc(next(l["name"] for l in LIBRARIES if l["id"] == k))}</a></li>' for k in GUIDES)}</ul>
+<ul class="other-orders stacked">{''.join(f'<li><a href="where-to-start-{k}.html">{esc(next(l["name"] for l in LIBRARIES if l["id"] == k))}</a></li>' for k in GUIDES)}</ul>
 </section>
-<section class="section" id="events">
+<section class="panel-set w4" id="events">
 <div class="section-head"><h2>Events</h2><span class="small">The core issues of Marvel's biggest crossovers</span></div>
-<ul class="order-index">{''.join(f'<li><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
+<ul class="order-index">{''.join(f'<li class="panel" data-theme="{e["id"]}"><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
 </section>
 </main>
 {FOOTER}
@@ -715,13 +724,15 @@ def main():
 <body data-page="account">
 <div class="wrap">
 {header()}
-<main>
+<main class="comic-page">
+<header class="panel title-panel">
 <p class="caption">Account</p>
 <h1 id="accountTitle">Sign in</h1>
 <p class="lead" id="accountLead">Sign in to keep your progress on every device and add your ratings to the community averages. Your progress is still saved in this browser either way.</p>
 <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+</header>
 
-<section id="signedOut" hidden>
+<section class="panel w4" id="signedOut" hidden>
 <div class="view-toggle account-tabs" role="tablist" aria-label="Account">
 <button type="button" class="view-btn" role="tab" data-tab="signIn">Sign in</button>
 <button type="button" class="view-btn" role="tab" data-tab="signUp">Create account</button>
@@ -746,22 +757,23 @@ def main():
 </form>
 </section>
 
-<section id="recovery" hidden>
+<section class="panel w4" id="recovery" hidden>
 <form id="recoveryForm" class="account-form" novalidate>
 <label for="newPassword">New password</label><input id="newPassword" class="input" type="password" autocomplete="new-password" minlength="8" required>
 <div class="button-row"><button class="btn primary" type="submit">Save new password</button></div>
 </form>
 </section>
 
-<section id="signedIn" hidden>
+<section class="panel" id="signedIn" hidden>
+<h2>Syncing</h2>
 <div class="figures account-figures">
 <div class="figure"><b id="accountName">…</b><span id="accountEmail"></span></div>
 <div class="figure"><b id="lastSynced">…</b><span>Last synced</span></div>
 </div>
 <p>Your progress, ratings and favourites sync automatically whenever you tick something off. Sign in with the same account on your other devices to pick up where you left off.</p>
 <div class="button-row"><button class="btn" id="syncNow" type="button">Sync now</button><button class="btn" id="signOut" type="button">Sign out</button></div>
-<section class="section">
-<h2>Delete your account</h2>
+<section class="sub-section">
+<h3>Delete your account</h3>
 <p>This removes your account, synced progress and ratings for good. Progress saved in this browser stays.</p>
 <button class="btn danger" id="deleteAccount" type="button">Delete account</button>
 </section>
@@ -778,9 +790,12 @@ def main():
 <body>
 <div class="wrap">
 {header()}
-<main>
+<main class="comic-page">
+<header class="panel title-panel">
 <p class="caption">Compare</p>
 <h1 id="compareTitle">Compare with a friend</h1>
+<div id="compareIntro"></div>
+</header>
 <div id="compareRoot"></div>
 </main>
 {FOOTER}
@@ -795,10 +810,13 @@ def main():
 <body>
 <div class="wrap">
 {header()}
-<main>
+<main class="comic-page">
+<header class="panel title-panel">
+<p class="balloon">Wait, where am I?</p>
 <h1>That page isn't here</h1>
 <p class="lead">The link may be old or mistyped. Everything on Comic Orders is a tap away from the reading orders page.</p>
 <div class="button-row"><a class="cta" href="reading-orders.html">See all reading orders</a><a class="cta secondary" href="index.html">Search for an issue</a></div>
+</header>
 </main>
 {FOOTER}
 </div>

@@ -19,15 +19,17 @@
 <body id="appBody" class="tracker">
 <div class="wrap">
 <header class="site-header"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav></header>
-<main>
-<nav class="library-card" aria-label="Choose a reading order"><div id="libraryGrid" class="library-grid"></div></nav>
+<main class="comic-page">
+<nav class="library-card panel" aria-label="Choose a reading order"><div id="libraryGrid" class="library-grid"></div></nav>
 
-<div class="tracker-head">
+<header class="tracker-head panel title-panel w2">
+<p class="caption">Tracker</p>
 <h1 id="trackerTitle">Reading tracker</h1>
 <p class="muted">Tick issues off as you read. Your progress is saved in this browser. <a id="orderLink" href="reading-orders.html">About this reading order</a></p>
-</div>
+</header>
 
-<section class="tracker-progress" aria-label="Your progress">
+<section class="tracker-progress panel w4" aria-label="Your progress">
+<h2>Your progress</h2>
 <div class="figures">
 <div class="figure"><b id="read">0</b><span>Read</span></div>
 <div class="figure"><b id="pct">0%</b><span>Of your goal</span></div>
@@ -41,7 +43,8 @@
 <section class="continue-card" hidden><div id="continueGrid" class="continue-grid"></div></section>
 <section class="milestones-card" hidden><div class="milestones-summary" id="milestonesSummary"></div><div id="milestonesGrid" class="milestones-grid"></div></section>
 
-<section class="section checklist" data-checklist>
+<section class="checklist panel" data-checklist>
+<h2>The checklist</h2>
 <div class="controls">
 <div><label for="search">Search</label><input id="search" class="input" type="search" placeholder="Series, issue or note"></div>
 <div><label for="sort">Sort</label><select id="sort" class="select"><option value="order">Reading order</option><option value="alpha">A to Z</option></select></div>
@@ -481,6 +484,7 @@ function applyLibraryVisuals(entry){
   const body=$('appBody');
   if(body){
     body.dataset.libraryTheme=entry.id || 'spider-man';
+    body.dataset.theme=entry.id || 'spider-man';
   }
   if($('trackerTitle')){$('trackerTitle').textContent=entry.name;document.title=entry.name+' tracker | Comic Orders'}
   if($('orderLink')) $('orderLink').href=entry.id+'-reading-order.html';
@@ -684,5 +688,10 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(
 })();
 </script>
 
+<script>
+// Keep the current reading order's tab in view on narrow screens
+(function(){function show(){var a=document.querySelector('.hero-card.active');if(a&&a.parentElement)a.parentElement.scrollLeft=Math.max(0,a.offsetLeft-16)}
+window.addEventListener('load',function(){setTimeout(show,300)});document.addEventListener('click',function(e){if(e.target.closest('.hero-card'))setTimeout(show,50)})})();
+</script>
 </body>
 </html>

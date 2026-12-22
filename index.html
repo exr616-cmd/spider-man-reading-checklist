@@ -25,28 +25,28 @@
 <body class="home">
 <div class="wrap">
 <header class="site-header"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav></header>
-<main>
-<section class="home-hero">
+<main class="comic-page">
+<section class="home-hero panel title-panel">
 <p class="balloon" id="homeBalloon">Where do I even start?</p>
 <h1 id="homeTitle">Read Marvel in order.</h1>
 <p class="lead" id="homeLead">Free reading orders for Marvel's biggest heroes and teams, with a tracker that remembers every issue you've read.</p>
 <div class="button-row"><a class="cta" href="reading-orders.html">Browse reading orders</a></div>
 </section>
-<section class="section search-section">
+<section class="search-section panel w3">
 <div class="section-head"><h2><label for="siteSearch">Find an issue</label></h2><span class="small">Search every reading order at once</span></div>
 <input id="siteSearch" class="input search-input" type="search" placeholder="Try Amazing Spider-Man #300 or Dark Phoenix" autocomplete="off">
 <p class="small" id="searchStatus" aria-live="polite"></p>
 <ul id="searchResults" class="rec-list"></ul>
 </section>
-<section class="section">
+<section class="panel-set">
 <div class="section-head"><h2 id="ordersTitle">Pick a reading order</h2></div>
 <div id="continueGrid" class="continue-grid"></div>
 </section>
-<section class="section" id="recSection" hidden>
+<section class="panel w3" id="recSection" hidden>
 <div class="section-head"><h2>Read next</h2><span class="small">Picked from what you've read and rated. Changes daily.</span></div>
 <ul id="recGrid" class="rec-list"></ul>
 </section>
-<section class="section">
+<section class="panel">
 <div class="section-head"><h2>Milestones</h2><span id="mileSummary" class="small"></span></div>
 <div id="milestones" class="milestones"></div>
 </section>
@@ -71,7 +71,7 @@ async function load(){
  window.ALL_ISSUES=all;renderContinue(rows);renderMile(all,rows);renderRec(all,rows);runSearch();
 }
 function renderContinue(rows){
- $('continueGrid').innerHTML=rows.map((x,i)=>'<div class="continue-item'+(x.read.length?' started':'')+'"><a class="name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
+ $('continueGrid').innerHTML=rows.map((x,i)=>'<div class="continue-item panel'+(x.read.length?' started':'')+'" data-theme="'+x.l.id+'"><a class="name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
  (x.next?'<div class="next">'+(x.read.length?'Next up: ':'Starts with ')+esc(x.next.name)+'</div><div class="meta">'+x.read.length.toLocaleString()+' of '+x.d.length.toLocaleString()+' read</div><div class="bar"><div class="fill" style="width:'+(x.d.length?x.read.length/x.d.length*100:0)+'%"></div></div><div class="actions"><a class="btn'+(x.read.length?' primary':'')+'" href="tracker.html?library='+x.l.id+'&issue='+encodeURIComponent(x.next.id)+'">'+(x.read.length?'Continue':'Start tracking')+'</a></div>':
  '<div class="next">Finished</div><div class="meta">All '+x.d.length.toLocaleString()+' read</div>')+'</div>').join('');
 }

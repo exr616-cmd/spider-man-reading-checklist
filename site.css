@@ -418,3 +418,153 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
 .account-figures .figure span{overflow-wrap:anywhere}
 .community{margin-top:10px;padding:10px 12px;border:2px dashed var(--rule);font-size:15px}
 .community b{font-size:22px;font-variation-settings:"wdth" var(--narrow)}
+
+/* =====================================================================
+   Comic-page layout
+   Every section is its own panel: a black frame, a coloured title band and a lightly tinted body.
+   Panels sit on a coloured page with halftone dots, separated by gutters.
+   Each character, team and event sets its own two colours: the panel band (--t-primary)
+   and the page behind the panels (--t-bg). Colours are deliberately muted.
+   ===================================================================== */
+:root{
+  --yellow:#EBC84B;
+  --frame:#000;
+  --bw:3px;
+  --gutter:clamp(10px,1.6vw,16px);
+  --pad:clamp(16px,2.4vw,24px);
+  --t-primary:#A8382F; --t-on:#FFFFFF; --t-bg:#475061; --t-dot:rgba(255,255,255,.08);
+}
+[data-theme="spider-man"]{--t-primary:#A3302B;--t-on:#FFFFFF;--t-bg:#2B3D5E;--t-dot:rgba(255,255,255,.08)}
+[data-theme="ultimate-spider-man"]{--t-primary:#2E3D5C;--t-on:#FFFFFF;--t-bg:#7A2E2B;--t-dot:rgba(0,0,0,.18)}
+[data-theme="x-men"]{--t-primary:#2D4878;--t-on:#FFFFFF;--t-bg:#B3934A;--t-dot:rgba(0,0,0,.12)}
+[data-theme="avengers"]{--t-primary:#AE8A45;--t-on:#000000;--t-bg:#3C4048;--t-dot:rgba(255,255,255,.07)}
+[data-theme="fantastic-four"]{--t-primary:#2F6890;--t-on:#FFFFFF;--t-bg:#C3CAD3;--t-dot:rgba(0,0,0,.08)}
+[data-theme="daredevil"]{--t-primary:#7B2026;--t-on:#FFFFFF;--t-bg:#2A2223;--t-dot:rgba(255,255,255,.06)}
+[data-theme="civil-war"]{--t-primary:#2F4A7A;--t-on:#FFFFFF;--t-bg:#7E3530;--t-dot:rgba(0,0,0,.15)}
+[data-theme="secret-wars-1984"]{--t-primary:#3E3E46;--t-on:#FFFFFF;--t-bg:#5E7287;--t-dot:rgba(255,255,255,.08)}
+[data-theme="secret-wars-2015"]{--t-primary:#8E6F3E;--t-on:#FFFFFF;--t-bg:#2D2B33;--t-dot:rgba(255,255,255,.07)}
+[data-theme="infinity-gauntlet"]{--t-primary:#AD8A3C;--t-on:#000000;--t-bg:#3F3159;--t-dot:rgba(255,255,255,.07)}
+[data-theme="house-of-x"]{--t-primary:#2F6A50;--t-on:#FFFFFF;--t-bg:#3A2D3D;--t-dot:rgba(255,255,255,.07)}
+
+@media (prefers-color-scheme:dark){
+  :root{--paper:#1E1E1E;--frame:#000}
+}
+
+body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--t-dot) 1.5px,transparent 2px);background-size:11px 11px}
+@media (prefers-color-scheme:dark){body{background-color:color-mix(in srgb,var(--t-bg) 45%,#000)}}
+.wrap{padding-top:var(--gutter)}
+
+/* Header and footer are panels too */
+.site-header{background:var(--paper);border:var(--bw) solid var(--frame);padding:10px 16px;margin:0 0 var(--gutter)}
+.site-footer{background:var(--paper);border:var(--bw) solid var(--frame);padding:12px 16px;margin-top:var(--gutter)}
+
+/* The page grid: six columns; panels span all six unless told otherwise */
+.comic-page{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gutter);align-items:stretch}
+.comic-page>*{grid-column:1/-1;min-width:0;margin:0}
+.comic-page>.w2{grid-column:span 2}
+.comic-page>.w3{grid-column:span 3}
+.comic-page>.w4{grid-column:span 4}
+@media(max-width:820px){.comic-page>.w2,.comic-page>.w3,.comic-page>.w4{grid-column:1/-1}}
+.comic-page>[hidden]{display:none!important}
+#compareRoot{display:contents}
+.comic-page:has(#recSection[hidden]) .search-section{grid-column:1/-1}
+.comic-page:has(#compareRoot:empty) .title-panel{grid-column:1/-1}
+
+/* Panels */
+.panel{--panel:color-mix(in srgb,var(--t-primary) 7%,var(--paper));background:var(--panel);border:var(--bw) solid var(--frame);padding:var(--pad);margin:0;position:relative;box-shadow:none}
+.panel>h2:first-child,.panel>.section-head:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:calc(-1*var(--pad)) calc(-1*var(--pad)) var(--pad);padding:10px var(--pad) 9px;background:var(--t-primary);color:var(--t-on);
+  border:0;border-bottom:var(--bw) solid var(--frame);font-size:clamp(22px,3vw,28px);line-height:1.05}
+.panel>.section-head:first-child h2{margin:0;font-size:inherit;color:inherit}
+.panel>.section-head:first-child .small,.panel>.section-head:first-child label{color:inherit;opacity:.9}
+.panel h3{font-size:22px}
+
+/* Title panels: white paper, a halftone burst in the page colour */
+.title-panel{background:var(--paper);overflow:hidden}
+.title-panel::after{content:"";position:absolute;right:-8%;top:-30%;width:60%;height:170%;pointer-events:none;
+  background-image:radial-gradient(circle,var(--t-primary) 30%,transparent 34%);background-size:15px 15px;opacity:.75;
+  -webkit-mask-image:radial-gradient(ellipse at 100% 45%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask-image:radial-gradient(ellipse at 100% 45%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
+.title-panel>*{position:relative;z-index:1}
+.title-panel h1{font-size:clamp(42px,7vw,80px);margin-bottom:14px}
+.title-panel.w4 h1,.title-panel.w2 h1{font-size:clamp(40px,6vw,68px)}
+.title-panel .lead:last-child,.title-panel p:last-child{margin-bottom:0}
+.home-hero h1{font-size:clamp(56px,12vw,124px)}
+.home-hero{border-width:var(--bw)}
+.home-hero::after{opacity:.85}
+
+/* Panel sets: a caption band on the page, followed by a grid of separate panels */
+.panel-set{display:grid;gap:var(--gutter);background:none;border:0;padding:0}
+.panel-set>.section-head{justify-self:start;margin:0;padding:8px 16px;background:var(--t-primary);color:var(--t-on);border:var(--bw) solid var(--frame)}
+.panel-set>.section-head h2{margin:0;font-size:clamp(22px,3vw,28px);color:inherit}
+
+/* Character colour on index panels: each panel carries its own band */
+.order-index,.continue-grid{gap:var(--gutter)}
+.order-index li.panel,.continue-item.panel{padding:0;border-top:14px solid var(--t-primary);outline:none;box-shadow:inset 0 var(--bw) 0 var(--frame)}
+.order-index li.panel{border:var(--bw) solid var(--frame);border-top-width:var(--bw)}
+.order-index li.panel::before,.continue-item.panel::before{content:"";display:block;height:12px;background:var(--t-primary);border-bottom:var(--bw) solid var(--frame)}
+.order-index li.panel,.continue-item.panel{border-top-width:var(--bw);box-shadow:none}
+.order-index li+li{border-top:var(--bw) solid var(--frame)}
+.order-index a{padding:16px 20px 18px}
+.continue-item.panel{padding:0 0 18px}
+.continue-item.panel>*:not(.bar){margin-left:18px;margin-right:18px}
+.continue-item.panel .name{margin-top:14px}
+.continue-item.panel .bar{margin:10px 18px 14px}
+.order-index li:first-child a,.continue-item:first-child{background-image:none}
+
+/* Facts, figures and lists inside panels */
+.panel .fact-list{border-top:0}
+.panel .fact-list li:last-child{border-bottom:0}
+.panel .figures{border-color:color-mix(in srgb,var(--t-primary) 25%,var(--rule))}
+.other-orders.stacked{display:block}
+.other-orders.stacked li{border-bottom:1px solid var(--rule)}
+.other-orders.stacked li:last-child{border-bottom:0}
+.other-orders.stacked a{display:block;padding:9px 0;text-decoration:none}
+.other-orders.stacked a:hover{color:var(--t-primary)}
+.prose{columns:auto}
+.faq h3:first-of-type{margin-top:0}
+
+/* Guide picks: each story is a panel, two to a row */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.picks .pick{grid-template-columns:64px minmax(0,1fr);gap:16px;padding:var(--pad);border-bottom:var(--bw) solid var(--frame)}
+.picks .pick:first-child{padding-top:var(--pad)}
+.picks .pick:first-child,.picks .pick:last-child:nth-child(even){grid-column:span 2}
+.pick h3{font-size:clamp(24px,3vw,30px);margin-bottom:6px}
+.pick-num{width:64px;height:64px;font-size:42px;background:var(--t-primary);color:var(--t-on);border:var(--bw) solid var(--frame)}
+@media(max-width:820px){.picks{grid-template-columns:1fr}.picks .pick:first-child,.picks .pick:last-child:nth-child(even){grid-column:auto}}
+.panel.short-answer{max-width:none;box-shadow:none;border:var(--bw) solid var(--frame)}
+.short-answer h2{background:var(--t-primary);color:var(--t-on)}
+.short-answer p{font-size:17px}
+
+/* Event sections: each part of the event is a panel */
+.event-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.event-section.panel{padding:var(--pad);border-bottom:var(--bw) solid var(--frame)}
+.event-sections .event-section:first-child,.event-sections .event-section:last-child:nth-child(even){grid-column:span 2}
+.event-sections .event-section:only-child{grid-column:1/-1}
+@media(max-width:820px){.event-sections{grid-template-columns:1fr}.event-sections .event-section:first-child,.event-sections .event-section:last-child:nth-child(even){grid-column:auto}}
+
+/* Compare */
+.compare-grid{gap:var(--gutter)}
+.compare-panel.panel{padding:var(--pad)}
+.compare-panel.panel>h2:first-child a{color:inherit}
+.compare-figures{margin:0;max-width:none}
+
+/* Tracker */
+.library-card.panel{padding:0 var(--pad)}
+.library-card .library-grid{margin:0;border-bottom:0}
+.tracker-head .muted{margin-bottom:0}
+.tracker-progress .bar{margin-top:14px}
+.checklist .list-bar{border-bottom-color:var(--frame)}
+
+/* Account */
+.panel .account-form{border:0;box-shadow:none;padding:0;background:none;max-width:460px}
+.account-tabs{margin-bottom:18px}
+.sub-section{border-top:var(--bw) solid var(--frame);margin-top:24px;padding-top:18px}
+.title-panel .account-status:empty{display:none}
+
+/* Old section dividers aren't needed inside panels */
+.comic-page .section{border-top:var(--bw) solid var(--frame);margin-top:0}
+.title-panel.w4::after,.title-panel.w2::after{width:34%;right:-4%}
+.title-panel .lead{max-width:52ch}
+.faq p{font-size:15px}
+@media(max-width:820px){.title-panel::after,.title-panel.w4::after,.title-panel.w2::after{width:36%;height:60%;top:-12%;right:-10%;opacity:.6}}
+.tracker .site-header{margin-bottom:var(--gutter)}

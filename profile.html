@@ -22,7 +22,9 @@
 <body>
 <div class="wrap">
 <header class="site-header"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html" aria-current="page">Profile</a></nav></header>
-<main>
+<main class="comic-page">
+<header class="panel title-panel">
+<p class="caption">Profile</p>
 <h1>Your profile</h1>
 <p class="lead">Everything you've read and rated, across every reading order. It's saved in this browser.</p>
 <div class="figures" style="margin-top:28px">
@@ -32,13 +34,12 @@
 <div class="figure"><b id="runs">0</b><span>Orders finished</span></div>
 </div>
 <div class="button-row" style="margin-top:16px"><button class="btn" id="shareProgress" type="button">Share your progress</button></div>
-<section class="section"><div class="section-head"><h2>Milestones</h2></div><div id="milestones" class="milestones"></div></section>
-<section class="section"><div class="section-head"><h2>Favourites</h2></div><div id="favourites" class="favourite-grid"></div></section>
-<div class="lists">
-<section class="section"><h2>Your top three</h2><div id="top" class="list"></div></section>
-<section class="section"><h2>Your bottom three</h2><div id="bottom" class="list"></div></section>
-</div>
-<section class="section" id="compare">
+</header>
+<section class="panel"><div class="section-head"><h2>Milestones</h2></div><div id="milestones" class="milestones"></div></section>
+<section class="panel w2"><div class="section-head"><h2>Favourites</h2></div><div id="favourites" class="favourite-grid"></div></section>
+<section class="panel w2"><h2>Your top three</h2><div id="top" class="list"></div></section>
+<section class="panel w2"><h2>Your bottom three</h2><div id="bottom" class="list"></div></section>
+<section class="panel w3" id="compare">
 <h2>Compare with a friend</h2>
 <p>Send a friend a link to your progress. They'll see how far each of you has got in every reading order, and which issues you've read that they haven't. Nothing is uploaded: your progress is packed into the link itself.</p>
 <label for="compareName">Your name (optional)</label>
@@ -47,7 +48,7 @@
 <p class="small" id="compareStatus" aria-live="polite"></p>
 <input id="compareLink" class="input" readonly hidden>
 </section>
-<section class="section" id="backup">
+<section class="panel w3" id="backup">
 <h2>Back up your progress</h2>
 <p>Your progress lives in this browser unless you <a href="account.html">sign in</a>, which syncs it to every device automatically. You can also download a backup to keep it safe, or to move it by hand.</p>
 <div class="button-row"><button class="btn primary" id="backupDownload" type="button">Download backup</button><label class="btn" for="backupFile">Restore from backup</label><input id="backupFile" type="file" accept="application/json,.json" hidden></div>
