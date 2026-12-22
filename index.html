@@ -30,35 +30,50 @@
 <body class="home">
 <div class="wrap">
 <header class="site-header"><a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav></header>
-<main class="comic-page">
+<main class="home-layout">
+<div class="home-top">
 <section class="home-hero panel title-panel">
 <p class="balloon" id="homeBalloon">Where do I even start?</p>
 <h1 id="homeTitle">Read comics in order.</h1>
-<p class="lead" id="homeLead">Free reading orders for Marvel and DC's biggest heroes and teams, with a tracker that remembers every issue you've read.</p>
-<div class="button-row"><a class="cta" href="reading-orders.html">Browse reading orders</a></div>
+<p class="lead" id="homeLead">Free reading orders with a tracker that remembers every issue you've read.</p>
 </section>
-<section class="search-section panel w3">
-<div class="section-head"><h2><label for="siteSearch">Find an issue</label></h2><span class="small">Search every reading order at once</span></div>
-<input id="siteSearch" class="input search-input" type="search" placeholder="Try Amazing Spider-Man #300 or Dark Phoenix" autocomplete="off">
+<section class="search-section panel">
+<div class="section-head"><h2><label for="siteSearch">Find an issue</label></h2></div>
+<input id="siteSearch" class="input search-input" type="search" placeholder="Search" autocomplete="off">
+<p class="small search-hint">Searches every reading order at once.</p>
+</section>
+</div>
+<section class="panel search-results-panel" id="searchPanel" hidden>
+<div class="section-head"><h2>Search results</h2><button class="btn search-clear" type="button" id="searchClear">Clear</button></div>
 <p class="small" id="searchStatus" aria-live="polite"></p>
 <ul id="searchResults" class="rec-list"></ul>
 </section>
-<section class="panel-set">
-<div class="section-head"><h2 id="ordersTitle">Pick a reading order</h2></div>
-<div id="continueGrid" class="continue-grid"></div>
+<div class="home-cols">
+<section class="panel continue-panel">
+<div class="section-head"><h2 id="ordersTitle">Start here</h2></div>
+<p class="small continue-note" id="continueNote">Popular first reads. Tap one to start tracking.</p>
+<ul id="continueGrid" class="continue-list"></ul>
 </section>
-<section class="panel w3" id="recSection" hidden>
-<div class="section-head"><h2>Read next</h2><span class="small">Picked from what you've read and rated. Changes daily.</span></div>
+<div class="home-side">
+<details class="panel fold" id="mileFold">
+<summary class="section-head"><h2>Milestones</h2><span id="mileSummary" class="small"></span></summary>
+<ul id="milestones" class="mile-list"></ul>
+</details>
+<details class="panel fold" id="recSection" hidden>
+<summary class="section-head"><h2>Read next</h2><span class="small">Changes daily</span></summary>
 <ul id="recGrid" class="rec-list"></ul>
+</details>
+<section class="panel all-orders">
+<div class="section-head"><h2>All reading orders</h2><span class="small" id="allCount"></span></div>
+<div class="all-orders-scroll" id="allOrders" tabindex="0" aria-label="Every reading order"></div>
+<a class="all-orders-link" href="reading-orders.html">See them all on one page</a>
 </section>
-<section class="panel">
-<div class="section-head"><h2>Milestones</h2><span id="mileSummary" class="small"></span></div>
-<div id="milestones" class="milestones"></div>
-</section>
+</div>
+</div>
 </main>
 <footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
-<script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Your reading orders'}}catch(e){}</script>
+<script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Continue reading';document.getElementById('continueNote').hidden=true}}catch(e){}</script>
 <script>
 const LIBS=window.COMIC_LIBRARIES||[];
 const $=id=>document.getElementById(id);
@@ -71,29 +86,46 @@ async function load(){
  // Only download the reading orders this reader has started; the rest load when they search.
  const started=LIBS.filter(l=>hasProgress(l.id));
  const rows=(await Promise.all(started.map(l=>fetchLib(l).catch(()=>null)))).filter(Boolean);
- const others=LIBS.filter(l=>!started.includes(l)).slice(0,started.length?3:6);
  const all=toIssues(rows);
- renderContinue(rows,others);renderMile(all,rows);renderRec(all,rows);
+ renderContinue(rows);renderMile(all,rows);renderRec(all,rows);
 }
 let searchLoad=null;
 function loadAllForSearch(){
  if(!searchLoad)searchLoad=Promise.all(LIBS.map(l=>fetchLib(l).catch(()=>null))).then(rows=>{window.ALL_ISSUES=toIssues(rows.filter(Boolean));runSearch()});
  return searchLoad;
 }
-function renderContinue(rows,others){
- $('continueGrid').innerHTML=rows.map((x,i)=>'<div class="continue-item panel'+(x.read.length?' started':'')+'" data-theme="'+x.l.id+'"><a class="name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
- (x.next?'<div class="next">'+(x.read.length?'Next up: ':'Starts with ')+esc(x.next.name)+'</div><div class="meta">'+x.read.length.toLocaleString()+' of '+x.d.length.toLocaleString()+' read</div><div class="bar"><div class="fill" style="width:'+(x.d.length?x.read.length/x.d.length*100:0)+'%"></div></div><div class="actions"><a class="btn'+(x.read.length?' primary':'')+'" href="tracker.html?library='+x.l.id+'&issue='+encodeURIComponent(x.next.id)+'">'+(x.read.length?'Continue':'Start tracking')+'</a></div>':
- '<div class="next">Finished</div><div class="meta">All '+x.d.length.toLocaleString()+' read</div>')+'</div>').join('')+
- others.map(l=>'<div class="continue-item panel" data-theme="'+l.id+'"><a class="name" href="'+l.id+'-reading-order.html">'+esc(l.name)+'</a><div class="next">'+esc(l.description||'')+'</div><div class="meta">'+Number(l.count||0).toLocaleString()+' '+esc(l.unit||'issues')+'</div><div class="actions"><a class="btn" href="tracker.html?library='+l.id+'">Start tracking</a></div></div>').join('')+
- '<a class="continue-item panel see-all" href="reading-orders.html"><span class="name">All '+LIBS.length+' reading orders</span><span class="next">Marvel, DC and independent comics</span></a>';
+const STARTERS=['spider-man','batman','x-men','invincible','avengers','daredevil','saga','walking-dead'];
+const pct=(n,t)=>t?Math.round(n/t*100):0;
+function doneCount(id){const d=get('marvelProgress:'+id,{}).done||{};return Object.values(d).filter(Boolean).length}
+function renderContinue(rows){
+ let html;
+ if(rows.length){
+  rows.sort((a,b)=>(b.next?1:0)-(a.next?1:0));
+  html=rows.map(x=>{const n=x.read.length,t=x.d.length;return '<li class="cont-row" data-theme="'+x.l.id+'"><a class="cont-name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
+  (x.next?'<span class="cont-next">Next: '+esc(x.next.name)+'</span><span class="bar"><span class="fill" style="width:'+(t?n/t*100:0)+'%"></span></span><span class="cont-foot"><span class="cont-count">'+n.toLocaleString()+' of '+t.toLocaleString()+'</span><a class="btn primary cont-go" href="tracker.html?library='+x.l.id+'&issue='+encodeURIComponent(x.next.id)+'">Continue</a></span>':
+  '<span class="cont-next">Finished, all '+t.toLocaleString()+' read</span>')+'</li>'}).join('');
+ }else{
+  const picks=STARTERS.map(id=>LIBS.find(l=>l.id===id)).filter(Boolean);
+  html=picks.map(l=>'<li class="cont-row" data-theme="'+l.id+'"><a class="cont-name" href="'+l.id+'-reading-order.html">'+esc(l.name)+'</a><span class="cont-next">'+Number(l.count||0).toLocaleString()+' '+esc(l.unit||'issues')+'</span><span class="cont-foot"><a class="btn cont-go" href="tracker.html?library='+l.id+'">Start tracking</a></span></li>').join('');
+ }
+ $('continueGrid').innerHTML=html;
 }
+function renderAllOrders(){
+ const groups=[['Marvel','Marvel'],['DC','DC'],['Independent','Independent']];
+ $('allCount').textContent=LIBS.length;
+ $('allOrders').innerHTML=groups.map(([g,label])=>{const ls=LIBS.filter(l=>(l.group||'Marvel')===g);if(!ls.length)return '';
+  return '<h3 class="ao-group">'+label+'</h3><ul class="ao-list">'+ls.map(l=>{const n=doneCount(l.id),p=pct(n,l.count);
+  return '<li data-theme="'+l.id+'"><a href="'+l.id+'-reading-order.html"><span class="ao-chip" aria-hidden="true"></span><span class="ao-name">'+esc(l.name)+'</span><span class="ao-meta">'+(n?p+'%':Number(l.count||0).toLocaleString())+'</span></a></li>'}).join('')+'</ul>'}).join('');
+}
+renderAllOrders();
 const MILES=[['🕷️','Origin Story','Read your first comic.',1],['📚','If This Be My Destiny...','Read 10 comics.',10],['🔥','Prospect','Read 50 comics.',50],['💯','Full-Blown Hero','Read 100 comics.',100],['🏆','Defender','Read 250 comics.',250],['💎','Legend','Read 500 comics.',500],['👑','Avenger','Read 1,000 comics.',1000]];
 function renderMile(all,rows){
  const n=all.filter(x=>x.read).length;let unlocked=0;
- let html=MILES.map(m=>{const p=Math.min(100,Math.round(n/m[3]*100)),u=n>=m[3];if(u)unlocked++;return '<div class="mile '+(u?'unlocked':'')+'"><div class="mile-target">'+m[3].toLocaleString()+'</div><div class="mile-name">'+m[1]+'</div><div class="mile-desc">'+m[2]+'</div><div class="bar"><div class="fill" style="width:'+p+'%"></div></div><div class="small">'+(u?'Unlocked':n.toLocaleString()+' of '+m[3].toLocaleString())+'</div></div>'}).join('');
+ const items=MILES.map(m=>{const u=n>=m[3];if(u)unlocked++;return [m[3].toLocaleString(),m[1],u?'Unlocked':n.toLocaleString()+' of '+m[3].toLocaleString(),u,Math.min(100,Math.round(n/m[3]*100))]});
  const watcher=rows.some(x=>x.d.length&&x.read.length===x.d.length);if(watcher)unlocked++;
- html+='<div class="mile '+(watcher?'unlocked':'')+'"><div class="mile-target">All</div><div class="mile-name">The Watcher</div><div class="mile-desc">Finish an entire reading order.</div><div class="small">'+(watcher?'Unlocked':'Not yet')+'</div></div>';
- $('milestones').innerHTML=html;$('mileSummary').textContent=unlocked+' of 8 unlocked';
+ items.push(['All','The Watcher',watcher?'Unlocked':'Finish a whole order',watcher,0]);
+ $('milestones').innerHTML=items.map(i=>'<li class="'+(i[3]?'unlocked':'')+'"><span class="ml-target">'+i[0]+'</span><span class="ml-text"><span class="ml-name">'+i[1]+'</span><span class="ml-status">'+i[2]+'</span>'+(!i[3]&&i[4]?'<span class="bar"><span class="fill" style="width:'+i[4]+'%"></span></span>':'')+'</span></li>').join('');
+ $('mileSummary').textContent=unlocked+' of 8';
 }
 function stableScore(x){let s=new Date().toISOString().slice(0,10)+x.id,h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
 function renderRec(all,rows){
@@ -107,6 +139,7 @@ function renderRec(all,rows){
 function norm(t){return String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9#]+/g,' ').trim()}
 function runSearch(){
  const box=$('siteSearch');if(!box)return;const q=norm(box.value);
+ $('searchPanel').hidden=!q;
  if(!q){$('searchResults').innerHTML='';$('searchStatus').textContent='';return}
  if(!window.ALL_ISSUES){$('searchStatus').textContent='Loading every reading order…';loadAllForSearch();return}
  const words=q.split(' ');
@@ -116,6 +149,7 @@ function runSearch(){
  $('searchResults').innerHTML=shown.map(x=>'<li><a href="tracker.html?library='+x.lib.id+'&issue='+encodeURIComponent(x.id)+'"><span class="rec-title">'+esc(x.name)+(x.read?' <span class="tag">Read</span>':'')+'</span><span class="rec-meta">'+esc(x.lib.name)+', no. '+x.pos.toLocaleString()+'</span></a></li>').join('');
 }
 let searchTimer;document.addEventListener('input',e=>{if(e.target.id==='siteSearch'){clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,120)}});
+$('searchClear').addEventListener('click',()=>{const b=$('siteSearch');b.value='';runSearch();b.focus()});
 load();
 </script>
 </body>
