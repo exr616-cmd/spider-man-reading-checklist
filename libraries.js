@@ -181,6 +181,54 @@ window.COMIC_LIBRARIES = [
   "description": "Miles Morales as Spider-Man, from Ultimate Comics: Spider-Man to Miles Morales: Spider-Man (2018)."
  },
  {
+  "id": "punisher",
+  "code": "pu",
+  "name": "The Punisher",
+  "kind": "Marvel antihero",
+  "group": "Marvel",
+  "publisher": "Marvel",
+  "unit": "issues",
+  "data": "punisher.json",
+  "count": 394,
+  "description": "Frank Castle's solo series, from the 1986 limited series to Punisher (2023)."
+ },
+ {
+  "id": "black-panther",
+  "code": "bp",
+  "name": "Black Panther",
+  "kind": "Marvel hero",
+  "group": "Marvel",
+  "publisher": "Marvel",
+  "unit": "issues",
+  "data": "black-panther.json",
+  "count": 226,
+  "description": "T'Challa's series, from Jungle Action to Black Panther (2023)."
+ },
+ {
+  "id": "she-hulk",
+  "code": "sh",
+  "name": "She-Hulk",
+  "kind": "Marvel hero",
+  "group": "Marvel",
+  "publisher": "Marvel",
+  "unit": "issues",
+  "data": "she-hulk.json",
+  "count": 188,
+  "description": "Jennifer Walters's series, from The Savage She-Hulk to Sensational She-Hulk (2023)."
+ },
+ {
+  "id": "ms-marvel",
+  "code": "ms",
+  "name": "Ms. Marvel",
+  "kind": "Marvel hero",
+  "group": "Marvel",
+  "publisher": "Marvel",
+  "unit": "issues",
+  "data": "ms-marvel.json",
+  "count": 80,
+  "description": "Kamala Khan's series, from Ms. Marvel (2014) to Beyond the Limit."
+ },
+ {
   "id": "batman",
   "code": "bm",
   "name": "Batman",
@@ -265,6 +313,54 @@ window.COMIC_LIBRARIES = [
   "description": "Harley's solo series, from Harley Quinn (2000) to Harley Quinn (2021)."
  },
  {
+  "id": "justice-league",
+  "code": "jl",
+  "name": "Justice League",
+  "kind": "DC team",
+  "group": "DC",
+  "publisher": "DC",
+  "unit": "issues",
+  "data": "justice-league.json",
+  "count": 748,
+  "description": "DC's flagship team, from The Brave and the Bold #28 to Justice League Unlimited."
+ },
+ {
+  "id": "teen-titans",
+  "code": "tt",
+  "name": "Teen Titans",
+  "kind": "DC team",
+  "group": "DC",
+  "publisher": "DC",
+  "unit": "issues",
+  "data": "teen-titans.json",
+  "count": 622,
+  "description": "The Titans' main series, from Teen Titans (1966) to Titans (2023)."
+ },
+ {
+  "id": "sandman",
+  "code": "sd",
+  "name": "The Sandman",
+  "kind": "DC Vertigo series",
+  "group": "DC",
+  "publisher": "DC",
+  "unit": "issues",
+  "data": "sandman.json",
+  "count": 81,
+  "description": "Neil Gaiman's complete series, all 75 issues, plus Overture."
+ },
+ {
+  "id": "y-the-last-man",
+  "code": "yl",
+  "name": "Y: The Last Man",
+  "kind": "DC Vertigo series",
+  "group": "DC",
+  "publisher": "DC",
+  "unit": "issues",
+  "data": "y-the-last-man.json",
+  "count": 60,
+  "description": "Brian K. Vaughan and Pia Guerra's complete series, all 60 issues."
+ },
+ {
   "id": "invincible",
   "code": "in",
   "name": "Invincible",
@@ -323,5 +419,17 @@ window.COMIC_LIBRARIES = [
   "data": "the-boys.json",
   "count": 72,
   "description": "Garth Ennis and Darick Robertson's complete series, all 72 issues."
+ },
+ {
+  "id": "hellboy",
+  "code": "hb",
+  "name": "Hellboy",
+  "kind": "Dark Horse series",
+  "group": "Independent",
+  "publisher": "Dark Horse",
+  "unit": "issues",
+  "data": "hellboy.json",
+  "count": 58,
+  "description": "Mike Mignola's main Hellboy stories, from Seed of Destruction to Hellboy in Hell."
  }
 ];
