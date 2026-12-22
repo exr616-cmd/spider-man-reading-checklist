@@ -435,6 +435,7 @@ label,.filter label{display:block;font-size:13px;font-weight:600;color:var(--gra
   --t-primary:#A8382F; --t-on:#FFFFFF; --t-bg:#475061; --t-dot:rgba(255,255,255,.08);
 }
 [data-theme="civil-war"]{--t-primary:#2F4A7A;--t-on:#FFFFFF;--t-bg:#7E3530;--t-dot:rgba(0,0,0,.15)}
+[data-theme="avengers-doomsday"]{--t-primary:#3F5F4A;--t-on:#FFFFFF;--t-bg:#33363B;--t-dot:rgba(255,255,255,.07)}
 [data-theme="secret-wars-1984"]{--t-primary:#3E3E46;--t-on:#FFFFFF;--t-bg:#5E7287;--t-dot:rgba(255,255,255,.08)}
 [data-theme="secret-wars-2015"]{--t-primary:#8E6F3E;--t-on:#FFFFFF;--t-bg:#2D2B33;--t-dot:rgba(255,255,255,.07)}
 [data-theme="infinity-gauntlet"]{--t-primary:#AD8A3C;--t-on:#000000;--t-bg:#3F3159;--t-dot:rgba(255,255,255,.07)}
@@ -681,3 +682,13 @@ body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--
 .order-note{border-left:6px solid var(--yellow);padding:2px 0 2px 14px;margin:0 0 18px;max-width:75ch}
 .order-note p{margin:0 0 6px;font-size:15px;line-height:1.5}
 .order-note p:last-child{margin-bottom:0}
+
+/* The comics behind a film */
+.basis{display:inline-block;margin:0 0 8px;padding:2px 8px;border:2px solid var(--frame);font-size:13px;font-weight:700}
+.basis.named{background:var(--yellow);color:#000}
+.event-tips{margin-bottom:16px;max-width:75ch}
+.event-tips p{margin:0 0 8px;font-size:15px;line-height:1.5}
+/* One-line feature on the homepage */
+.home-feature{display:flex;align-items:center;gap:10px;padding:10px var(--pad)!important;background:var(--t-primary);color:var(--t-on);text-decoration:none;font-weight:700;line-height:1.25}
+.home-feature:hover{text-decoration:underline}
+.home-feature span{font-weight:500}

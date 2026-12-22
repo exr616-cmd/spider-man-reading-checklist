@@ -515,7 +515,47 @@ def issue_range(series, first, last):
 
 
 # Event reading orders: the core issues only. Each section is read in order.
+# "Time Runs Out" alternates between two series; this is the order to read them in.
+_A, _N = "Avengers Vol. 5 #", "New Avengers Vol. 3 #"
+TIME_RUNS_OUT = [_A + "35", _N + "24", _N + "25", _A + "36", _A + "37", _N + "26", _A + "38", _N + "27", _A + "39", _N + "28",
+                 _A + "40", _N + "29", _A + "41", _N + "30", _A + "42", _N + "31", _A + "43", _N + "32", _A + "44", _N + "33"]
+NAMED = "Named by the filmmakers"
+PICK = "Our pick for background"
+
 EVENTS = [
+    {
+        "id": "avengers-doomsday", "name": "Avengers: Doomsday", "year": "1962 to 2016",
+        "title": "Avengers: Doomsday Reading Order: The Comics Behind the Film | Comic Orders",
+        "description": "The comics behind Avengers: Doomsday in story order, from Doctor Doom's first appearance to Secret Wars, with a free checklist. No film spoilers.",
+        "lead": "The film isn't a straight adaptation of one comic. These are the stories the people making it have named, plus a little background, in the order they happen.",
+        "how": ('Joe Russo said in <a href="https://collider.com/avengers-doomsday-comic-book-inspiration-jonathan-hickman-secret-wars/" rel="noopener">March 2025</a> '
+                'that both Secret Wars stories are &quot;loose inspiration&quot;, and Kevin Feige has '
+                '<a href="https://en.wikipedia.org/wiki/Production_of_Avengers:_Doomsday_and_Avengers:_Secret_Wars" rel="noopener">named Time Runs Out</a> as another. '
+                'Those three are marked &quot;Named by the filmmakers&quot;. The rest is our own pick to help them make sense.'),
+        "tips": ["<b>No film spoilers here.</b> The comics share ideas with the film, though, so save them until afterwards if you want to go in knowing nothing.",
+                 "<b>Short on time?</b> Read parts 4 to 6. That's the main story, in 35 issues.",
+                 '<b>Want all of it?</b> The <a href="secret-wars-2015-reading-order.html">Secret Wars (2015) reading order</a> has every issue of both Avengers series.'],
+        "sections": [
+            {"heading": "1. Meet Doctor Doom", "by": "Stan Lee and Jack Kirby", "query": "Fantastic Four Epic Collection Lee Kirby Doctor Doom", "basis": PICK,
+             "note": "His first appearance, then his origin story.",
+             "issues": ["Fantastic Four #5", "Fantastic Four Annual #2"]},
+            {"heading": "2. Secret Wars (1984)", "by": "Jim Shooter, Mike Zeck and Bob Layton", "query": "Marvel Super Heroes Secret Wars 1984", "basis": NAMED,
+             "note": "Heroes and villains are dropped on a patchwork world and told to fight. Doom has bigger plans.",
+             "issues": issue_range("Marvel Super Heroes Secret Wars", 1, 12)},
+            {"heading": "3. Everything Dies", "by": "Jonathan Hickman and Steve Epting", "query": "New Avengers Everything Dies Hickman", "basis": PICK,
+             "note": "Universes start colliding, and a secret group of heroes has to decide what to do about it.",
+             "issues": issue_range("New Avengers Vol. 3", 1, 6)},
+            {"heading": "4. A Perfect World", "by": "Jonathan Hickman, Valerio Schiti and others", "query": "New Avengers A Perfect World Hickman", "basis": PICK,
+             "note": "The hardest choice yet. It skips ahead from part 3, but leads straight into part 5.",
+             "issues": issue_range("New Avengers Vol. 3", 18, 23)},
+            {"heading": "5. Time Runs Out", "by": "Jonathan Hickman and others", "query": "Avengers Time Runs Out Hickman", "basis": NAMED,
+             "note": "The countdown to the end of everything. It switches between two series, so follow the order below.",
+             "issues": TIME_RUNS_OUT},
+            {"heading": "6. Secret Wars (2015)", "by": "Jonathan Hickman and Esad Ribic", "query": "Secret Wars Hickman Ribic", "basis": NAMED,
+             "note": "The finale, and one of the great Doctor Doom stories.",
+             "issues": issue_range("Secret Wars", 1, 9)},
+        ],
+    },
     {
         "id": "civil-war", "name": "Civil War", "year": "2006 to 2007",
         "description": "The Civil War reading order: the seven-issue main series plus the tie-ins worth reading, with a checklist that saves your progress.",
@@ -620,11 +660,14 @@ def build_event(ev):
             lis.append(f'<li class="event-issue"><label><input class="issue-checkbox" type="checkbox" value="{esc(name)}">'
                        f'<span class="spider-check" aria-hidden="true"></span><span class="num">{n}</span><span>{esc(name)}</span></label></li>')
         note = f'<p>{esc(sec["note"])}</p>' if sec.get("note") else ""
-        secs.append(f'<div class="event-section panel"><h2>{esc(sec["heading"])}</h2><p class="pick-meta">By {esc(sec["by"])}</p>{note}'
+        basis = f'<p class="basis{" named" if sec["basis"] == NAMED else ""}">{esc(sec["basis"])}</p>' if sec.get("basis") else ""
+        secs.append(f'<div class="event-section panel"><h2>{esc(sec["heading"])}</h2>{basis}<p class="pick-meta">By {esc(sec["by"])}</p>{note}'
                     f'<ol class="event-list">{"".join(lis)}</ol>'
                     f'<a class="buy-link" href="{esc(amazon_search(sec["query"]))}" target="_blank" rel="noopener sponsored">Find it collected on Amazon UK (paid link)</a></div>')
     others = "".join(f'<li><a href="{o["id"]}-reading-order.html">{esc(o["name"])}</a></li>' for o in EVENTS if o["id"] != ev["id"])
-    title = f"{ev['name']} Reading Order | Comic Orders"
+    title = ev.get("title") or f"{ev['name']} Reading Order | Comic Orders"
+    tips = "".join(f"<p>{t}</p>" for t in ev.get("tips", []))
+    tips = f'<div class="event-tips">{tips}</div>' if tips else ""
     return f"""{head(title, ev['description'], url)}
 <body data-event="{ev['id']}" data-theme="{ev['id']}">
 <div class="wrap">
@@ -644,7 +687,7 @@ def build_event(ev):
 </aside>
 <section class="panel-set">
 <div class="section-head"><h2>The reading order</h2></div>
-<div class="panel">{order_note(ev["name"])}</div>
+<div class="panel">{tips}{order_note(ev["name"], ev.get("how", ""))}</div>
 <div class="event-sections">{''.join(secs)}</div>
 </section>
 <section class="panel">
@@ -993,7 +1036,7 @@ def build_index(libs_items):
 <ul class="other-orders stacked">{''.join(f'<li><a href="where-to-start-{k}.html">{esc(next(l["name"] for l in LIBRARIES if l["id"] == k))}</a></li>' for k in GUIDES)}</ul>
 </section>
 <section class="panel-set w4" id="events">
-<div class="section-head"><h2>Events</h2><span class="small">The core issues of Marvel's biggest crossovers</span></div>
+<div class="section-head"><h2>Events</h2><span class="small">Marvel's biggest crossovers, and the comics behind the films</span></div>
 <ul class="order-index">{''.join(f'<li class="panel" data-theme="{e["id"]}"><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues<br>{reading_time(sum(len(x["issues"]) for x in e["sections"])).lower()}</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
 </section>
 </main>
