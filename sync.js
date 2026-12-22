@@ -214,6 +214,7 @@
   };
 
   function start() {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
     navLink();
     if (meta(META.user)) syncOnLoad(false);
     if (document.body && document.body.dataset.page === 'account') {
