@@ -568,3 +568,6 @@ body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--
 .faq p{font-size:15px}
 @media(max-width:820px){.title-panel::after,.title-panel.w4::after,.title-panel.w2::after{width:36%;height:60%;top:-12%;right:-10%;opacity:.6}}
 .tracker .site-header{margin-bottom:var(--gutter)}
+[data-theme="batman"]{--t-primary:#2A2D34;--t-on:#F1D77A;--t-bg:#7E7046;--t-dot:rgba(0,0,0,.14)}
+.order-facts{line-height:1.35}
+.panel-set>.section-head .small{color:inherit;opacity:.9}

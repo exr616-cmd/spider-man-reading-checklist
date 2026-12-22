@@ -17,8 +17,8 @@ LOGO = (ROOT / "favicon.svg").read_text()
 
 
 def pages():
-    yield "index", "Read Marvel in order.", "Free reading orders and a tracker for every issue"
-    yield "reading-orders", "Marvel reading orders", "Spider-Man, X-Men, Avengers, Fantastic Four, Daredevil and more"
+    yield "index", "Read comics in order.", "Free Marvel and DC reading orders and a tracker"
+    yield "reading-orders", "Marvel and DC reading orders", "Spider-Man, X-Men, Avengers, Daredevil, Batman and more"
     for lib in bp.LIBRARIES:
         items = json.loads((ROOT / lib["data"]).read_text(encoding="utf-8"))
         yield f"{lib['id']}-reading-order", f"{lib['name']} reading order", f"{len(items):,} issues, with a free tracker"

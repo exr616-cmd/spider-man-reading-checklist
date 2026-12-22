@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>Comic Orders | Free Marvel Reading Orders and Tracker</title>
-<meta name="description" content="Free Marvel reading orders with a tracker: check off every issue of Spider-Man, X-Men, Avengers, Fantastic Four and Daredevil, rate them and pick up where you left off.">
+<title>Comic Orders | Free Marvel and DC Reading Orders and Tracker</title>
+<meta name="description" content="Free Marvel and DC reading orders with a tracker: check off every issue of Spider-Man, X-Men, Avengers, Daredevil, Batman and more, rate them and pick up where you left off.">
 <link rel="canonical" href="https://comicorders.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Comic Orders | Free Marvel Reading Orders and Tracker">
@@ -31,8 +31,8 @@
 <main class="comic-page">
 <section class="home-hero panel title-panel">
 <p class="balloon" id="homeBalloon">Where do I even start?</p>
-<h1 id="homeTitle">Read Marvel in order.</h1>
-<p class="lead" id="homeLead">Free reading orders for Marvel's biggest heroes and teams, with a tracker that remembers every issue you've read.</p>
+<h1 id="homeTitle">Read comics in order.</h1>
+<p class="lead" id="homeLead">Free reading orders for Marvel and DC's biggest heroes and teams, with a tracker that remembers every issue you've read.</p>
 <div class="button-row"><a class="cta" href="reading-orders.html">Browse reading orders</a></div>
 </section>
 <section class="search-section panel w3">
@@ -54,7 +54,7 @@
 <div id="milestones" class="milestones"></div>
 </section>
 </main>
-<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel or DC and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
 <script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Your reading orders'}}catch(e){}</script>
 <script>
@@ -64,7 +64,8 @@ const LIBS=[
 {id:'x-men',name:'X-Men',kind:'Team',data:'x-men.json'},
 {id:'avengers',name:'Avengers',kind:'Team',data:'avengers.json'},
 {id:'fantastic-four',name:'Fantastic Four',kind:'Team',data:'fantastic-four.json'},
-{id:'daredevil',name:'Daredevil',kind:'Hero',data:'daredevil.json'}];
+{id:'daredevil',name:'Daredevil',kind:'Hero',data:'daredevil.json'},
+{id:'batman',name:'Batman',kind:'DC hero',data:'batman.json'}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(k,d={})=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};

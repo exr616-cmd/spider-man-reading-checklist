@@ -57,10 +57,10 @@
 <p class="small" id="backupStatus" aria-live="polite"></p>
 </section>
 </main>
-<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel or DC and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
 <script>
-const libs=[['spider-man','Spider-Man','data.json'],['ultimate-spider-man','Ultimate Spider-Man','ultimate-spider-man-2000s.json'],['x-men','X-Men','x-men.json'],['avengers','Avengers','avengers.json'],['fantastic-four','Fantastic Four','fantastic-four.json'],['daredevil','Daredevil','daredevil.json']];
+const libs=[['spider-man','Spider-Man','data.json'],['ultimate-spider-man','Ultimate Spider-Man','ultimate-spider-man-2000s.json'],['x-men','X-Men','x-men.json'],['avengers','Avengers','avengers.json'],['fantastic-four','Fantastic Four','fantastic-four.json'],['daredevil','Daredevil','daredevil.json'],['batman','Batman','batman.json']];
 const $=x=>document.getElementById(x);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const get=(k,d={})=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{return d}};
 async function run(){
  const all=[];

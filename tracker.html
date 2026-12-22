@@ -82,7 +82,7 @@
 <div id="list" class="list"></div>
 </section>
 </main>
-<footer class="site-footer"><p>Reading orders are based on ComicBookReadingOrders.com. Comic Orders is an independent, fan-made tracker, not affiliated with Marvel, and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
+<footer class="site-footer"><p>Reading orders are based on ComicBookReadingOrders.com. Comic Orders is an independent, fan-made tracker, not affiliated with Marvel or DC, and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases.</p></footer>
 </div>
 <div id="issueModal" class="modal" aria-hidden="true"></div>
 <div id="milestoneToast" class="milestone-toast" aria-live="polite">
@@ -97,7 +97,7 @@
 const urlParams=new URLSearchParams(location.search);
 const requestedLibrary=urlParams.get('library');
 const requestedIssue=urlParams.get('issue');
-const validLibraries=['spider-man','ultimate-spider-man','x-men','avengers','fantastic-four','daredevil'];
+const validLibraries=['spider-man','ultimate-spider-man','x-men','avengers','fantastic-four','daredevil','batman'];
 let items=[],activeLibrary=validLibraries.includes(requestedLibrary)?requestedLibrary:(localStorage.getItem('activeMarvelLibrary')||'spider-man');
 if(validLibraries.includes(requestedLibrary)) localStorage.setItem('activeMarvelLibrary',activeLibrary);
 let state=JSON.parse(localStorage.getItem('marvelProgress:'+activeLibrary)||'{}');
@@ -151,6 +151,16 @@ function valueOrUnknown(v){return v||'Unknown'}
 function slug(s){return String(s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function issueSearchUrl(issue){return 'https://www.google.com/search?q='+encodeURIComponent(issue.name+' comic')}
 function marvelSearchUrl(issue){return 'https://www.marvel.com/search?q='+encodeURIComponent(issue.name)}
+const DC_LIBRARIES=['batman'];
+function publisher(){return DC_LIBRARIES.includes(activeLibrary)?'DC':'Marvel'}
+function readLinksHTML(issue,wiki){
+ if(publisher()==='DC')return `<a class="source-button" href="https://www.dcuniverseinfinite.com/search?q=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC Universe Infinite</a>
+ <a class="source-button" href="https://www.dc.com/search?q=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC.com</a>
+ <a class="source-button" href="https://dc.fandom.com/wiki/Special:Search?query=${encodeURIComponent(issue.name)}" target="_blank" rel="noopener">DC Database wiki</a>`;
+ return `<a class="source-button" href="${marvelUnlimitedUrl(issue)}" target="_blank" rel="noopener">Marvel Unlimited</a>
+ <a class="source-button" href="${marvelSearchUrl(issue)}" target="_blank" rel="noopener">Marvel.com</a>
+ <a class="source-button" href="${esc(wiki)}" target="_blank" rel="noopener">Marvel Database wiki</a>`;
+}
 function marvelUnlimitedUrl(issue){return 'https://www.marvel.com/unlimited/search?query='+encodeURIComponent(issue.name)}
 const AMAZON_TAG='exr616-21';
 function amazonSearchUrl(query){return 'https://www.amazon.co.uk/s?k='+encodeURIComponent(query)+'&tag='+AMAZON_TAG}
@@ -182,8 +192,8 @@ function showIssueDetails(issue){
  <div class="amazon-affiliate">
    <div class="amazon-affiliate-title">Buy it</div>
    <div class="source-buttons">
-     <a class="source-button amazon-button" href="${esc(issue.amazonUrl?amazonLink(issue.amazonUrl,issue.name+' Marvel'):amazonSearchUrl(issue.name+' Marvel'))}" target="_blank" rel="noopener sponsored">This issue on Amazon UK <span>(paid link)</span></a>
-     <a class="source-button amazon-button" href="${esc(amazonSearchUrl(seriesName(issue)+' Marvel collection'))}" target="_blank" rel="noopener sponsored">${esc(seriesName(issue))} collections <span>(paid link)</span></a>
+     <a class="source-button amazon-button" href="${esc(issue.amazonUrl?amazonLink(issue.amazonUrl,issue.name+' '+publisher()):amazonSearchUrl(issue.name+' '+publisher()))}" target="_blank" rel="noopener sponsored">This issue on Amazon UK <span>(paid link)</span></a>
+     <a class="source-button amazon-button" href="${esc(amazonSearchUrl(seriesName(issue)+' '+publisher()+' collection'))}" target="_blank" rel="noopener sponsored">${esc(seriesName(issue))} collections <span>(paid link)</span></a>
    </div>
    ${issue.masterworks?`<p class="amazon-affiliate-note">Collected in <a href="${esc(amazonLink(issue.masterworks.amazonUrl,issue.masterworks.name))}" target="_blank" rel="noopener sponsored">${esc(issue.masterworks.name)}</a> (paid link).</p>`:''}
    <div class="amazon-affiliate-note">As an Amazon Associate I earn from qualifying purchases.</div>
@@ -191,9 +201,7 @@ function showIssueDetails(issue){
  <div class="amazon-affiliate">
  <div class="amazon-affiliate-title">Read it</div>
  <div class="source-buttons">${verified}
- <a class="source-button" href="${marvelUnlimitedUrl(issue)}" target="_blank" rel="noopener">Marvel Unlimited</a>
- <a class="source-button" href="${marvelSearchUrl(issue)}" target="_blank" rel="noopener">Marvel.com</a>
- <a class="source-button" href="${esc(wiki)}" target="_blank" rel="noopener">Marvel Database wiki</a>
+ ${readLinksHTML(issue,wiki)}
  </div>
  </div>
  <div class="amazon-affiliate">
@@ -309,7 +317,7 @@ function checkMilestones(beforeIds){
 function update(){
  const n=items.filter(x=>state.done[x.id]).length,g=Math.max(1,+state.goal||1),p=Math.min(100,n/g*100),a=filteredItems(),fn=a.filter(x=>state.done[x.id]).length,fp=a.length?fn/a.length*100:0;
  $('read').textContent=n.toLocaleString();$('pct').textContent=p.toFixed(p%1?1:0)+'%';$('left').textContent=Math.max(0,g-n).toLocaleString();$('filteredPct').textContent=fp.toFixed(fp%1?1:0)+'%';$('fill').style.width=p+'%';
- $('summary').textContent=`${n.toLocaleString()} of ${items.length.toLocaleString()} issues read`;
+ {const left=(items.length-n)*10/60;$('summary').textContent=`${n.toLocaleString()} of ${items.length.toLocaleString()} issues read`+(n<items.length?`, ${left<1?'under an hour':'about '+Math.round(left).toLocaleString()+(Math.round(left)===1?' hour':' hours')} to go`:'. Finished!');}
 }
 function render(){
  const a=filteredItems();if($('sort').value==='alpha')a.sort((x,y)=>(x.name||'').localeCompare(y.name||''));
@@ -384,7 +392,8 @@ const DEFAULT_LIBRARY=[
   {id:'x-men',name:'X-Men',kind:'Team',ready:true,data:'x-men.json',description:'X-Men reading checklist.'},
   {id:'avengers',name:'Avengers',kind:'Team',ready:true,data:'avengers.json',description:'Avengers reading checklist.'},
   {id:'fantastic-four',name:'Fantastic Four',kind:'Team',ready:true,data:'fantastic-four.json',description:'Fantastic Four reading checklist.'},
-  {id:'daredevil',name:'Daredevil',kind:'Hero',ready:true,data:'daredevil.json',description:'Daredevil reading checklist.'}
+  {id:'daredevil',name:'Daredevil',kind:'Hero',ready:true,data:'daredevil.json',description:'Daredevil reading checklist.'},
+  {id:'batman',name:'Batman',kind:'DC hero',ready:true,data:'batman.json',description:'The essential Batman stories, every issue in order.'}
 ];
 
 let libraryCache=DEFAULT_LIBRARY;

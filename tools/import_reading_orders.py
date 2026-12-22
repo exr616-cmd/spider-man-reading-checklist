@@ -96,8 +96,8 @@ def main():
 
     for entry in library:
         slug = entry["id"]
-        if slug == "spider-man":
-            continue
+        if slug == "spider-man" or slug not in SOURCES:
+            continue  # hand-made orders (like Batman) are never overwritten
 
         data = parse_page(slug, SOURCES[slug])
         (ROOT / entry["data"]).write_text(

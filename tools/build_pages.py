@@ -70,7 +70,32 @@ LIBRARIES = [
         ],
         "start": "Start with Daredevil #1 (1964), or begin with Frank Miller's run if you'd like to dive straight into the stories that made the character famous.",
     },
+    {
+        "id": "batman", "line": "The essential Batman stories, from Detective Comics #27 to Absolute Batman.", "name": "Batman", "kind": "DC hero",
+        "publisher": "DC", "data": "batman.json",
+        "description": "The essential Batman reading order: the stories that matter most, from 1939 to today, with every issue listed and a free tracker.",
+        "intro": [
+            "Batman first appeared in Detective Comics #27 in 1939, created by Bob Kane and Bill Finger. More than 85 years and thousands of issues later, nobody needs to read every one.",
+            "This reading order picks the stories that matter most and lists every issue in each, in the order to read them. Stories marked essential are the core; the rest are worth reading once you're hooked. A few, like The Dark Knight Returns, are set outside the main timeline and are marked as alternate.",
+        ],
+        "start": "Start with Batman: Year One (Batman #404 to #407). It's four issues, it tells you who Batman and Jim Gordon are, and almost everything after it builds on it. Then read The Long Halloween.",
+    },
 ]
+
+MINUTES_PER_ISSUE = 10
+
+
+def reading_time(count):
+    hours = count * MINUTES_PER_ISSUE / 60
+    if hours < 1:
+        return "Under an hour"
+    if hours < 10:
+        return f"About {hours:.0f} hours" if round(hours) != 1 else "About an hour"
+    return f"About {round(hours, -1 if hours >= 100 else 0):,.0f} hours"
+
+
+def publisher(lib):
+    return lib.get("publisher", "Marvel")
 
 
 # "Where to start" guides. Each pick lists the issues, why it matters, an Amazon search and
@@ -397,7 +422,7 @@ def build_event(ev):
 </header>
 <aside class="panel w2">
 <h2>Your progress</h2>
-<ul class="fact-list"><li><span>Issues</span><b>{total}</b></li><li><span>Published</span><b>{esc(ev['year'])}</b></li></ul>
+<ul class="fact-list"><li><span>Issues</span><b>{total}</b></li><li><span>Reading time</span><b>{reading_time(total)}</b></li><li><span>Published</span><b>{esc(ev['year'])}</b></li></ul>
 <div class="bar"><div class="fill" id="eventFill"></div></div>
 <p class="small" id="eventCount" aria-live="polite"></p>
 <p class="small">Tick issues off as you read. Your progress is saved in this browser.</p>
@@ -550,16 +575,20 @@ def header(current=""):
             f'<nav class="site-nav" aria-label="Main">{link("reading-orders.html", "Reading orders")}{link("profile.html", "Profile")}</nav></header>')
 
 
-FOOTER = ('<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel and doesn\'t host any comics. '
+FOOTER = ('<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel or DC and doesn\'t host any comics. '
           'As an Amazon Associate I earn from qualifying purchases.</p></footer>')
 
 
 def facts(lib, items):
     all_runs = runs(items)
     optional = sum(1 for x in items if x.get("statusType") == "optional")
-    out = [("Entries", f"{len(items):,}"), ("Series runs", f"{len(all_runs):,}")]
+    out = [("Issues", f"{len(items):,}")]
     if optional:
-        out.append(("Optional", f"{optional:,}"))
+        out.append(("Essential", f"{len(items) - optional:,}"))
+    out.append(("Reading time", reading_time(len(items))))
+    if optional:
+        out.append(("Essential only", reading_time(len(items) - optional)))
+    out.append(("Series runs", f"{len(all_runs):,}"))
     return out
 
 
@@ -578,12 +607,13 @@ def faqs(lib, items):
                  "The where-to-start section above suggests good jumping-on points.")
     return [
         (f"How many {name} comics are in this reading order?",
-         f"This reading order has {len(items):,} entries across {len(all_runs):,} runs of different series, "
+         f"This reading order has {len(items):,} issues across {len(all_runs):,} runs of different series, "
          f"starting with {issue_label(items[0])} and running to {issue_label(items[-1])}."),
         (f"Where should I start reading {name}?", start),
         (f"Do I need to read every {name} issue?", every),
         (f"Where can I read {name} comics?",
-         "Many of these issues are on Marvel Unlimited, Marvel's digital comics subscription. "
+         ("Many of these issues are on Marvel Unlimited, Marvel's digital comics subscription. " if publisher(lib) == "Marvel" else
+          "Many of these issues are on DC Universe Infinite, DC's digital comics subscription. ") +
          "You can also buy collected editions, which gather several issues into one book, from bookshops and Amazon."),
         ("How do I keep track of what I've read?",
          f"Open the {name} tracker on Comic Orders and tick issues off as you read. It's free, needs no account and "
@@ -606,7 +636,7 @@ def build_page(lib, items):
             note = f'<span class="note">{esc(item["note"])}</span>' if item.get("note") else ""
             lis.append(f'<li><span class="num">{idx:,}</span><span>{esc(item.get("name"))}{opt}{note}</span></li>')
         count = len(run["items"])
-        buy = "" if count < 3 else (f'<a class="buy-link" href="{esc(amazon_search(run["series"] + " Marvel collection"))}" '
+        buy = "" if count < 3 else (f'<a class="buy-link" href="{esc(amazon_search(run["series"] + " " + publisher(lib) + " collection"))}" '
                                     f'target="_blank" rel="noopener sponsored">{esc(run["series"])} collections on Amazon UK (paid link)</a>')
         run_html.append(
             f'<details class="run"{" open" if n == 0 else ""}><summary><span><span class="run-name">{esc(run["series"])}</span>'
@@ -644,7 +674,7 @@ def build_page(lib, items):
 <p class="lead">{esc(lib['description'])}</p>
 <div class="button-row"><a class="cta" href="{tracker}">Track your progress</a><a class="cta secondary" href="#order">See the full order</a></div>
 </header>
-<aside class="panel w2"><h2>At a glance</h2><ul class="fact-list">{fact_html}</ul></aside>
+<aside class="panel w2"><h2>At a glance</h2><ul class="fact-list">{fact_html}</ul><p class="small">Reading times assume about {MINUTES_PER_ISSUE} minutes an issue.</p></aside>
 <section class="panel w3">
 <h2>Where to start</h2>
 <p class="lead">{esc(lib['start'])}</p>
@@ -678,10 +708,10 @@ def build_index(libs_items):
     for lib, items in libs_items:
         rows.append(
             f'<li class="panel" data-theme="{lib["id"]}"><a href="{lib["id"]}-reading-order.html"><span class="order-name">{esc(lib["name"])}</span>'
-            f'<span class="order-facts">{len(items):,} entries</span><span class="order-line">{esc(lib["line"])}</span></a></li>')
-    desc = ("Free Marvel reading orders for Spider-Man, X-Men, Avengers, Fantastic Four, Daredevil and Ultimate Spider-Man, "
+            f'<span class="order-facts">{len(items):,} issues<br>{reading_time(len(items)).lower()}</span><span class="order-line">{esc(lib["line"])}</span></a></li>')
+    desc = ("Free Marvel and DC reading orders for Spider-Man, X-Men, Avengers, Fantastic Four, Daredevil, Batman and more, "
             "with a tracker to check off every issue.")
-    return f"""{head("Marvel Reading Orders and Tracker | Comic Orders", desc, SITE + "/reading-orders.html")}
+    return f"""{head("Marvel and DC Reading Orders and Tracker | Comic Orders", desc, SITE + "/reading-orders.html")}
 <body>
 <div class="wrap">
 {header("reading-orders.html")}
@@ -700,7 +730,7 @@ def build_index(libs_items):
 </section>
 <section class="panel-set w4" id="events">
 <div class="section-head"><h2>Events</h2><span class="small">The core issues of Marvel's biggest crossovers</span></div>
-<ul class="order-index">{''.join(f'<li class="panel" data-theme="{e["id"]}"><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
+<ul class="order-index">{''.join(f'<li class="panel" data-theme="{e["id"]}"><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues<br>{reading_time(sum(len(x["issues"]) for x in e["sections"])).lower()}</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
 </section>
 </main>
 {FOOTER}
@@ -786,7 +816,7 @@ def main():
 </body>
 </html>
 """, encoding="utf-8")
-    compare = head("Compare reading progress | Comic Orders", "Compare your Marvel reading progress with a friend.", SITE + "/compare.html",
+    compare = head("Compare reading progress | Comic Orders", "Compare your comic reading progress with a friend.", SITE + "/compare.html",
                    '<meta name="robots" content="noindex"><script src="compare.js" defer></script>')
     (ROOT / "compare.html").write_text(compare + f"""
 <body>

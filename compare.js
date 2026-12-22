@@ -7,7 +7,8 @@
     ['x-men', 'xm', 'X-Men', 'x-men.json'],
     ['avengers', 'av', 'Avengers', 'avengers.json'],
     ['fantastic-four', 'ff', 'Fantastic Four', 'fantastic-four.json'],
-    ['daredevil', 'dd', 'Daredevil', 'daredevil.json']
+    ['daredevil', 'dd', 'Daredevil', 'daredevil.json'],
+    ['batman', 'bm', 'Batman', 'batman.json']
   ];
 
   function get(key) { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; } }
