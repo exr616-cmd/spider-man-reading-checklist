@@ -110,9 +110,14 @@ ERAS = [
     ]),
 ]
 
-# The guide marks essential books in bold. Leave this empty until we know which those are:
-# every book then counts as essential.
-ESSENTIAL = set()
+# The books the guide marks in bold as essential reading; everything else is optional.
+ESSENTIAL = {
+    "Batman: Year One", "Batman: The Man Who Laughs", "Batman: The Long Halloween", "Batman: Dark Victory",
+    "Batman: The Killing Joke", "Batman: A Death in the Family", "Batman: Knightfall", "Batman: No Man's Land",
+    "Batman: Hush", "Batman: War Games", "Batman: Under the Hood", "Batman and Son", "Batman R.I.P.",
+    "Batman: Battle for the Cowl", "Batman and Robin: Batman Reborn", "Batman Incorporated (Vol. 1)",
+    "Batman Vol. 1: The Court of Owls", "Batman Vol. 2: The City of Owls", "Batman Incorporated (Vol. 2)",
+}
 
 
 def slug(text):
@@ -145,6 +150,8 @@ def build():
             })
     ids = [x["id"] for x in items]
     assert len(ids) == len(set(ids)), "duplicate ids"
+    missing = ESSENTIAL - {x["name"] for x in items}
+    assert not missing, f"essential titles not in the order: {missing}"
     return items
 
 
