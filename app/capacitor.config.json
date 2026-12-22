@@ -1,0 +1,12 @@
+{
+  "appId": "com.comicorders.app",
+  "appName": "Comic Orders",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}

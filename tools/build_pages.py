@@ -793,7 +793,7 @@ def header(current=""):
 
 
 FOOTER = ('<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn\'t host any comics. '
-          'As an Amazon Associate I earn from qualifying purchases.</p></footer>')
+          'As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>')
 
 
 def facts(lib, items):
@@ -1104,6 +1104,48 @@ def main():
 </body>
 </html>
 """, encoding="utf-8")
+    privacy = head("Privacy | Comic Orders", "What Comic Orders stores, where it's kept and how to delete it.", SITE + "/privacy.html")
+    (ROOT / "privacy.html").write_text(privacy + f"""
+<body>
+<div class="wrap">
+{header()}
+<main class="comic-page">
+<header class="panel title-panel">
+<h1>Privacy</h1>
+<p class="lead">Comic Orders works without an account. If you make one, it keeps only what it needs to sync your reading. Last updated 22 December 2026.</p>
+</header>
+<section class="panel w3 prose">
+<h2>On your device</h2>
+<p>The issues you've marked as read, your ratings, favourites and reading goals are saved in your browser, or in the app on your phone. Without an account they never leave your device.</p>
+<p>To remove them, clear this site's data in your browser settings, or uninstall the app.</p>
+</section>
+<section class="panel w3 prose">
+<h2>If you make an account</h2>
+<p>An account stores your username, email address and password, plus your reading progress and ratings so they sync between devices. Sign-in and storage are handled by Supabase. Passwords are stored as a secure hash, never as plain text.</p>
+<p>Your ratings also count towards the community averages shown on each issue. Those averages never show who rated what.</p>
+<p>To delete your account and everything stored with it, sign in and choose Delete account on the <a href="account.html">account page</a>.</p>
+</section>
+<section class="panel w3 prose">
+<h2>Other services the site uses</h2>
+<ul>
+<li>GitHub Pages hosts the site and keeps standard server logs.</li>
+<li>Google Fonts supplies the typeface, so Google sees your IP address when the font loads.</li>
+<li>jsDelivr supplies the sign-in code, only when you use an account.</li>
+<li>Amazon, only if you tap a buy link. Comic Orders is an Amazon Associate, so Amazon may use cookies to credit a purchase.</li>
+</ul>
+</section>
+<section class="panel w3 prose">
+<h2>What Comic Orders doesn't do</h2>
+<p>There are no ads and no tracking across other sites, and your data is never sold or shared for marketing.</p>
+<h2>Questions</h2>
+<p>Ask on <a href="https://github.com/exr616-cmd/spider-man-reading-checklist/issues">the project's GitHub page</a>.</p>
+</section>
+</main>
+{FOOTER}
+</div>
+</body>
+</html>
+""", encoding="utf-8")
     for ev in EVENTS:
         (ROOT / f"{ev['id']}-reading-order.html").write_text(build_event(ev), encoding="utf-8")
     for lib, items in built:
@@ -1111,7 +1153,7 @@ def main():
             (ROOT / f"where-to-start-{lib['id']}.html").write_text(build_guide(lib, items, GUIDES[lib["id"]]), encoding="utf-8")
 
     today = date.today().isoformat()
-    pages = ["", "reading-orders.html"] + [f"{l['id']}-reading-order.html" for l in LIBRARIES] + [f"where-to-start-{k}.html" for k in GUIDES] + [f"{e['id']}-reading-order.html" for e in EVENTS]
+    pages = ["", "reading-orders.html", "privacy.html"] + [f"{l['id']}-reading-order.html" for l in LIBRARIES] + [f"where-to-start-{k}.html" for k in GUIDES] + [f"{e['id']}-reading-order.html" for e in EVENTS]
     urls = "\n".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod></url>" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',

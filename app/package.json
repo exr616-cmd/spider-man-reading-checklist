@@ -1,0 +1,18 @@
+{
+  "name": "comic-orders-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Comic Orders as an Android and iPhone app, built with Capacitor from the website's files.",
+  "scripts": {
+    "build": "node build-www.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}
