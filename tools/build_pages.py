@@ -795,8 +795,8 @@ def run_range(run):
     return f"{short(first)} – {short(last)}"
 
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">')
+FONTS = ('<link rel="preload" href="fonts/Bangers.woff" as="font" type="font/woff" crossorigin>'
+         '<link rel="preload" href="fonts/ComicNeue-Regular.woff" as="font" type="font/woff" crossorigin>')
 
 
 def head(title, description, url, extra=""):
@@ -1238,7 +1238,6 @@ def main():
 <h2>Other services the site uses</h2>
 <ul>
 <li>GitHub Pages hosts the site and keeps standard server logs.</li>
-<li>Google Fonts supplies the typeface, so Google sees your IP address when the font loads.</li>
 <li>jsDelivr supplies the sign-in code, only when you use an account.</li>
 <li>GoatCounter counts visits to the website, without cookies. It records the page, the site that linked to it, and general details such as browser, screen size and country. The app isn't counted.</li>
 <li>Amazon, only if you tap a buy link. Comic Orders is an Amazon Associate, so Amazon may use cookies to credit a purchase.</li>

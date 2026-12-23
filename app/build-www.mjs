@@ -5,7 +5,7 @@ import { join, extname } from 'node:path';
 
 const SITE = new URL('..', import.meta.url).pathname;
 const OUT = new URL('./www', import.meta.url).pathname;
-const KEEP = new Set(['.html', '.css', '.js', '.json', '.png', '.svg', '.ico', '.webmanifest']);
+const KEEP = new Set(['.html', '.css', '.js', '.json', '.png', '.svg', '.ico', '.webmanifest', '.woff']);
 const SKIP = new Set(['app', 'tools', 'supabase', 'og', 'node_modules', 'sw.js', 'package.json', 'package-lock.json']);
 
 rmSync(OUT, { recursive: true, force: true });
@@ -25,5 +25,6 @@ for (const name of readdirSync(SITE)) {
     files++;
   }
 }
+cpSync(join(SITE, 'fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(new URL('./app-shim.js', import.meta.url).pathname, join(OUT, 'app-shim.js'));
 console.log(`Copied ${pages} pages and ${files} other files into www/`);

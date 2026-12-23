@@ -35,8 +35,8 @@ def card(title, sub, font_css):
 body{{width:1200px;height:630px;background:#fff;color:#000;font-family:OG,sans-serif;padding:64px 72px;display:flex;flex-direction:column}}
 .top{{display:flex;align-items:center;gap:18px;padding-bottom:26px;border-bottom:8px solid #000}}
 .top svg{{width:64px;height:64px}}
-.brand{{font-size:44px;font-weight:800;font-stretch:75%}}
-h1{{font-size:104px;line-height:.95;font-weight:800;font-stretch:75%;margin-top:auto;max-width:1000px}}
+.brand{{font-size:52px;font-family:Head;letter-spacing:.03em}}
+h1{{font-size:116px;line-height:.98;font-family:Head;font-weight:400;letter-spacing:.03em;margin-top:auto;max-width:1000px}}
 p{{font-size:36px;color:#55554F;margin-top:22px}}
 .foot{{display:flex;justify-content:space-between;align-items:center;margin-top:34px}}
 .url{{font-size:30px;font-weight:700}}
@@ -50,10 +50,10 @@ p{{font-size:36px;color:#55554F;margin-top:22px}}
 
 def main():
     from playwright.sync_api import sync_playwright
-    font = next((p for p in ["/usr/share/fonts/truetype/google-fonts/ofl/roboto/Roboto[wdth,wght].ttf"] if Path(p).exists()), None)
     import base64
-    font_css = (f"@font-face{{font-family:OG;src:url(data:font/ttf;base64,{base64.b64encode(Path(font).read_bytes()).decode()});"
-                "font-weight:100 900;font-stretch:75% 100%}") if font else "@font-face{font-family:OG;src:local('Arial Narrow'),local('Arial')}"
+    font_css = "".join(
+        f"@font-face{{font-family:{family};src:url(data:font/woff;base64,{base64.b64encode((ROOT / 'fonts' / file).read_bytes()).decode()});font-weight:{weight}}}"
+        for family, file, weight in (("Head", "Bangers.woff", "400 900"), ("OG", "ComicNeue-Regular.woff", "400 500"), ("OG", "ComicNeue-Bold.woff", "600 900")))
     (ROOT / "og").mkdir(exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()

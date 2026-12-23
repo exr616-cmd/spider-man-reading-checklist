@@ -4,12 +4,14 @@
   var W = 1080, H = 1350, PAD = 90;
   var INK = '#000000', PAPER = '#FFFFFF', RED = '#D7261E', YELLOW = '#FFD60A', GREY = '#55554F';
 
+  var heading = false;
   function font(size, weight) {
-    return weight + ' ' + size + 'px Archivo, "Arial Narrow", sans-serif';
+    return weight + ' ' + size + 'px ' + (heading ? 'Bangers, ' : '') + '"Comic Neue", sans-serif';
   }
 
-  function narrow(ctx, on) {
-    if ('fontStretch' in ctx) ctx.fontStretch = on ? 'extra-condensed' : 'normal';
+  function useHeading(ctx, on) {
+    heading = on;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = on ? '2px' : '0px';
   }
 
   function drawLogo(ctx, x, y, s) {
@@ -28,8 +30,8 @@
     ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
 
-  function fitText(ctx, text, maxWidth, size, weight, isNarrow) {
-    narrow(ctx, isNarrow);
+  function fitText(ctx, text, maxWidth, size, weight, isHeading) {
+    useHeading(ctx, isHeading);
     do { ctx.font = font(size, weight); size -= 4; } while (ctx.measureText(text).width > maxWidth && size > 20);
   }
 
@@ -40,17 +42,17 @@
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
 
     drawLogo(ctx, PAD, PAD, 84);
-    ctx.fillStyle = INK; narrow(ctx, true); ctx.font = font(52, 800); ctx.textBaseline = 'middle';
+    ctx.fillStyle = INK; useHeading(ctx, true); ctx.font = font(52, 800); ctx.textBaseline = 'middle';
     ctx.fillText('Comic Orders', PAD + 110, PAD + 44);
     ctx.fillRect(PAD, PAD + 130, W - PAD * 2, 8);
 
     ctx.textBaseline = 'alphabetic';
-    narrow(ctx, false); ctx.font = font(52, 500); ctx.fillStyle = INK;
+    useHeading(ctx, false); ctx.font = font(52, 500); ctx.fillStyle = INK;
     ctx.fillText("I've read", PAD, 430);
 
     var big = card.read.toLocaleString();
     fitText(ctx, big, W - PAD * 2, 400, 800, true);
-    ctx.fillStyle = RED; ctx.fillText(big, PAD - 8, 800);
+    ctx.fillStyle = RED; ctx.fillText(big, PAD - 8, 775);
 
     fitText(ctx, card.label, W - PAD * 2, 64, 700, false);
     ctx.fillStyle = INK; ctx.fillText(card.label, PAD, 900);
@@ -59,7 +61,7 @@
     ctx.fillStyle = PAPER; ctx.fillRect(PAD, barY, barW, barH);
     ctx.fillStyle = YELLOW; ctx.fillRect(PAD, barY, barW * pct, barH);
     ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.strokeRect(PAD + 4, barY + 4, barW - 8, barH - 8);
-    narrow(ctx, false); ctx.font = font(40, 500); ctx.fillStyle = GREY;
+    useHeading(ctx, false); ctx.font = font(40, 500); ctx.fillStyle = GREY;
     ctx.fillText(Math.round(pct * 100) + '% complete', PAD, barY + barH + 60);
 
     ctx.fillStyle = INK; ctx.fillRect(PAD, H - PAD - 90, W - PAD * 2, 3);
@@ -72,7 +74,7 @@
   window.shareProgressCard = function (card, button) {
     var label = button ? button.textContent : '';
     if (button) { button.disabled = true; button.textContent = 'Making your card…'; }
-    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load(font(100, 800)), document.fonts.load(font(100, 500))]).catch(function () {}) : Promise.resolve();
+    var ready = document.fonts && document.fonts.load ? Promise.all(['800 100px Bangers', '500 100px "Comic Neue"', '700 100px "Comic Neue"'].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
     ready.then(function () {
       draw(card).toBlob(function (blob) {
         var name = 'comic-orders-progress.png';

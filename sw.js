@@ -1,11 +1,14 @@
-const VERSION = 'comic-orders-v44';
+const VERSION = 'comic-orders-v45';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './library.json',
-  './data.json'
+  './data.json',
+  './fonts/Bangers.woff',
+  './fonts/ComicNeue-Regular.woff',
+  './fonts/ComicNeue-Bold.woff'
 ];
 
 self.addEventListener('install', event => {
