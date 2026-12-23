@@ -706,3 +706,6 @@ body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--
 .tag.stop{background:var(--red-dark);border-color:var(--red-dark);color:#fff;font-weight:700}
 .point-note .tag{margin:0 6px 0 0}
 @media(max-width:600px){.point-cols{grid-template-columns:1fr;gap:22px}}
+
+#mileSummary{white-space:nowrap}
+@media(max-width:600px){#mileFold>summary{gap:6px;padding-right:calc(var(--pad) + 16px)!important}#mileFold>summary h2{font-size:14px!important;min-width:0}#mileSummary{font-size:11px}}

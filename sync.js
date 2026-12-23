@@ -239,3 +239,12 @@
  s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://d4rk.goatcounter.com/count';
  document.head.appendChild(s);
 })();
+
+/* Christmas decorations: 1 to 26 December every year, by the visitor's own clock. */
+(function(){
+ const now=new Date();
+ if(now.getMonth()!==11||now.getDate()>26)return;
+ const s=document.createElement('script');
+ s.src='christmas.js';
+ document.head.appendChild(s);
+})();
