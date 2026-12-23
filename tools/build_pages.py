@@ -1042,59 +1042,62 @@ def build_page(lib, items, points):
 """
 
 
-# Cover pictures, shown straight from Open Library (openlibrary.org/dev/docs/api/covers): cover id, book.
-COVERS = {
-    "spider-man": (8355019, "Amazing Spider-Man Epic Collection: Great Power"),
-    "ultimate-spider-man": (7496786, "Ultimate Spider-Man"),
-    "x-men": (8919506, "Astonishing X-Men Vol. 1: Gifted"),
-    "avengers": (8459958, "Avengers Vol. 1: Avengers World"),
-    "fantastic-four": (7625825, "Fantastic Four by Jonathan Hickman Vol. 1"),
-    "daredevil": (12649608, "Daredevil by Chip Zdarsky Vol. 1"),
-    "wolverine": (13797513, "Wolverine by Claremont and Miller"),
-    "deadpool": (12179087, "Deadpool Vol. 1: Dead Presidents"),
-    "iron-man": (536355, "Iron Man: Extremis"),
-    "captain-america": (9123655, "Captain America: Winter Soldier"),
-    "thor": (8459964, "Thor: God of Thunder Vol. 1: The God Butcher"),
-    "hulk": (8813267, "Immortal Hulk Vol. 1"),
-    "venom": (8813263, "Venom by Donny Cates Vol. 1"),
-    "moon-knight": (12649883, "Moon Knight Vol. 1: From the Dead"),
-    "miles-morales": (8771650, "Miles Morales: Straight Out of Brooklyn"),
-    "black-panther": (8185377, "Black Panther: A Nation Under Our Feet"),
-    "she-hulk": (13087724, "She-Hulk Vol. 1: Law and Disorder"),
-    "ms-marvel": (10710114, "Ms. Marvel Vol. 1"),
-    "batman": (7249249, "Batman Vol. 1: The Court of Owls"),
-    "wonder-woman": (11330896, "Wonder Woman Vol. 1: Blood"),
-    "flash": (9290628, "The Flash Vol. 1: Move Forward"),
-    "punisher": (535871, "Punisher MAX Vol. 1"),
-    "green-lantern": (749102, "Green Lantern: Rebirth"),
-    "nightwing": (12649586, "Nightwing Vol. 1: Leaping into the Light"),
-    "justice-league": (15270947, "Justice League Vol. 1: Origin"),
-    "teen-titans": (9150991, "The New Teen Titans Vol. 1"),
-    "sandman": (6626179, "The Sandman: Preludes and Nocturnes"),
-    "invincible": (844977, "Invincible Vol. 1"),
-    "walking-dead": (6450747, "The Walking Dead Vol. 1"),
-    "saga": (15201853, "Saga Vol. 1"),
-    "spawn": (7770902, "Spawn Origins Vol. 1"),
-    "the-boys": (12772742, "The Boys Vol. 1"),
-    "hellboy": (869236, "Hellboy Vol. 1"),
-    "harley-quinn": (15103060, "Harley Quinn Vol. 1: Die Laughing"),
-    "superman": (14522821, "Superman Vol. 1: Son of Superman"),
-    "y-the-last-man": (12451805, "Y: The Last Man Deluxe Edition Book 1"),
-    "secret-wars-2015": (8460133, "Secret Wars"),
-    "house-of-x": (9409849, "House of X/Powers of X"),
-    "civil-war": (536325, "Civil War"),
-    "secret-wars-1984": (13765131, "Secret Wars"),
-    "infinity-gauntlet": (9377700, "Infinity Gauntlet"),
+# Character pictures from the superhero-api project (github.com/akabab/superhero-api), loaded from its own hosts.
+# One name is a portrait, two are stacked, four make a team. Orders that aren't listed show their name instead.
+ART = {
+    "spider-man": ["620-spider-man"],
+    "ultimate-spider-man": ["620-spider-man"],
+    "x-men": ["196-cyclops", "638-storm", "517-phoenix", "185-colossus"],
+    "avengers": ["346-iron-man", "149-captain-america", "659-thor", "107-black-widow"],
+    "fantastic-four": ["456-mister-fantastic", "344-invisible-woman", "333-human-torch", "658-thing"],
+    "daredevil": ["201-daredevil"],
+    "wolverine": ["717-wolverine"],
+    "deadpool": ["213-deadpool"],
+    "iron-man": ["346-iron-man"],
+    "captain-america": ["149-captain-america"],
+    "thor": ["659-thor"],
+    "hulk": ["332-hulk"],
+    "venom": ["687-venom"],
+    "moon-knight": ["470-moon-knight"],
+    "miles-morales": ["622-spider-man"],
+    "punisher": ["530-punisher"],
+    "black-panther": ["106-black-panther"],
+    "she-hulk": ["589-she-hulk"],
+    "batman": ["70-batman"],
+    "superman": ["644-superman"],
+    "wonder-woman": ["720-wonder-woman"],
+    "flash": ["266-flash-iii"],
+    "green-lantern": ["306-hal-jordan"],
+    "nightwing": ["491-nightwing"],
+    "harley-quinn": ["309-harley-quinn"],
+    "justice-league": ["70-batman", "644-superman", "720-wonder-woman", "265-flash-ii"],
+    "teen-titans": ["561-robin", "632-starfire", "542-raven", "76-beast-boy"],
+    "spawn": ["612-spawn"],
+    "hellboy": ["322-hellboy"],
+    "avengers-doomsday": ["222-doctor-doom"],
+    "civil-war": ["149-captain-america", "346-iron-man"],
+    "secret-wars-1984": ["80-beyonder"],
+    "secret-wars-2015": ["222-doctor-doom", "456-mister-fantastic"],
+    "infinity-gauntlet": ["655-thanos"],
+    "house-of-x": ["527-professor-x", "423-magneto"],
 }
+ART_HOST = "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images"
+# If a picture fails, try the project's second host, then show the order's name.
+ART_SCRIPT = """<script>
+function artFail(i){const a='https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/';
+ if(i.src.startsWith(a)){i.src=i.src.replace(a,'https://akabab.github.io/superhero-api/');return}
+ const t=i.closest('.cover-tile');if(!t)return;t.querySelectorAll('img').forEach(x=>x.remove());t.classList.add('no-art')}
+</script>"""
 
 
 def tile(key, name, meta, href, count=0):
-    """A cover with the name under it. The coloured letter shows if the cover can't load."""
-    cover = COVERS.get(key)
-    img = (f'<img src="https://covers.openlibrary.org/b/id/{cover[0]}-M.jpg?default=false" alt="" loading="lazy" decoding="async" '
-           'referrerpolicy="no-referrer" onerror="this.remove()">') if cover else ""
+    """A character or team picture with the name under it."""
+    pics = ART.get(key, [])
+    size = "md" if len(pics) < 3 else "sm"
+    imgs = "".join(f'<img src="{ART_HOST}/{size}/{p}.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="artFail(this)">' for p in pics)
     track = f' data-order="{key}" data-count="{count}"' if count else ""
-    return (f'<li data-theme="{key}"{track}><a class="cover-tile" href="{href}"><span class="cover-art"><span class="cover-letter" aria-hidden="true">{esc(name[0])}</span>{img}</span>'
+    return (f'<li data-theme="{key}"{track}><a class="cover-tile{"" if pics else " no-art"}" href="{href}"><span class="cover-art art-{len(pics)}{" art-close" if key == "ultimate-spider-man" else ""}">'
+            f'<span class="cover-title" aria-hidden="true">{esc(name)}</span>{imgs}</span>'
             f'<span class="cover-name">{esc(name)}</span><span class="cover-meta">{esc(meta)}</span></a></li>')
 
 
@@ -1115,18 +1118,18 @@ def build_index(libs_items):
     desc = ("Free Marvel, DC and independent reading orders for Spider-Man, X-Men, Batman, Superman, Invincible, The Walking Dead and more, "
             "with a tracker to check off every issue.")
     here = 'href="reading-orders.html"'
-    return f"""{head("Marvel and DC Reading Orders and Tracker | Comic Orders", desc, SITE + "/reading-orders.html")}
+    return f"""{head("Marvel and DC Reading Orders and Tracker | Comic Orders", desc, SITE + "/reading-orders.html", ART_SCRIPT)}
 <body class="fold-page">
 <div class="wrap">
 {header("reading-orders.html")}
 <main class="comic-page">
 <header class="panel title-panel">
 <h1>Reading orders</h1>
-<p class="lead">Tap a section to open it, then pick a cover.</p>
+<p class="lead">Tap a section to open it, then pick a character or team.</p>
 </header>
 {"".join(folds)}
 </main>
-{FOOTER.replace(here, here + ' aria-current="page"').replace('<a href="privacy.html">', 'Covers from <a href="https://openlibrary.org/" rel="noopener">Open Library</a>. <a href="privacy.html">')}
+{FOOTER.replace(here, here + ' aria-current="page"').replace('<a href="privacy.html">', 'Character pictures come from <a href="https://github.com/akabab/superhero-api" rel="noopener">superhero-api</a> and belong to their publishers. <a href="privacy.html">')}
 </div>
 <script>
 // Links like reading-orders.html#events open that section
@@ -1352,8 +1355,7 @@ addEventListener('load',()=>{{const a=document.getElementById('accountLink');if(
 <h2>Other services the site uses</h2>
 <ul>
 <li>GitHub Pages hosts the site and keeps standard server logs.</li>
-<li>Open Library supplies the covers on the reading orders page, so it sees your IP address when they load.</li>
-<li>jsDelivr supplies the sign-in code, only when you use an account.</li>
+<li>jsDelivr supplies the pictures on the reading orders page, and the sign-in code if you use an account. It sees your IP address when they load.</li>
 <li>GoatCounter counts visits to the website, without cookies. It records the page, the site that linked to it, and general details such as browser, screen size and country. The app isn't counted.</li>
 <li>Amazon, only if you tap a buy link. Comic Orders is an Amazon Associate, so Amazon may use cookies to credit a purchase.</li>
 </ul>
