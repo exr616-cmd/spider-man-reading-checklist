@@ -692,3 +692,17 @@ body{background-color:var(--t-bg);background-image:radial-gradient(circle,var(--
 .home-feature{display:flex;align-items:center;gap:10px;padding:10px var(--pad)!important;background:var(--t-primary);color:var(--t-on);text-decoration:none;font-weight:700;line-height:1.25}
 .home-feature:hover{text-decoration:underline}
 .home-feature span{font-weight:500}
+
+/* Starting and ending points */
+.point-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:18px}
+.point-col h3{margin:0;padding-top:12px;border-top:6px solid var(--yellow)}
+.point-col.stop h3{border-top-color:var(--red)}
+.point-col>p{margin:2px 0 8px}
+.point-list{list-style:none;margin:0;padding:0}
+.point-list li{padding:10px 0;border-top:1px solid var(--rule)}
+.point-list a{display:block;color:var(--ink);font-weight:700}
+.point-why{display:block;margin:2px 0;font-size:15px;line-height:1.45}
+.tag.start{background:var(--yellow);border-color:var(--yellow);color:#000;font-weight:700}
+.tag.stop{background:var(--red-dark);border-color:var(--red-dark);color:#fff;font-weight:700}
+.point-note .tag{margin:0 6px 0 0}
+@media(max-width:600px){.point-cols{grid-template-columns:1fr;gap:22px}}

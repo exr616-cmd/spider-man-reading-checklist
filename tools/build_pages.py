@@ -11,6 +11,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
+from points import resolve as resolve_points
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://comicorders.com"
 AMAZON_TAG = "exr616-21"
@@ -866,6 +868,26 @@ def how_made(lib):
             f"spin-offs are left out, so some stories carry on in other books. The latest issue numbers were checked in {CHECKED}.")
 
 
+def points_section(lib, points):
+    """Starting and ending points: where to hop on and where to hop off."""
+    if not points:
+        return ""
+    def column(kind, heading, intro):
+        lis = "".join(
+            f'<li><a href="tracker.html?library={lib["id"]}&amp;issue={esc(item["id"])}">{esc(item["name"])}</a>'
+            f'<span class="point-why">{esc(why)}</span><span class="small">Number {i + 1:,} in this order</span></li>'
+            for i, item, k, why in points if k == kind)
+        return f'<div class="point-col {kind}"><h3>{heading}</h3><p class="small">{intro}</p><ul class="point-list">{lis}</ul></div>'
+    return f"""<section class="panel" id="points">
+<h2>Starting and ending points</h2>
+<p>You don't have to read all of {esc(lib["name"])}. Pick a place to hop on, and stop at any ending point after it.</p>
+<div class="point-cols">
+{column("start", "Hop on", "Good places to begin.")}
+{column("stop", "Hop off", "Good places to stop.")}
+</div>
+</section>"""
+
+
 def order_note(name, how=""):
     body = "What's wrong?\n\n\nWhat should it be? (A link helps, but isn't needed.)\n"
     url = f"{REPO}/issues/new?title={quote(f'Mistake in the {name} reading order')}&body={quote(body)}"
@@ -920,7 +942,8 @@ def faqs(lib, items):
     ]
 
 
-def build_page(lib, items):
+def build_page(lib, items, points):
+    point_kind = {item["id"]: kind for _, item, kind, _ in points}
     page = f"{lib['id']}-reading-order.html"
     url = f"{SITE}/{page}"
     tracker = f"tracker.html?library={lib['id']}"
@@ -932,6 +955,7 @@ def build_page(lib, items):
         lis = []
         for idx, item in run["items"]:
             opt = '<span class="tag">Optional</span>' if item.get("statusType") == "optional" else ""
+            opt += {"start": '<span class="tag start">Starting point</span>', "stop": '<span class="tag stop">Ending point</span>'}.get(point_kind.get(item["id"]), "")
             note = f'<span class="note">{esc(item["note"])}</span>' if item.get("note") else ""
             book_buy = ""
             if unit(lib) == "books":
@@ -975,7 +999,7 @@ def build_page(lib, items):
 <p class="caption"><a href="reading-orders.html">Reading orders</a> / {esc(lib['kind'])}</p>
 <h1>{esc(lib['name'])} reading order</h1>
 <p class="lead">{esc(lib['description'])}</p>
-<div class="button-row"><a class="cta" href="{tracker}">Track your progress</a><a class="cta secondary" href="#order">See the full order</a></div>
+<div class="button-row"><a class="cta" href="{tracker}">Track your progress</a><a class="cta secondary" href="#points">Starting and ending points</a><a class="cta secondary" href="#order">See the full order</a></div>
 </header>
 <aside class="panel w2"><h2>At a glance</h2><ul class="fact-list">{fact_html}</ul><p class="small">Reading times assume about {MINUTES_PER_ISSUE} minutes an issue.</p></aside>
 <section class="panel w3">
@@ -988,6 +1012,7 @@ def build_page(lib, items):
 <h2>Questions</h2>
 {faq_html}
 </section>
+{points_section(lib, points)}
 <section class="panel" id="order">
 <div class="section-head"><h2>The full order</h2><span class="small">Grouped into runs of the same series</span></div>
 {order_note(lib["name"], how_made(lib))}
@@ -1068,14 +1093,17 @@ def write_shared_files(built):
 
 
 def main():
-    built = []
+    built, all_points = [], {}
     for lib in LIBRARIES:
         items = json.loads((ROOT / lib["data"]).read_text(encoding="utf-8"))
         if isinstance(items, dict):
             items = items.get("issues", [])
-        (ROOT / f"{lib['id']}-reading-order.html").write_text(build_page(lib, items), encoding="utf-8")
+        points = resolve_points(lib["id"], items)
+        all_points[lib["id"]] = {item["id"]: [kind, why] for _, item, kind, why in points}
+        (ROOT / f"{lib['id']}-reading-order.html").write_text(build_page(lib, items, points), encoding="utf-8")
         built.append((lib, items))
         print(f"{lib['id']}: {len(items)} entries")
+    (ROOT / "points.json").write_text(json.dumps(all_points, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "reading-orders.html").write_text(build_index(built), encoding="utf-8")
     write_shared_files(built)
     account = head("Your account | Comic Orders", "Sign in to sync your Comic Orders progress across devices.", SITE + "/account.html",

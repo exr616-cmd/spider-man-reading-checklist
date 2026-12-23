@@ -66,6 +66,7 @@
 <div class="filter"><label for="storyline">Storyline</label><select id="storyline" class="select"></select></div>
 <div class="filter"><label for="status">Read status</label><select id="status" class="select"><option value="all">Any status</option><option value="unread">Unread</option><option value="reading">Reading</option><option value="read">Read</option><option value="skipped">Skipped</option></select></div>
 <div class="filter"><label for="importance">Importance</label><select id="importance" class="select"><option value="all">Essential and optional</option><option value="essential">Essential only</option><option value="optional">Optional only</option></select></div>
+<div class="filter"><label for="points">Starting and ending points</label><select id="points" class="select"><option value="all">Every issue</option><option value="any">Starting and ending points</option><option value="start">Starting points only</option><option value="stop">Ending points only</option></select></div>
 <div class="filter"><label for="universe">Universe</label><select id="universe" class="select"><option value="all">Main and alternate</option><option value="main">Main universe</option><option value="alternate">Alternate universe</option></select></div>
 </div>
 <div class="toolbar"><button class="btn" id="clearFilters" type="button">Clear filters</button><button class="btn" id="markShown" type="button">Mark all shown as read</button><button class="btn danger" id="clear" type="button">Reset progress</button></div>
@@ -107,7 +108,10 @@ state.done=state.done||{};state.status=state.status||{};state.goal=state.goal||1
 state.milestones=state.milestones||[];
 const $=id=>document.getElementById(id);
 $('goal').value=state.goal;$('goalLabel').textContent=state.goal;
-const filterIds=['category','decade','title','writer','artist','storyline','status','importance','universe'];
+const filterIds=['category','decade','title','writer','artist','storyline','status','importance','points','universe'];
+let pointMap={};
+function pointOf(x){return (pointMap[activeLibrary]||{})[x.id]||null}
+function pointTag(x){const p=pointOf(x);return p?`<span class="tag ${p[0]}">${p[0]==='start'?'Starting point':'Ending point'}</span>`:''}
 function save(){localStorage.setItem('marvelProgress:'+activeLibrary,JSON.stringify(state))}
 
 function ratingsKey(){return 'marvelRatings:'+activeLibrary}
@@ -191,6 +195,7 @@ function showIssueDetails(issue){
  <button class="modal-close" type="button" aria-label="Close">×</button>
  <h2 id="modalTitle">${esc(issue.name)}</h2>
  <div class="modal-meta">${esc([issue.title,issue.decade].filter(Boolean).join(', '))}</div>
+ ${pointOf(issue)?`<p class="point-note">${pointTag(issue)} ${esc(pointOf(issue)[1])}</p>`:''}
  ${issue.writer?`<p>Written by ${esc(issue.writer)}</p>`:''}
  ${issue.artist?`<p>Art by ${esc(issue.artist)}</p>`:''}
  ${issue.storyline?`<p>${unitWord()==='books'?'':'Storyline: '}${esc(issue.storyline)}</p>`:''}${unitWord()==='books'&&/Collects /.test(issue.note||'')?`<p>${esc(issue.note.slice(issue.note.indexOf('Collects ')))}</p>`:''}
@@ -261,9 +266,9 @@ function markMany(list,done){
 }
 function filteredItems(){
  const q=$('search').value.trim().toLowerCase();
- return items.filter(x=>{const s=currentStatus(x);return(!q||(x.name||'').toLowerCase().includes(q)||(x.note||'').toLowerCase().includes(q))&&($('category').value==='all'||valueOrUnknown(x.category)===$('category').value)&&($('decade').value==='all'||valueOrUnknown(x.decade)===$('decade').value)&&($('title').value==='all'||valueOrUnknown(x.title)===$('title').value)&&($('writer').value==='all'||valueOrUnknown(x.writer)===$('writer').value)&&($('artist').value==='all'||valueOrUnknown(x.artist)===$('artist').value)&&($('storyline').value==='all'||valueOrUnknown(x.storyline)===$('storyline').value)&&($('status').value==='all'||s===$('status').value)&&($('importance').value==='all'||x.statusType===$('importance').value)&&($('universe').value==='all'||x.universe===$('universe').value)})
+ return items.filter(x=>{const s=currentStatus(x);return(!q||(x.name||'').toLowerCase().includes(q)||(x.note||'').toLowerCase().includes(q))&&($('category').value==='all'||valueOrUnknown(x.category)===$('category').value)&&($('decade').value==='all'||valueOrUnknown(x.decade)===$('decade').value)&&($('title').value==='all'||valueOrUnknown(x.title)===$('title').value)&&($('writer').value==='all'||valueOrUnknown(x.writer)===$('writer').value)&&($('artist').value==='all'||valueOrUnknown(x.artist)===$('artist').value)&&($('storyline').value==='all'||valueOrUnknown(x.storyline)===$('storyline').value)&&($('status').value==='all'||s===$('status').value)&&($('importance').value==='all'||x.statusType===$('importance').value)&&($('points').value==='all'||(pointOf(x)&&($('points').value==='any'||pointOf(x)[0]===$('points').value)))&&($('universe').value==='all'||x.universe===$('universe').value)})
 }
-function renderChips(){const labels={category:'Category',decade:'Decade',title:'Title',writer:'Writer',artist:'Artist',storyline:'Storyline',status:'Status',importance:'Importance',universe:'Universe'};$('chips').innerHTML=filterIds.filter(id=>$(id).value!=='all').map(id=>`<span class="chip">${labels[id]}: ${esc($(id).selectedOptions[0].textContent)}</span>`).join('')}
+function renderChips(){const labels={category:'Category',decade:'Decade',title:'Title',writer:'Writer',artist:'Artist',storyline:'Storyline',status:'Status',importance:'Importance',points:'Points',universe:'Universe'};$('chips').innerHTML=filterIds.filter(id=>$(id).value!=='all').map(id=>`<span class="chip">${labels[id]}: ${esc($(id).selectedOptions[0].textContent)}</span>`).join('')}
 
 const MILESTONES=[
  {id:'first',icon:'🕷️',name:'Origin Story',desc:'Read your first comic.',target:1},
@@ -337,7 +342,7 @@ function render(){
  <div class="rating-input-wrap" title="Rate this issue from 0 to 10">
    <input class="rating-input" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="—" value="${rating}" data-rating-id="${esc(x.id)}" aria-label="Rating for ${esc(x.name)} out of 10">
  </div>
- <div class="issue-info"><div class="name">${esc(x.name)}</div><div class="meta">${esc([x.title,x.decade,st!=='unread'?st:'',x.statusType==='optional'?'optional':''].filter(Boolean).join(', '))}</div>
+ <div class="issue-info"><div class="name">${esc(x.name)}${pointTag(x)}</div><div class="meta">${esc([x.title,x.decade,st!=='unread'?st:'',x.statusType==='optional'?'optional':''].filter(Boolean).join(', '))}</div>
  ${x.storyline?`<div class="meta">${unitWord()==='books'?'':'Storyline: '}${esc(x.storyline)}</div>`:''}
  ${x.writer?`<div class="meta">Writer: ${esc(x.writer)}</div>`:''}
  ${x.artist?`<div class="meta">Artist: ${esc(x.artist)}</div>`:''}</div>
@@ -524,10 +529,13 @@ function renderLibrary(){
 function loadLibrary(id, focusAfterLoad=false){
   const entry=libraryCache.find(x=>x.id===id)||DEFAULT_LIBRARY[0];
   const file=entry.data;
-  fetch(file,{cache:'no-store'}).then(r=>{
+  // Starting and ending points are a bonus: the checklist still loads without them
+  const points=Object.keys(pointMap).length?Promise.resolve(pointMap):fetch('points.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  Promise.all([fetch(file,{cache:'no-store'}).then(r=>{
     if(!r.ok) throw new Error('Could not load '+file+' ('+r.status+')');
     return r.json();
-  }).then(d=>{
+  }),points]).then(([d,p])=>{
+    pointMap=p;
     items=d;
     setupFilters();
     $('goal').value=state.goal;
