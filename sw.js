@@ -1,4 +1,4 @@
-const VERSION = 'comic-orders-v45';
+const VERSION = 'comic-orders-v46';
 
 const CORE_ASSETS = [
   './',
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   './manifest.json',
   './library.json',
   './data.json',
+  './mode.js',
   './fonts/Bangers.woff',
   './fonts/ComicNeue-Regular.woff',
   './fonts/ComicNeue-Bold.woff'

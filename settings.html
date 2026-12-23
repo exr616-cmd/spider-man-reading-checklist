@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Settings | Comic Orders</title>
+<meta name="description" content="Light or dark, your account and your data.">
+<link rel="canonical" href="https://comicorders.com/settings.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Settings | Comic Orders">
+<meta property="og:description" content="Light or dark, your account and your data.">
+<meta property="og:url" content="https://comicorders.com/settings.html">
+<meta property="og:image" content="https://comicorders.com/og/settings.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Bangers.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/ComicNeue-Regular.woff" as="font" type="font/woff" crossorigin>
+<script src="mode.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="themes.css">
+<script src="libraries.js"></script>
+<script src="sync.js" defer></script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header"><a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav><a class="gear" href="settings.html" aria-label="Settings" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 1.7.7 2.5-1.7 2.8 2.8L19.9 8.300l.7 1.700L23.500 10.600v3.800l-2.900.6-.7 1.700 1.700 2.500-2.800 2.800-2.500-1.700-1.700.7L14 24h-4l-.6-3-1.700-.7-2.500 1.700-2.800-2.800 1.700-2.500-.7-1.700L.500 14.400v-3.800l2.900-.6.7-1.700L2.400 5.800 5.200 3l2.500 1.700L9.400 4zM12 8.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400z"/></svg></a></header>
+<main class="comic-page">
+<header class="panel title-panel">
+<h1>Settings</h1>
+</header>
+<section class="panel w3">
+<h2>Light or dark</h2>
+<fieldset class="mode-pick" id="modePick" aria-label="Light or dark"><label><input type="radio" name="mode" value="auto">Match my device</label><label><input type="radio" name="mode" value="light">Light</label><label><input type="radio" name="mode" value="dark">Dark</label></fieldset>
+</section>
+<section class="panel w3">
+<h2>Account</h2>
+<p id="accountLine">Sign in to keep your progress on every device. It's free, and you don't need one to use the site.</p>
+<div class="button-row"><a class="btn primary" href="account.html" id="accountButton">Sign in or create an account</a></div>
+</section>
+<section class="panel w3" id="christmas" hidden>
+<h2>Christmas decorations</h2>
+<p>Up from 1 to 26 December.</p>
+</section>
+<section class="panel w3">
+<h2>Your data</h2>
+<p>Download a copy of your progress, or bring one back from a file.</p>
+<div class="button-row"><a class="btn" href="profile.html#backup">Back up or restore</a></div>
+</section>
+<section class="panel w3">
+<h2>About</h2>
+<ul class="other-orders stacked"><li><a href="https://github.com/exr616-cmd/spider-man-reading-checklist/issues/new?title=Mistake%20on%20Comic%20Orders" rel="noopener">Report a mistake</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+</section>
+</main>
+<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>
+<nav class="tab-bar" aria-label="Main menu"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="tab-shape" d="M-3 3L50 42L103 3V110H-3Z"/></svg><a class="tab-side" href="reading-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h5v18H3zM9.500 3h5v18h-5zM16 4.300l4.200-1.100 3.300 16.900-4.200 1.100z"/></svg>Orders</a><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L1.500 11.500H4.500V22H10V15H14V22H19.500V11.500H22.500Z"/></svg>Home</a><a class="tab-side" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5" fill="currentColor"/><path fill="currentColor" d="M2.500 22C2.500 16 6.500 13.500 12 13.500S21.500 16 21.500 22Z"/></svg>Profile</a></nav>
+</div>
+<script>
+document.querySelectorAll('#modePick input').forEach(i=>{i.checked=i.value===comicMode.get();i.addEventListener('change',()=>comicMode.set(i.value))});
+addEventListener('load',()=>{const a=document.getElementById('accountLink');if(!a||a.textContent==='Sign in')return;
+ document.getElementById('accountLine').textContent='Signed in'+(a.textContent[0]==='@'?' as '+a.textContent:'')+'. Your progress is on every device you sign in to.';
+ document.getElementById('accountButton').textContent='Your account'});
+</script>
+</body>
+</html>

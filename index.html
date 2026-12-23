@@ -20,6 +20,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="fonts/Bangers.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="fonts/ComicNeue-Regular.woff" as="font" type="font/woff" crossorigin>
+<script src="mode.js"></script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="themes.css">
 <script src="libraries.js"></script>
@@ -28,52 +29,48 @@
 </head>
 <body class="home">
 <div class="wrap">
-<header class="site-header"><a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav></header>
+<header class="site-header"><a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a><nav class="site-nav" aria-label="Main"><a href="reading-orders.html">Reading orders</a><a href="profile.html">Profile</a></nav><a class="gear" href="settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 1.7.7 2.5-1.7 2.8 2.8L19.9 8.300l.7 1.700L23.500 10.600v3.800l-2.900.6-.7 1.700 1.700 2.500-2.800 2.800-2.500-1.700-1.700.7L14 24h-4l-.6-3-1.700-.7-2.500 1.700-2.800-2.800 1.700-2.500-.7-1.700L.500 14.400v-3.800l2.900-.6.7-1.700L2.400 5.800 5.200 3l2.500 1.700L9.400 4zM12 8.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400z"/></svg></a></header>
 <main class="home-layout">
 <div class="home-top">
 <section class="home-hero panel title-panel">
+<span class="brand"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</span>
 <p class="balloon" id="homeBalloon">Where do I even start?</p>
 <h1 id="homeTitle">Read comics in order.</h1>
 <p class="lead" id="homeLead">Free reading orders with a tracker that remembers every issue you've read.</p>
 </section>
+<div class="home-tools">
+<a class="gear" href="settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 1.7.7 2.5-1.7 2.8 2.8L19.9 8.300l.7 1.700L23.500 10.600v3.800l-2.900.6-.7 1.700 1.700 2.500-2.800 2.800-2.500-1.700-1.700.7L14 24h-4l-.6-3-1.700-.7-2.500 1.700-2.800-2.800 1.700-2.500-.7-1.700L.500 14.400v-3.800l2.900-.6.7-1.700L2.400 5.800 5.200 3l2.500 1.700L9.400 4zM12 8.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400z"/></svg></a>
 <section class="search-section panel">
 <div class="section-head"><h2><label for="siteSearch">Find an issue</label></h2></div>
 <input id="siteSearch" class="input search-input" type="search" placeholder="Search" autocomplete="off">
 <p class="small search-hint">Searches every reading order at once.</p>
 </section>
 </div>
-<a class="panel home-feature" data-theme="avengers-doomsday" href="avengers-doomsday-reading-order.html"><b>Seen Doomsday? <span>Read the comics behind it.</span></b></a>
+</div>
 <section class="panel search-results-panel" id="searchPanel" hidden>
 <div class="section-head"><h2>Search results</h2><button class="btn search-clear" type="button" id="searchClear">Clear</button></div>
 <p class="small" id="searchStatus" aria-live="polite"></p>
 <ul id="searchResults" class="rec-list"></ul>
 </section>
-<div class="home-cols">
-<section class="panel continue-panel">
-<div class="section-head"><h2 id="ordersTitle">Start here</h2></div>
-<p class="small continue-note" id="continueNote">Popular first reads. Tap one to start tracking.</p>
-<ul id="continueGrid" class="continue-list"></ul>
-</section>
-<div class="home-side">
-<details class="panel fold" id="mileFold">
-<summary class="section-head"><h2>Milestones</h2><span id="mileSummary" class="small"></span></summary>
-<ul id="milestones" class="mile-list"></ul>
-</details>
-<details class="panel fold" id="recSection" hidden>
-<summary class="section-head"><h2>Read next</h2><span class="small">Changes daily</span></summary>
+<!-- The current event. To change it, swap the theme, link and words. -->
+<a class="panel home-event" data-theme="avengers-doomsday" href="avengers-doomsday-reading-order.html"><b>Seen Doomsday?</b><span>Read the comics behind the film, in order.</span></a>
+<section aria-label="Continue reading"><ul id="continueGrid" class="cont-track" tabindex="-1"></ul></section>
+<div class="home-low">
+<section class="panel">
+<div class="section-head"><h2>Today's picks</h2><span class="small">New ones every day</span></div>
 <ul id="recGrid" class="rec-list"></ul>
-</details>
-<section class="panel all-orders">
-<div class="section-head"><h2>All reading orders</h2><span class="small" id="allCount"></span></div>
-<div class="all-orders-scroll" id="allOrders" tabindex="0" aria-label="Every reading order"></div>
-<a class="all-orders-link" href="reading-orders.html">See them all on one page</a>
 </section>
-</div>
+<a class="panel next-mile" href="profile.html" id="nextMile">
+<div class="section-head"><h2>Next milestone</h2></div>
+<span class="nm-name" id="nmName"></span><span class="nm-what" id="nmWhat"></span>
+<span class="bar"><span class="fill" id="nmFill"></span></span><span class="nm-count" id="nmCount"></span>
+</a>
 </div>
 </main>
 <footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn't host any comics. As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>
+<nav class="tab-bar" aria-label="Main menu"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="tab-shape" d="M-3 3L50 42L103 3V110H-3Z"/></svg><a class="tab-side" href="reading-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h5v18H3zM9.500 3h5v18h-5zM16 4.300l4.200-1.100 3.300 16.900-4.200 1.100z"/></svg>Orders</a><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L1.500 11.500H4.500V22H10V15H14V22H19.500V11.500H22.500Z"/></svg>Home</a><a class="tab-side" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5" fill="currentColor"/><path fill="currentColor" d="M2.500 22C2.500 16 6.500 13.500 12 13.500S21.500 16 21.500 22Z"/></svg>Profile</a></nav>
 </div>
-<script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.';document.getElementById('ordersTitle').textContent='Continue reading';document.getElementById('continueNote').hidden=true}}catch(e){}</script>
+<script>try{if(Object.keys(localStorage).some(k=>k.startsWith('marvelProgress:'))){document.getElementById('homeTitle').textContent='Welcome back.';document.getElementById('homeBalloon').textContent='Where was I?';document.getElementById('homeLead').textContent='Pick up where you left off.'}}catch(e){}</script>
 <script>
 const LIBS=window.COMIC_LIBRARIES||[];
 const $=id=>document.getElementById(id);
@@ -94,46 +91,39 @@ function loadAllForSearch(){
  if(!searchLoad)searchLoad=Promise.all(LIBS.map(l=>fetchLib(l).catch(()=>null))).then(rows=>{window.ALL_ISSUES=toIssues(rows.filter(Boolean));runSearch()});
  return searchLoad;
 }
-const STARTERS=['spider-man','batman','x-men','invincible','avengers','daredevil','saga','walking-dead'];
-const pct=(n,t)=>t?Math.round(n/t*100):0;
-function doneCount(id){const d=get('marvelProgress:'+id,{}).done||{};return Object.values(d).filter(Boolean).length}
 function renderContinue(rows){
  let html;
+ const last=localStorage.getItem('activeMarvelLibrary');
  if(rows.length){
-  rows.sort((a,b)=>(b.next?1:0)-(a.next?1:0));
-  html=rows.map(x=>{const n=x.read.length,t=x.d.length;return '<li class="cont-row" data-theme="'+x.l.id+'"><a class="cont-name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
-  (x.next?'<span class="cont-next">Next: '+esc(x.next.name)+'</span><span class="bar"><span class="fill" style="width:'+(t?n/t*100:0)+'%"></span></span><span class="cont-foot"><span class="cont-count">'+n.toLocaleString()+' of '+t.toLocaleString()+'</span><a class="btn primary cont-go" href="tracker.html?library='+x.l.id+'&issue='+encodeURIComponent(x.next.id)+'">Continue</a></span>':
-  '<span class="cont-next">Finished, all '+t.toLocaleString()+' read</span>')+'</li>'}).join('');
+  // The order opened last comes first, finished ones go to the end
+  rows.sort((a,b)=>(b.next?1:0)-(a.next?1:0)||(b.l.id===last?1:0)-(a.l.id===last?1:0)||b.read.length-a.read.length);
+  html=rows.map(x=>{const n=x.read.length,t=x.d.length;return '<li class="panel cont-card" data-theme="'+x.l.id+'"><div class="cont-text"><span class="cont-label">'+(x.next?'Continue reading':'Finished')+'</span><a class="cont-name" href="'+x.l.id+'-reading-order.html">'+esc(x.l.name)+'</a>'+
+  '<span class="cont-next">'+(x.next?'Next: '+esc(x.next.name):'You read all of it.')+'</span></div>'+
+  (x.next?'<a class="btn primary" href="tracker.html?library='+x.l.id+'&issue='+encodeURIComponent(x.next.id)+'">Continue</a>':'<a class="btn" href="tracker.html?library='+x.l.id+'">Open</a>')+
+  '<span class="bar"><span class="fill" style="width:'+(t?n/t*100:0)+'%"></span></span><span class="cont-count">'+n.toLocaleString()+' of '+t.toLocaleString()+' read</span></li>'}).join('');
  }else{
-  const picks=STARTERS.map(id=>LIBS.find(l=>l.id===id)).filter(Boolean);
-  html=picks.map(l=>'<li class="cont-row" data-theme="'+l.id+'"><a class="cont-name" href="'+l.id+'-reading-order.html">'+esc(l.name)+'</a><span class="cont-next">'+Number(l.count||0).toLocaleString()+' '+esc(l.unit||'issues')+'</span><span class="cont-foot"><a class="btn cont-go" href="tracker.html?library='+l.id+'">Start tracking</a></span></li>').join('');
+  html='<li class="panel cont-card" data-theme="spider-man"><div class="cont-text"><span class="cont-label">Start reading</span><a class="cont-name" href="reading-orders.html">Pick a hero</a><span class="cont-next">'+LIBS.length+' reading orders</span></div><a class="btn primary" href="reading-orders.html">Browse</a></li>';
  }
  $('continueGrid').innerHTML=html;
 }
-function renderAllOrders(){
- const groups=[['Marvel','Marvel'],['DC','DC'],['Independent','Independent']];
- $('allCount').textContent=LIBS.length;
- $('allOrders').innerHTML=groups.map(([g,label])=>{const ls=LIBS.filter(l=>(l.group||'Marvel')===g);if(!ls.length)return '';
-  return '<h3 class="ao-group">'+label+'</h3><ul class="ao-list">'+ls.map(l=>{const n=doneCount(l.id),p=pct(n,l.count);
-  return '<li data-theme="'+l.id+'"><a href="'+l.id+'-reading-order.html"><span class="ao-chip" aria-hidden="true"></span><span class="ao-name">'+esc(l.name)+'</span><span class="ao-meta">'+(n?p+'%':Number(l.count||0).toLocaleString())+'</span></a></li>'}).join('')+'</ul>'}).join('');
-}
-renderAllOrders();
-const MILES=[['🕷️','Origin Story','Read your first comic.',1],['📚','If This Be My Destiny...','Read 10 comics.',10],['🔥','Prospect','Read 50 comics.',50],['💯','Full-Blown Hero','Read 100 comics.',100],['🏆','Defender','Read 250 comics.',250],['💎','Legend','Read 500 comics.',500],['👑','Avenger','Read 1,000 comics.',1000]];
+const MILES=[['Origin Story',1],['If This Be My Destiny...',10],['Prospect',50],['Full-Blown Hero',100],['Defender',250],['Legend',500],['Avenger',1000]];
 function renderMile(all,rows){
- const n=all.filter(x=>x.read).length;let unlocked=0;
- const items=MILES.map(m=>{const u=n>=m[3];if(u)unlocked++;return [m[3].toLocaleString(),m[1],u?'Unlocked':n.toLocaleString()+' of '+m[3].toLocaleString(),u,Math.min(100,Math.round(n/m[3]*100))]});
- const watcher=rows.some(x=>x.d.length&&x.read.length===x.d.length);if(watcher)unlocked++;
- items.push(['All','The Watcher',watcher?'Unlocked':'Finish a whole order',watcher,0]);
- $('milestones').innerHTML=items.map(i=>'<li class="'+(i[3]?'unlocked':'')+'"><span class="ml-target">'+i[0]+'</span><span class="ml-text"><span class="ml-name">'+i[1]+'</span><span class="ml-status">'+i[2]+'</span>'+(!i[3]&&i[4]?'<span class="bar"><span class="fill" style="width:'+i[4]+'%"></span></span>':'')+'</span></li>').join('');
- $('mileSummary').textContent=unlocked+' of 8';
+ const n=all.filter(x=>x.read).length,m=MILES.find(x=>n<x[1]);
+ const watcher=rows.some(x=>x.d.length&&x.read.length===x.d.length);
+ let name,what,done,total;
+ if(m){[name,total]=m;done=n;what=total===1?'Read your first comic.':'Read '+total.toLocaleString()+' comics.'}
+ else if(!watcher){const best=rows.slice().sort((a,b)=>b.read.length/b.d.length-a.read.length/a.d.length)[0];name='The Watcher';what='Finish a whole reading order.';done=best.read.length;total=best.d.length}
+ else{name='All done';what='You unlocked every milestone.';done=total=8}
+ $('nmName').textContent=name;$('nmWhat').textContent=what;$('nmFill').style.width=done/total*100+'%';$('nmCount').textContent=done.toLocaleString()+' of '+total.toLocaleString();
 }
-function stableScore(x){let s=new Date().toISOString().slice(0,10)+x.id,h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function stableScore(x){let s=new Date().toISOString().slice(0,10)+x.id,h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^h>>>16)>>>0}
 function renderRec(all,rows){
  const prefs=rows.map(x=>{const rated=x.d.filter(y=>x.r[y.id]!=null).map(y=>Number(x.r[y.id])).filter(Number.isFinite);const avg=rated.length?rated.reduce((a,b)=>a+b,0)/rated.length:0;return {...x,score:x.read.length*2+avg*8}}).sort((a,b)=>b.score-a.score);
  const fav=prefs[0]?.l.id;let pool=all.filter(x=>!x.read&&x.lib.id===fav);
- if(pool.length<5)pool=pool.concat(all.filter(x=>!x.read&&!pool.includes(x)));
- pool.sort((a,b)=>stableScore(a)-stableScore(b));const chosen=pool.slice(0,5);
- const anyRead=all.some(x=>x.read);$('recSection').hidden=!anyRead||!chosen.length;
+ if(pool.length<3)pool=pool.concat(all.filter(x=>!x.read&&!pool.includes(x)));
+ pool.sort((a,b)=>stableScore(a)-stableScore(b));const chosen=pool.slice(0,3);
+ // Nothing started yet: suggest three orders instead of three issues
+ if(!chosen.length){$('recGrid').innerHTML=LIBS.slice().sort((a,b)=>stableScore(a)-stableScore(b)).slice(0,3).map(l=>'<li><a href="'+l.id+'-reading-order.html"><span class="rec-title">'+esc(l.name)+'</span><span class="rec-meta">'+Number(l.count||0).toLocaleString()+' '+esc(l.unit||'issues')+'</span></a></li>').join('');return}
  $('recGrid').innerHTML=chosen.map(x=>'<li><a href="tracker.html?library='+x.lib.id+'&issue='+encodeURIComponent(x.id)+'"><span class="rec-title">'+esc(x.name||x.title)+'</span><span class="rec-meta">'+esc(x.lib.name)+'</span></a></li>').join('');
 }
 function norm(t){return String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9#]+/g,' ').trim()}

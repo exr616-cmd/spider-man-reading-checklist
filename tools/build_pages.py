@@ -822,6 +822,7 @@ def head(title, description, url, extra=""):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {FONTS}
+<script src="mode.js"></script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="themes.css">
 <script src="libraries.js"></script>
@@ -830,16 +831,23 @@ def head(title, description, url, extra=""):
 </head>"""
 
 
+GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 1h4l.6 3 1.7.7 2.5-1.7 2.8 2.8L19.9 8.300l.7 1.700L23.500 10.600v3.800l-2.900.6-.7 1.700 1.700 2.500-2.800 2.800-2.500-1.700-1.700.7L14 24h-4l-.6-3-1.700-.7-2.500 1.700-2.800-2.800 1.700-2.500-.7-1.700L.500 14.400v-3.800l2.900-.6.7-1.700L2.400 5.800 5.200 3l2.500 1.700L9.400 4zM12 8.200a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400z"/></svg>'
+
+# The bar at the bottom of the screen on phones. index, tracker, profile, compare and 404 carry their own copy.
+TAB_BAR = '<nav class="tab-bar" aria-label="Main menu"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="tab-shape" d="M-3 3L50 42L103 3V110H-3Z"/></svg><a class="tab-side" href="reading-orders.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h5v18H3zM9.500 3h5v18h-5zM16 4.300l4.200-1.100 3.300 16.900-4.200 1.100z"/></svg>Orders</a><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2L1.500 11.500H4.500V22H10V15H14V22H19.500V11.500H22.500Z"/></svg>Home</a><a class="tab-side" href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5" fill="currentColor"/><path fill="currentColor" d="M2.500 22C2.500 16 6.500 13.500 12 13.500S21.500 16 21.500 22Z"/></svg>Profile</a></nav>'
+
+
 def header(current=""):
     def link(href, label):
         cur = ' aria-current="page"' if href == current else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     return ('<header class="site-header"><a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32">Comic Orders</a>'
-            f'<nav class="site-nav" aria-label="Main">{link("reading-orders.html", "Reading orders")}{link("profile.html", "Profile")}</nav></header>')
+            f'<nav class="site-nav" aria-label="Main">{link("reading-orders.html", "Reading orders")}{link("profile.html", "Profile")}</nav>'
+            f'<a class="gear" href="settings.html" aria-label="Settings"{" aria-current=" + chr(34) + "page" + chr(34) if current == "settings.html" else ""}>{GEAR}</a></header>')
 
 
 FOOTER = ('<footer class="site-footer"><p>Comic Orders is an independent, fan-made tracker. It is not affiliated with Marvel, DC or any other publisher and doesn\'t host any comics. '
-          'As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>')
+          'As an Amazon Associate I earn from qualifying purchases. <a href="privacy.html">Privacy</a></p></footer>\n' + TAB_BAR)
 
 
 REPO = "https://github.com/exr616-cmd/spider-man-reading-checklist"
@@ -1034,41 +1042,104 @@ def build_page(lib, items, points):
 """
 
 
+# Cover pictures, shown straight from Open Library (openlibrary.org/dev/docs/api/covers): cover id, book.
+COVERS = {
+    "spider-man": (8355019, "Amazing Spider-Man Epic Collection: Great Power"),
+    "ultimate-spider-man": (7496786, "Ultimate Spider-Man"),
+    "x-men": (8919506, "Astonishing X-Men Vol. 1: Gifted"),
+    "avengers": (8459958, "Avengers Vol. 1: Avengers World"),
+    "fantastic-four": (7625825, "Fantastic Four by Jonathan Hickman Vol. 1"),
+    "daredevil": (12649608, "Daredevil by Chip Zdarsky Vol. 1"),
+    "wolverine": (13797513, "Wolverine by Claremont and Miller"),
+    "deadpool": (12179087, "Deadpool Vol. 1: Dead Presidents"),
+    "iron-man": (536355, "Iron Man: Extremis"),
+    "captain-america": (9123655, "Captain America: Winter Soldier"),
+    "thor": (8459964, "Thor: God of Thunder Vol. 1: The God Butcher"),
+    "hulk": (8813267, "Immortal Hulk Vol. 1"),
+    "venom": (8813263, "Venom by Donny Cates Vol. 1"),
+    "moon-knight": (12649883, "Moon Knight Vol. 1: From the Dead"),
+    "miles-morales": (8771650, "Miles Morales: Straight Out of Brooklyn"),
+    "black-panther": (8185377, "Black Panther: A Nation Under Our Feet"),
+    "she-hulk": (13087724, "She-Hulk Vol. 1: Law and Disorder"),
+    "ms-marvel": (10710114, "Ms. Marvel Vol. 1"),
+    "batman": (7249249, "Batman Vol. 1: The Court of Owls"),
+    "wonder-woman": (11330896, "Wonder Woman Vol. 1: Blood"),
+    "flash": (9290628, "The Flash Vol. 1: Move Forward"),
+    "punisher": (535871, "Punisher MAX Vol. 1"),
+    "green-lantern": (749102, "Green Lantern: Rebirth"),
+    "nightwing": (12649586, "Nightwing Vol. 1: Leaping into the Light"),
+    "justice-league": (15270947, "Justice League Vol. 1: Origin"),
+    "teen-titans": (9150991, "The New Teen Titans Vol. 1"),
+    "sandman": (6626179, "The Sandman: Preludes and Nocturnes"),
+    "invincible": (844977, "Invincible Vol. 1"),
+    "walking-dead": (6450747, "The Walking Dead Vol. 1"),
+    "saga": (15201853, "Saga Vol. 1"),
+    "spawn": (7770902, "Spawn Origins Vol. 1"),
+    "the-boys": (12772742, "The Boys Vol. 1"),
+    "hellboy": (869236, "Hellboy Vol. 1"),
+    "harley-quinn": (15103060, "Harley Quinn Vol. 1: Die Laughing"),
+    "superman": (14522821, "Superman Vol. 1: Son of Superman"),
+    "y-the-last-man": (12451805, "Y: The Last Man Deluxe Edition Book 1"),
+    "secret-wars-2015": (8460133, "Secret Wars"),
+    "house-of-x": (9409849, "House of X/Powers of X"),
+    "civil-war": (536325, "Civil War"),
+    "secret-wars-1984": (13765131, "Secret Wars"),
+    "infinity-gauntlet": (9377700, "Infinity Gauntlet"),
+}
+
+
+def tile(key, name, meta, href, count=0):
+    """A cover with the name under it. The coloured letter shows if the cover can't load."""
+    cover = COVERS.get(key)
+    img = (f'<img src="https://covers.openlibrary.org/b/id/{cover[0]}-M.jpg?default=false" alt="" loading="lazy" decoding="async" '
+           'referrerpolicy="no-referrer" onerror="this.remove()">') if cover else ""
+    track = f' data-order="{key}" data-count="{count}"' if count else ""
+    return (f'<li data-theme="{key}"{track}><a class="cover-tile" href="{href}"><span class="cover-art"><span class="cover-letter" aria-hidden="true">{esc(name[0])}</span>{img}</span>'
+            f'<span class="cover-name">{esc(name)}</span><span class="cover-meta">{esc(meta)}</span></a></li>')
+
+
 def build_index(libs_items):
-    rows_by_group = {}
+    def fold(slug, title, count, tiles, is_open=False):
+        return (f'<details class="panel fold" id="{slug}"{" open" if is_open else ""}><summary class="section-head"><h2>{title}</h2>'
+                f'<span class="small">{count}</span></summary><ul class="cover-grid">{"".join(tiles)}</ul></details>')
+    rows = {}
     for lib, items in libs_items:
-        rows = rows_by_group.setdefault(lib["group"], [])
-        rows.append(
-            f'<li class="panel" data-theme="{lib["id"]}"><a href="{lib["id"]}-reading-order.html"><span class="order-name">{esc(lib["name"])}</span>'
-            f'<span class="order-facts">{len(items):,} {unit(lib)}<br>{reading_time(issue_total(items)).lower()}</span><span class="order-line">{esc(lib["line"])}</span></a></li>')
-    titles = {"Marvel": "Marvel", "DC": "DC", "Independent": "Independent and creator-owned"}
-    groups_html = "".join(
-        f'<section class="panel-set" id="{g.lower()}"><div class="section-head"><h2>{titles.get(g, g)}</h2>'
-        f'<span class="small">{len(r)} reading orders</span></div><ul class="order-index">{"".join(r)}</ul></section>'
-        for g, r in rows_by_group.items())
+        rows.setdefault(lib["group"], []).append(
+            tile(lib["id"], lib["name"], f"{len(items):,} {unit(lib)}", f'{lib["id"]}-reading-order.html', len(items)))
+    titles = {"Marvel": "Marvel", "DC": "DC", "Independent": "Independent"}
+    folds = [fold(g.lower(), titles[g], len(rows[g]), rows[g], g == "Marvel") for g in titles]
+    folds.append(fold("events", "Events", len(EVENTS), [
+        tile(e["id"], e["name"], f'{sum(len(x["issues"]) for x in e["sections"])} issues', f'{e["id"]}-reading-order.html') for e in EVENTS]))
+    folds.append(fold("guides", "Where to start", len(GUIDES), [
+        tile(k, next(l["name"] for l in LIBRARIES if l["id"] == k), "Ten stories", f"where-to-start-{k}.html") for k in GUIDES]))
     desc = ("Free Marvel, DC and independent reading orders for Spider-Man, X-Men, Batman, Superman, Invincible, The Walking Dead and more, "
             "with a tracker to check off every issue.")
+    here = 'href="reading-orders.html"'
     return f"""{head("Marvel and DC Reading Orders and Tracker | Comic Orders", desc, SITE + "/reading-orders.html")}
-<body>
+<body class="fold-page">
 <div class="wrap">
 {header("reading-orders.html")}
 <main class="comic-page">
 <header class="panel title-panel">
 <h1>Reading orders</h1>
-<p class="lead">Marvel, DC and independent comics in order, from first appearances to the latest runs. Pick one to see where to start, then track it issue by issue.</p>
+<p class="lead">Tap a section to open it, then pick a cover.</p>
 </header>
-{groups_html}
-<section class="panel w2" id="guides">
-<div class="section-head"><h2>Where to start</h2><span class="small">Ten-story guides for new readers</span></div>
-<ul class="other-orders stacked">{''.join(f'<li><a href="where-to-start-{k}.html">{esc(next(l["name"] for l in LIBRARIES if l["id"] == k))}</a></li>' for k in GUIDES)}</ul>
-</section>
-<section class="panel-set w4" id="events">
-<div class="section-head"><h2>Events</h2><span class="small">Marvel's biggest crossovers, and the comics behind the films</span></div>
-<ul class="order-index">{''.join(f'<li class="panel" data-theme="{e["id"]}"><a href="{e["id"]}-reading-order.html"><span class="order-name">{esc(e["name"])}</span><span class="order-facts">{sum(len(x["issues"]) for x in e["sections"])} issues<br>{reading_time(sum(len(x["issues"]) for x in e["sections"])).lower()}</span><span class="order-line">{esc(e["year"])}</span></a></li>' for e in EVENTS)}</ul>
-</section>
+{"".join(folds)}
 </main>
-{FOOTER}
+{FOOTER.replace(here, here + ' aria-current="page"').replace('<a href="privacy.html">', 'Covers from <a href="https://openlibrary.org/" rel="noopener">Open Library</a>. <a href="privacy.html">')}
 </div>
+<script>
+// Links like reading-orders.html#events open that section
+function openHash(){{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){{d.open=true;d.scrollIntoView()}}}}
+addEventListener('hashchange',openHash);openHash();
+// Show how far you've got on the orders you've started
+document.querySelectorAll('[data-order]').forEach(li=>{{try{{
+ const done=(JSON.parse(localStorage.getItem('marvelProgress:'+li.dataset.order)||'{{}}').done)||{{}},n=Object.values(done).filter(Boolean).length,t=Number(li.dataset.count);
+ if(!n)return;const p=Math.min(100,n/t*100);
+ li.querySelector('.cover-meta').textContent=(p<1?'Under 1':Math.floor(p))+'% read';
+ li.querySelector('.cover-tile').insertAdjacentHTML('beforeend','<span class="bar"><span class="fill" style="width:'+p+'%"></span></span>');
+}}catch(e){{}}}});
+</script>
 </body>
 </html>
 """
@@ -1213,6 +1284,49 @@ def main():
 </body>
 </html>
 """, encoding="utf-8")
+    settings = head("Settings | Comic Orders", "Light or dark, your account and your data.", SITE + "/settings.html", '<meta name="robots" content="noindex">')
+    (ROOT / "settings.html").write_text(settings + f"""
+<body>
+<div class="wrap">
+{header("settings.html")}
+<main class="comic-page">
+<header class="panel title-panel">
+<h1>Settings</h1>
+</header>
+<section class="panel w3">
+<h2>Light or dark</h2>
+<fieldset class="mode-pick" id="modePick" aria-label="Light or dark"><label><input type="radio" name="mode" value="auto">Match my device</label><label><input type="radio" name="mode" value="light">Light</label><label><input type="radio" name="mode" value="dark">Dark</label></fieldset>
+</section>
+<section class="panel w3">
+<h2>Account</h2>
+<p id="accountLine">Sign in to keep your progress on every device. It's free, and you don't need one to use the site.</p>
+<div class="button-row"><a class="btn primary" href="account.html" id="accountButton">Sign in or create an account</a></div>
+</section>
+<section class="panel w3" id="christmas" hidden>
+<h2>Christmas decorations</h2>
+<p>Up from 1 to 26 December.</p>
+</section>
+<section class="panel w3">
+<h2>Your data</h2>
+<p>Download a copy of your progress, or bring one back from a file.</p>
+<div class="button-row"><a class="btn" href="profile.html#backup">Back up or restore</a></div>
+</section>
+<section class="panel w3">
+<h2>About</h2>
+<ul class="other-orders stacked"><li><a href="{REPO}/issues/new?title=Mistake%20on%20Comic%20Orders" rel="noopener">Report a mistake</a></li><li><a href="privacy.html">Privacy</a></li></ul>
+</section>
+</main>
+{FOOTER}
+</div>
+<script>
+document.querySelectorAll('#modePick input').forEach(i=>{{i.checked=i.value===comicMode.get();i.addEventListener('change',()=>comicMode.set(i.value))}});
+addEventListener('load',()=>{{const a=document.getElementById('accountLink');if(!a||a.textContent==='Sign in')return;
+ document.getElementById('accountLine').textContent='Signed in'+(a.textContent[0]==='@'?' as '+a.textContent:'')+'. Your progress is on every device you sign in to.';
+ document.getElementById('accountButton').textContent='Your account'}});
+</script>
+</body>
+</html>
+""", encoding="utf-8")
     privacy = head("Privacy | Comic Orders", "What Comic Orders stores, where it's kept and how to delete it.", SITE + "/privacy.html")
     (ROOT / "privacy.html").write_text(privacy + f"""
 <body>
@@ -1221,7 +1335,7 @@ def main():
 <main class="comic-page">
 <header class="panel title-panel">
 <h1>Privacy</h1>
-<p class="lead">Comic Orders works without an account. If you make one, it keeps only what it needs to sync your reading. Last updated 22 December 2026.</p>
+<p class="lead">Comic Orders works without an account. If you make one, it keeps only what it needs to sync your reading. Last updated 23 December 2026.</p>
 </header>
 <section class="panel w3 prose">
 <h2>On your device</h2>
@@ -1238,6 +1352,7 @@ def main():
 <h2>Other services the site uses</h2>
 <ul>
 <li>GitHub Pages hosts the site and keeps standard server logs.</li>
+<li>Open Library supplies the covers on the reading orders page, so it sees your IP address when they load.</li>
 <li>jsDelivr supplies the sign-in code, only when you use an account.</li>
 <li>GoatCounter counts visits to the website, without cookies. It records the page, the site that linked to it, and general details such as browser, screen size and country. The app isn't counted.</li>
 <li>Amazon, only if you tap a buy link. Comic Orders is an Amazon Associate, so Amazon may use cookies to credit a purchase.</li>

@@ -20,6 +20,8 @@
 .xmas .snowcap{position:relative;overflow:visible;clip-path:inset(-20px 0 0 0)}
 .xmas .snowcap::after{top:0;right:0;height:100%}
 .xmas .snowcap::before{content:"";position:absolute;left:-3px;right:-3px;top:-14px;height:26px;background:${snow} 0 0/180px 26px repeat-x;pointer-events:none;z-index:2}
+.xmas-rail{display:none;position:relative;height:0}
+@media(max-width:600px){.xmas .xmas-rail{display:block}.xmas .home .wrap,.xmas body.home .wrap{padding-top:40px}}
 .xmas-lights{position:absolute;left:0;top:100%;width:100%;height:30px;overflow:visible;pointer-events:none;z-index:4}
 .xmas-lights .glow{animation:xmas-twinkle 3.2s ease-in-out infinite}
 @keyframes xmas-twinkle{0%,100%{opacity:1}50%{opacity:.4}}
@@ -101,6 +103,14 @@
     root.classList.add('xmas');
     const header = document.querySelector('.site-header');
     if (header) lights(header);
+    // The homepage has no header on phones, so its lights hang from the top of the screen
+    if (document.querySelector('.home-layout')) {
+      const rail = document.createElement('div');
+      rail.className = 'xmas-rail';
+      document.body.prepend(rail);
+      lights(rail);
+      undo.push(() => rail.remove());
+    }
     snowfall();
   }
   function takeDown() {
@@ -112,11 +122,13 @@
   function start() {
     document.querySelectorAll('.title-panel,.home-hero').forEach(p => p.classList.add('snowcap'));
     if (!off) putUp();
-    const footer = document.querySelector('footer');
+    const setting = document.getElementById('christmas');
+    if (setting) setting.hidden = false;
+    const footer = setting || document.querySelector('footer');
     if (!footer) return;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'xmas-toggle';
+    b.className = setting ? 'btn' : 'xmas-toggle';
     const label = () => { b.textContent = off ? 'Turn on Christmas decorations' : 'Turn off Christmas decorations'; };
     label();
     b.addEventListener('click', () => {
