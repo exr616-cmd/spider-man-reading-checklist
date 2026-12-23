@@ -6,6 +6,8 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
+from krakoa import add_krakoa
+
 ROOT = Path(__file__).resolve().parents[1]
 
 SOURCES = {
@@ -118,6 +120,7 @@ def keep_ids(slug, records, existing):
             k = same_issue(r)
             count[k] = count.get(k, 0) + 1
             yield (*k, count[k]), r
+    existing = [r for r in existing if "-krakoa-" not in r["id"]]
     old = {k: r["id"] for k, r in keyed(existing)}
     nxt = max([int(r["id"].rsplit("-", 1)[1]) for r in existing], default=0)
     for k, r in keyed(records):
@@ -140,6 +143,8 @@ def main():
         path = ROOT / entry["data"]
         existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
         data = keep_ids(slug, parse_page(slug, SOURCES[slug]), existing)
+        if slug == "x-men":
+            data = add_krakoa(data)
         if len(data) < len(existing) * 0.9:
             raise RuntimeError(f"{slug}: only {len(data)} issues found, had {len(existing)}. Not overwriting.")
         (ROOT / entry["data"]).write_text(

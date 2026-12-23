@@ -36,6 +36,7 @@ X-Men Vol. 2 #1 | Chris Claremont and Jim Lee's 1991 relaunch.
 New X-Men #114 | Grant Morrison and Frank Quitely's run begins.
 Astonishing X-Men Vol. 3 #1 | Joss Whedon and John Cassaday's run, easy to follow on its own.
 All-New X-Men #1 | The original five are brought to the present day. Brian Michael Bendis's run begins.
+House of X #1 | Jonathan Hickman's 2019 relaunch and the start of the Krakoa era. Read it with Powers of X.
 X-Men Vol. 7 #1 | Jed MacKay's 2024 relaunch, a new era for the team.
 """, """
 Uncanny X-Men #138 | A quiet goodbye after The Dark Phoenix Saga.
@@ -43,6 +44,8 @@ X-Men Vol. 2 #3 | The end of Chris Claremont's first run, after about 16 years.
 New X-Men #154 | The last issue of Grant Morrison's run.
 Giant-Size Astonishing X-Men #1 | The finale of Joss Whedon and John Cassaday's run.
 Uncanny X-Men #600 | The end of Brian Michael Bendis's X-Men.
+Inferno Vol. 2 #4 | The end of Jonathan Hickman's time on the X-Men.
+X-Men Vol. 6 #35 | The end of the Krakoa era.
 """),
 "avengers": ("""
 Avengers #1 | The team forms for the first time in 1963.

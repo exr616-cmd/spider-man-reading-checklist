@@ -391,7 +391,7 @@ GUIDES = {
              "by": "Joss Whedon and John Cassaday", "query": "Astonishing X-Men Whedon Cassaday", "track": "x-men-00595",
              "why": "The friendliest modern starting point: classic characters, sharp dialogue and a self-contained 24-issue story."},
             {"name": "House of X and Powers of X", "issues": "Two six-issue series, read together", "year": "2019",
-             "by": "Jonathan Hickman, Pepe Larraz and R.B. Silva", "query": "House of X Powers of X", "track": None,
+             "by": "Jonathan Hickman, Pepe Larraz and R.B. Silva", "query": "House of X Powers of X", "track": "x-men-krakoa-001",
              "why": "The start of the Krakoa era, which rebuilt the X-Men's whole world. Dense but rewarding, and the gateway to the books that followed."},
         ],
     },
@@ -854,7 +854,9 @@ def how_made(lib):
     if lib.get("credit"):
         return lib["credit"]
     if lib["id"] in FROM_CBRO:
-        extra = " Comic Orders added the newest Amazing Spider-Man issues." if lib["id"] == "spider-man" else ""
+        extra = " Comic Orders added the newest Amazing Spider-Man issues." if lib["id"] == "spider-man" else (
+            " Comic Orders added the main Krakoa era story (2019 to 2024) in release order. Side series like Marauders, X-Force and Excalibur only appear "
+            "where they're part of the X of Swords crossover." if lib["id"] == "x-men" else "")
         return (f'This order is based on the <a href="{CBRO}{lib["id"]}-reading-order/" rel="noopener">{esc(lib["name"])} reading order</a> '
                 'by Comic Book Reading Orders. It picks out the essential and recommended issues, so some issues are left out on purpose. '
                 'Comic Orders isn\'t connected to that site.' + extra)

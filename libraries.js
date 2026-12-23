@@ -33,7 +33,7 @@ window.COMIC_LIBRARIES = [
   "publisher": "Marvel",
   "unit": "issues",
   "data": "x-men.json",
-  "count": 1151,
+  "count": 1359,
   "description": "Marvel's mutants, from 1963 through the Claremont era and every spin-off."
  },
  {
