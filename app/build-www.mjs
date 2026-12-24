@@ -25,6 +25,6 @@ for (const name of readdirSync(SITE)) {
     files++;
   }
 }
-cpSync(join(SITE, 'fonts'), join(OUT, 'fonts'), { recursive: true });
+for (const dir of ['fonts', 'art']) cpSync(join(SITE, dir), join(OUT, dir), { recursive: true });
 cpSync(new URL('./app-shim.js', import.meta.url).pathname, join(OUT, 'app-shim.js'));
 console.log(`Copied ${pages} pages and ${files} other files into www/`);

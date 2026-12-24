@@ -5,6 +5,7 @@ Run from the repository root:  python3 tools/build_pages.py
 It rewrites <id>-reading-order.html for every library, reading-orders.html and sitemap.xml.
 """
 import html
+import hashlib
 import json
 import re
 from datetime import date
@@ -1042,7 +1043,8 @@ def build_page(lib, items, points):
 """
 
 
-# Character pictures from the superhero-api project (github.com/akabab/superhero-api), loaded from its own hosts.
+# Pictures for the reading orders page. A 420x630 crop saved as art/<order id>.jpg is used first.
+# Until an order has one, it uses character pictures from the superhero-api project (github.com/akabab/superhero-api), loaded from its own hosts.
 # One name is a portrait, two are stacked, four make a team. Orders that aren't listed show their name instead.
 ART = {
     "spider-man": ["620-spider-man"],
@@ -1092,11 +1094,15 @@ function artFail(i){const a='https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.
 
 def tile(key, name, meta, href, count=0):
     """A character or team picture with the name under it."""
+    own = ROOT / "art" / f"{key}.jpg"
     pics = ART.get(key, [])
     size = "md" if len(pics) < 3 else "sm"
     imgs = "".join(f'<img src="{ART_HOST}/{size}/{p}.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="artFail(this)">' for p in pics)
+    if own.exists():  # our own crop of a cover or panel wins; the ?v changes when the picture does
+        pics = [key]
+        imgs = f'<img src="art/{key}.jpg?v={hashlib.md5(own.read_bytes()).hexdigest()[:6]}" alt="" width="420" height="630" loading="lazy" decoding="async" onerror="artFail(this)">'
     track = f' data-order="{key}" data-count="{count}"' if count else ""
-    return (f'<li data-theme="{key}"{track}><a class="cover-tile{"" if pics else " no-art"}" href="{href}"><span class="cover-art art-{len(pics)}{" art-close" if key == "ultimate-spider-man" else ""}">'
+    return (f'<li data-theme="{key}"{track}><a class="cover-tile{"" if pics else " no-art"}" href="{href}"><span class="cover-art art-{len(pics)}{" art-close" if key == "ultimate-spider-man" and not own.exists() else ""}">'
             f'<span class="cover-title" aria-hidden="true">{esc(name)}</span>{imgs}</span>'
             f'<span class="cover-name">{esc(name)}</span><span class="cover-meta">{esc(meta)}</span></a></li>')
 
@@ -1129,7 +1135,7 @@ def build_index(libs_items):
 </header>
 {"".join(folds)}
 </main>
-{FOOTER.replace(here, here + ' aria-current="page"').replace('<a href="privacy.html">', 'Character pictures come from <a href="https://github.com/akabab/superhero-api" rel="noopener">superhero-api</a> and belong to their publishers. <a href="privacy.html">')}
+{FOOTER.replace(here, here + ' aria-current="page"').replace('<a href="privacy.html">', 'The art belongs to its publishers. Some pictures come from <a href="https://github.com/akabab/superhero-api" rel="noopener">superhero-api</a>. <a href="privacy.html">')}
 </div>
 <script>
 // Links like reading-orders.html#events open that section
